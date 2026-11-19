@@ -76,7 +76,7 @@ enum Notify { N_SILENT = 0, N_SERIAL = 1, N_PUSH = 2 };   // bulletins: restore 
 #define USE_DS18B20 0   // water temperature, GPIO 4     needs OneWire + DallasTemperature
 #endif
 #ifndef USE_TSL2591
-#define USE_TSL2591 0   // chlorophyll fluorometer, I2C  needs Adafruit TSL2591 Library + Adafruit Unified Sensor
+#define USE_TSL2591 1   // chlorophyll fluorometer, I2C  needs Adafruit TSL2591 Library + Adafruit Unified Sensor
 #endif
 #ifndef AUTO_GAIN
 #define AUTO_GAIN 1     // fluorometer: pick the TSL2591 gain each sample from the LED-off light (`gain auto`);
