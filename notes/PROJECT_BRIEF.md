@@ -80,7 +80,7 @@ to µg/L. The first algae culture arrives about Nov 19. No treatment experiment 
 | Olivia Breiner | Project partner; copied on outreach emails. **Confirm with Vihaan how to describe her role on each application** (the CSEF research plan is written in the first person singular) |
 | Meghana Fernandez (M.S. Microbiology) | Adult sponsor and Direct Supervisor. Bench work is at Bi-Cultural Hebrew Academy, Stamford |
 | Westhill High School | CSEF entry is through the school. Science head: Ms. Carly Grant. A Westhill teacher with a GIS background registered the project spot and submitted the mini-grant (confirm the name with Vihaan) |
-| School counselor | Advised adding a tangible device (Sept 13, 2026), rejected the clay design on environmental grounds (Sept 24), and agreed the aeration-and-peroxide plan (Oct 1) |
+| School counselor | Rejected the clay design on environmental grounds (Sept 24), and agreed the aeration-and-peroxide plan (Oct 1). (Correction 2026-11-28, from Vihaan: the suggestion to add a tangible device came from Meghana Fernandez, not the counselor) |
 | Outside experts | CT DEEP, UConn, the Interstate Environmental Commission, EPA (section 12) |
 
 All data are public monitoring records or Vihaan's own bench measurements.

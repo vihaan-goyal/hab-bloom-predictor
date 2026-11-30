@@ -340,4 +340,47 @@ inoculated** (then add a dated amendment).
 
 ## Amendments
 
-None yet.
+### Amendment 1 (2026-11-30, Vihaan): smaller core screens; the cut arms become optional add-ons
+
+**Written before any flask or tank has been inoculated and before any screen data exist.** Reason:
+bench space and daily workload at Westhill. The original rules are kept for the add-ons.
+
+**Core screens (run in all cases):**
+- **Aeration screen (B1): 3 arms × 3 species × n = 3 = 27 flasks**: still, gentle, high. The **low**
+  arm (25 mL/min) moves to the add-ons. S1 (high vs still, *Akashiwo* and *Thalassiosira*) and its
+  decision rule are unchanged. The secondary "high vs gentle" stays; "low vs still" becomes add-on only.
+- **Peroxide screen (B2): 39 flasks**: H₂O₂ 0, 0.8, 1.6 and 3.2 mg/L × 3 species × n = 3 (36) + the
+  3-pulse arm on *Nannochloropsis* (3). Moved to the add-ons: the **6.4 mg/L** dose (9), the **sodium
+  percarbonate** arm (9) and the **sodium carbonate** control (3). S3 (primary), its gates and the
+  "What it decides" rule are unchanged (6.4 mg/L was already above the 2.8 mg/L ceiling for the loop).
+  Secondaries (d) percarbonate vs H₂O₂ and (e) carbonate control become add-on only.
+- **H5 with three doses (core):** the ranking *Nannochloropsis* > *Thalassiosira* > *Akashiwo* is
+  checked at 0.8, 1.6 and 3.2 mg/L. **PASS:** it holds at all 3 doses **and** both larger species have
+  a point cut < 20% at 0.8 mg/L. **FAIL:** it holds at ≤ 1 dose. Otherwise INCONCLUSIVE. (If the
+  6.4 mg/L add-on is run, the original 4-dose rule is used instead and reported.)
+- **Half-life (B3), core: 3 flasks** of liquid H₂O₂ at 0.8 mg/L in plain seawater, plus every dosed
+  screen flask. The 3 percarbonate half-life flasks (and the percarbonate content check) move to the
+  add-ons with the percarbonate arm.
+- Total core flasks: 27 × 1 L and 42 × 250 mL (39 screen + 3 half-life). The two screens run one
+  after the other.
+
+**Optional add-ons (run only if time, space and materials allow):**
+
+| Add-on | Flasks | Answers |
+|---|---|---|
+| Aeration low arm (25 mL/min) × 3 species × 3 | 9 × 1 L | low vs still (dose-response for bubbling) |
+| H₂O₂ 6.4 mg/L × 3 species × 3 | 9 × 250 mL | top of the dose ladder; 4-dose H5 |
+| Sodium percarbonate (0.8 mg/L H₂O₂) × 3 species × 3, + 3 half-life flasks | 12 × 250 mL | does the real pond-algaecide product act like liquid H₂O₂? |
+| Sodium carbonate control (~2.0 mg/L) × *Nannochloropsis* × 3 | 3 × 250 mL | is any percarbonate effect from carbonate and pH? (only with the percarbonate arm) |
+
+Rules for the add-ons:
+- **Decided before the core screen starts, never after seeing its results.** Each add-on is either run
+  alongside its core screen (same inoculum, same day, randomised together) or not at all; the choice
+  is logged in the design log with the date.
+- If run, an add-on is analysed exactly as the original pre-registration says and reported as
+  **secondary**. An add-on can never change S1, S3 or a loop decision.
+- The carbonate control is run only together with the percarbonate arm.
+- If an add-on is not run, the write-up says so and why (space and time), and lists its question as
+  future work.
+- **To do before the first screen:** update `src/lab/bench_analysis.py` (`LAYOUTS`, the 3-dose H5
+  rule, and optional add-on arms) to match this amendment, and re-run its tests.
