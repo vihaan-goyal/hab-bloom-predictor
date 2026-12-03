@@ -384,3 +384,143 @@ Rules for the add-ons:
   future work.
 - **To do before the first screen:** update `src/lab/bench_analysis.py` (`LAYOUTS`, the 3-dose H5
   rule, and optional add-on arms) to match this amendment, and re-run its tests.
+
+### Amendment 2 (2026-12-01, Vihaan; DRAFT until Meghana Fernandez reviews it): sensors daily, live-cell counts before and after, regrowth as the final viability test
+
+**Written before any flask or tank has been inoculated and before any screen data exist.** Reason:
+advice from the Adult Sponsor (Meghana Fernandez, 2026-12-01). (1) Sensor readings alone can give the
+wrong answer, so they need to be confirmed with cell counts. (2) Counts must tell live cells from
+dead ones, especially at full bloom when cells clump. (3) The bloom must be called "down" with the
+same measure that triggered the treatment, so it can be graphed on one axis. This also replaces the
+every-2-days tank counts (about 830 counts) with about 400 counts in total.
+
+**1. Live-cell counts (all experiments).**
+- Every cell count is a **live-cell count**: a fresh sample is stained with **Evans blue**. Dead cells
+  take up the dye and live cells stay clear. Live cells/mL is computed only from clear cells. Dead
+  cells/mL is reported too.
+- **Limit (revised 2026-12-02):** Evans blue only shows membrane damage. A cell with a damaged
+  membrane can still recover, and a stressed cell with an intact membrane may never divide again. So
+  an Evans blue count is a fast "intact-membrane" count, **not** the final test of whether cells are
+  alive. The final test is the **regrowth assay** in section 5.
+- The stain concentration and incubation time come from a published phytoplankton protocol. They go
+  into `PROCEDURES.md` before the first screen and are checked once on a heat-killed sample, which
+  must stain ≥ 95% blue, and on a live culture.
+- Counts are done on fresh samples only. Lugol's preservation is **not** used, because it kills all
+  cells. Each chamber is photographed by phone through the microscope and counted later in ImageJ,
+  blind to the arms (A6).
+- **Clumps:** before loading the chamber, the sample is mixed by pipetting gently up and down 10
+  times. If cells still overlap too much to count, the sample is diluted and the dilution factor is
+  used (A1). Each cell that can be seen in a clump is counted. If clumps hide cells that cannot be
+  counted in more than 20% of the cells seen, the sample is flagged (`clumped = 1`). It is kept and
+  reported, and the code prints every decision that changes when flagged samples are dropped.
+- The 50-cell minimum (A1) stays.
+
+**2. Loop runs (B4, B5): the sensor is the one measure; counts confirm it.**
+- **One measure for everything:** the fluorometer reading (LED on − off counts, minus that day's
+  clean-seawater blank), taken daily in every tank. It triggers treatment, switches treatment OFF,
+  sets `C_ok`, and is the y-axis of every loop graph. Each tank is compared only with its own
+  warm-up level or with the pilot tanks, so no µg/L calibration is needed for a decision. (This
+  replaces the A1 line "It does not decide anything until the sensor is calibrated" for the loop
+  runs. The calibration is still done and reported.) DO and temperature are read daily in every tank
+  as supporting sensors and feed the forecast, as before.
+- **The trigger is unchanged:** forecast p ≥ 0.45 from the tank's sensors, with the rule trigger and
+  the handover rule (`00_CONTROL_LOOP.md`). **The OFF rule now uses the fluorometer for both methods**,
+  peroxide included (it used counts before). The confirmation counts below guard against peroxide
+  dimming the glow without killing cells.
+- **`C_ok`** = 50% of the mean pilot peak **fluorometer reading** (each pilot tank's highest daily
+  reading, averaged). It is fixed from the pilots before nutrients-in.
+- **Warm-up mean** = each tank's mean daily fluorometer reading from day 14 to day 21.
+- **Count schedule (live cells):**
+
+| Tanks | Counted |
+|---|---|
+| All tanks | day 0, day 21 (before nutrients-in), day 40 (end of the bloom phase) |
+| Treated tanks (B, C, D) | the day each ON episode starts, **before** treatment; the day each episode ends, **after** treatment (OFF or `MAX_ON`) |
+| Untreated tanks (A) | on the day arm B's first tank switches ON, and on the day arm B's last tank ends its first episode (matched control days) |
+| Pilot tanks | every 2 days through their bloom, to make the fluorometer-to-live-cell line that gives the graphs a second axis in cells/mL (reported, not tested) |
+
+- **New primary endpoints (same marks and A3 rule):**
+  - **H1-delay (aeration):** days from day 21 to day 40 with the tank's fluorometer reading below
+    `C_ok`, from daily readings (no interpolation needed). A tank missing more than 2 daily readings
+    gets no value. Mark **2 days**.
+  - **H1a (peroxide):** per tank, `r = ln(highest fluorometer reading from day 21 to day 45 ÷ warm-up
+    mean)`, cut `1 − exp(mean r_B − mean r_A)`. Mark **50%**.
+- **Confirmation by regrowth (revised 2026-12-02; decided now, applied to each loop's primary):**
+  - At the end of each B tank's first episode, that tank and the matched A tank (same day) each get
+    a regrowth assay (section 5). Confirmation cut = the **regrowth cut**, B vs A.
+  - **Peroxide: CONFIRMED** if the regrowth cut's point estimate is **≥ 25%** (half the mark).
+    **Aeration: CONFIRMED** if it is **> 0** (B's sample regrows to less than A's).
+  - **Headline:** a primary that PASSES on the sensor and is CONFIRMED is reported as **PASS**. A
+    sensor PASS that is **not** confirmed is reported as **INCONCLUSIVE** ("sensor effect not
+    confirmed by regrowth"), with both numbers shown. A FAIL or INCONCLUSIVE on the sensor stays
+    as it is; regrowth cannot rescue it.
+  - The Evans blue version (`r_c = ln(live count at the end of the first episode ÷ live count on
+    day 21)`, B vs A) is still computed and reported as a secondary, so the two viability measures
+    can be compared. It no longer decides anything.
+- **Secondary endpoints that used counts** (H1b, B vs C, H3, H4, H5 in the tank) are now computed on
+  the fluorometer. Their count versions are reported only where the schedule above gives the counts
+  (for example, the day-21 vs day-40 change). H4 also keeps its daytime-DO part, unchanged.
+- **Peroxide by cell size:** the small vs large live-cell counts (*Nannochloropsis* vs
+  *Thalassiosira*) are taken at the scheduled counts. The 5 µm size-fractionated fluorometer reading
+  (`03_PEROXIDE_BAG.md`) is taken on the same days.
+- **Exclusion "crash before treatment" (A7)** now uses the day-21 count against the day-0 count.
+
+**3. Screens (B1, B2): already count before and after; now live cells.**
+- **Aeration screen:** live counts at **0 h (before), 48 h (end of bubbling) and 96 h (end of
+  regrowth)**. The 24 h and 72 h counts are dropped. S1 (48 h) is unchanged. Regrowth after OFF is
+  now from the daily fluorometer readings (the day each bubbled arm's reading reaches the still
+  arm's 48 h reading), with the 96 h count as the check.
+- **Peroxide screen:** live counts at 0, 24 and 72 h, unchanged, because S3 (72 h), secondary (a)
+  and H5 (24 h) need them. Because the counts are now live counts, a cell that peroxide bleached but
+  did not kill is no longer counted as a cut.
+
+**4. Not changed:** the hypotheses, the marks, the arms, n = 4 tanks per arm, the safety rules
+(A9), *Artemia* (H2), blinding, randomisation, and Amendment 1.
+
+**5. Regrowth assay: the final viability test (added 2026-12-02, before any inoculation).**
+Reason: the Adult Sponsor pointed out that Evans blue enters any cell with a damaged membrane, so it
+cannot show on its own whether a cell is dead. The test that matters for a bloom is whether the cells
+can still divide. So a sample is moved into fresh medium and watched to see how much it regrows.
+- **Method:** mix the vessel (10 gentle inversions), take **1.0 mL**, and add it to **49 mL** of
+  fresh f/2 medium in artificial seawater (a 1:50 dilution) in a clean, labelled vessel. All
+  regrowth vessels are the same type, sit together under the culture light and temperature, and are
+  placed in random order. Vessels are coded so the reader is blind to the arm (A6).
+- **Readout:** fluorometer reading (LED on − off counts) in each regrowth vessel on **days 0, 2, 4
+  and 7**, minus the reading of a vessel of fresh medium only (the blank) taken the same day.
+- **Number used:** `F7` = the blank-subtracted day-7 reading. A reading at or below the detection
+  limit (blank mean + 3 SD of the blank, from its 4 readings) is set to the detection limit and
+  counted as **"no regrowth"**.
+- **Regrowth cut** (treated vs its control, same form as the other cuts):
+  `1 − exp(mean ln F7,treated − mean ln F7,control)`. Because every sample gets the same 1:50
+  transfer and the same 7 days, a lower `F7` means fewer cells were still able to divide. The day 0,
+  2 and 4 readings are reported as regrowth curves and are not tested.
+- **Where it is used:**
+  - **Peroxide screen (B2):** every flask in the S3 comparison (3-pulse and control,
+    *Nannochloropsis*) gets a regrowth assay from its **72 h** sample. **S3 also needs** a regrowth
+    cut of **≥ 25%** (point estimate). If the Evans blue cut PASSES but the regrowth cut is below
+    25%, S3 is INCONCLUSIVE ("cells bleached or damaged, not killed"). The other peroxide flasks get a
+    regrowth assay too, reported and not tested.
+  - **Aeration screen (B1):** no extra assay. Its 48 h to 96 h regrowth after bubbling stops already
+    measures recovery.
+  - **Loop runs (B4, B5):** the confirmation rule in section 2.
+- **Checks on the assay itself:** each batch of regrowth vessels includes one **heat-killed** sample
+  (must show no regrowth) and one sample from an **untreated** culture (must reach at least 4 times
+  its day-0 reading by day 7). If either check fails, every regrowth result from that batch is
+  INCONCLUSIVE and is not used to decide anything.
+- **Leftover peroxide:** the 1:50 transfer cuts any peroxide left in a sample at least 50-fold (for
+  example 0.8 mg/L becomes 0.016 mg/L), and by 72 h most of the dose has broken down. The H₂O₂ strip
+  reading at the time of sampling is recorded so a carry-over effect can be checked.
+- **Extra work:** about 30 vessels in the peroxide screen and about 16 per loop run (4 B tanks + 4
+  matched A tanks per method, plus the checks), each read 4 times. These are fluorometer readings,
+  not counts, so the count total below does not change.
+
+**Rough count total:** screens about 81 (aeration) + 117 (peroxide) ≈ 200. Loop runs about 90 per
+experiment plus about 20 per pair of pilot tanks ≈ 220. **About 400 live counts in total.**
+
+**To do before the first screen:** add the Evans blue protocol and the regrowth assay (section 5)
+to `PROCEDURES.md`, and add the regrowth vessels and extra f/2 medium to the materials list. Update
+`src/lab/bench_analysis.py` (live/dead columns, the `clumped` flag, fluorometer-based loop
+endpoints, the regrowth cut and its assay checks, the regrowth-based confirmation rule) and re-run
+its tests. Bring
+`00_CONTROL_LOOP.md` (peroxide OFF rule) in line with this amendment. Open question 5 is settled
+by this amendment for the loop runs: the sensor decides, and counts confirm.
