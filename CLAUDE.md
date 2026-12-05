@@ -75,6 +75,15 @@ The current plan is in `notes/mitigation/`:
 Update `notes/SCIENTIFIC_METHOD.md` (question, hypotheses, variables, results, conclusion)
 with what changed. It is the one-page truth of the project.
 
+## Lab logbook
+
+`notes/LOGBOOK.md` is the dated record of hands-on work and project events (cultures, supplies,
+meetings, approvals, decisions). Whenever Vihaan reports doing something, have a background agent
+append an entry (he asked on 2026-12-05 that logging never holds up the chat), following the rules at
+the top of that file: next `L-###` ID, the date it happened, a tag, a
+source, "not recorded" for missing details, and never edit or delete an old entry. Keep the culture
+register table current.
+
 ## Experiment scripts
 
 One-off experiments that are not part of the main pipeline are archived in

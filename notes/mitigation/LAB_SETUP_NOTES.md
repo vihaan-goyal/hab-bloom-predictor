@@ -9,7 +9,10 @@ themselves live in `BENCH_PREREG.md` (amendment 1) and `LOOP_PREREG.md`; this fi
 - Supply list (Google Sheet, live totals, color-coded status): "Westhill Algae Lab - Supply List"
   (id `1tb2EYjCVKs7Y4btQuE4JYmLMr_37Sv5ddqhl0Lv93mI`).
 - Borrow and rent sources (Sheet): id `1AR-WvmOHvn8a41hJgr0_RieEjyoxdhdHY8X_7vv88dE`.
-- Teacher summary (Google Doc): "Westhill Algae Lab - Project Summary for Teachers".
+- Teacher summary (Google Doc): "Westhill Algae Lab - Project Summary for Teachers" (Nov 30; pre-amendment 2).
+- **For Ms. Grant** (science head, helping set up the lab; Google Doc, 2026-12-03, includes amendments 1-2 and the regrowth tubes): "Westhill Algae Lab - For Ms. Grant" (id `1iMQmtZd6n0jn_3CW9rP73FV5VTYJ8QenhkbSk7JyCwc`).
+- **Full procedure for Ms. Grant** (Google Doc, 2026-12-04; every step, number and definition, school vs home scale (6 L vs 4 L), open items; Georgia font; includes *Akashiwo*): now titled "Westhill HAB Lab - Full Procedure" (renamed by Vihaan; id `1E93S9Rj8HcD5Swm4rmJXzDVbFdUiSZiQd4Q_oFhkAgY`). Split into 10 document tabs on 2026-12-04: 1. Big picture; 2. Glossary; 3-4. Variables, controls; 5-6. Safety, supplies; 7. Shared procedures; 8. Aeration screen; 9-10. Peroxide screen, pump; 11. Tank runs; 12-14. People, home, timeline; 15. Not decided yet.
+- **Diagrams for that doc (2026-12-05):** `python src/viz/generate_procedure_diagrams.py` writes 7 PNGs to `figures/lab/procedure/` (tanks and groups, tank-run timeline, how the device decides, aeration and peroxide screen layouts, experiment order, regrowth test). They are drawings of the design with no data, and are pasted into tabs 1, 7, 8, 9-10 and 11. If the design changes, edit the script, re-run it and replace the picture in the doc. Source HTML is not in the repo; edit the doc directly.
 
 ## Decisions (all made before any flask or tank was inoculated)
 | Date | Decision | Why |
@@ -52,10 +55,16 @@ pre-registered and report as secondary.
 - Feb 15: CSEF project deadline.
 
 ## Money
+- **2026-12-04: the CSEF mini-grant is not running this year** (email from CSEF, per Vihaan). The $496.74 of grant items (*Akashiwo* $282 with shipping, Reef Legends order $75, peroxide kit, GF/F, acetone, cuvettes) need another source: borrow acetone/cuvettes from school, ask Meghana for GF/F, ask Ms. Grant about the school placing the *Akashiwo* order. *Akashiwo* stays in the plan (Vihaan, 2026-12-04).
 - Mini-grant requested $496.74; actual prices of the grant items ≈ $611 (peroxide kit ~$109 vs $55, GF/F ~$122 vs $55). Tell the grant teacher.
 - Live totals by Device vs Experiments are at the top of the supply sheet.
 
 ## Open items
+- [ ] **Starter culture age (checked 2026-12-05).** CSEF referred the project to its SRC on Nov 30; no approval email yet, so no culturing. The kit starter is 1 mL of dense culture in a 1.5 mL tube. The seller (algaeresearchsupply.com, "How to Culture Algae") says start within 24-48 h, and that a culture opened and lit "will hold for about a week"; "if it is green, it is alive". The kit arrived Nov 17, so it is past that. Check the tube colour and confirm the label says *Nannochloropsis* (the link Vihaan sent on 12-05 was the spirulina kit page). **Decision (Vihaan, 2026-12-05):** the tubes are still green, so he is starting the stock culture now from this kit instead of buying another; this is keeping the starter alive, not an experimental flask or tank, and no treatment or measurement for a hypothesis is done on it. Logged in `notes/LOGBOOK.md` (L-009, L-010); tell Meghana. Scale-up from 1 mL is slow (lag 1-10 days, then about 10% more volume a day, never dilute more than 1:4), so the stock culture, not the tanks, sets the earliest day 0.
+- [ ] From the Ms. Grant meeting (2026-12-04): meeting with Ms. Grant + mom (mom may supervise at school or home); ask Mrs. Brown whether a parent can be Designated Supervisor and whether a location change (Westhill/home) needs new forms; home-scale fallback = 4 L tanks (needs a LOOP_PREREG amendment before inoculation).
+- [ ] Still unset before the first screen: starting cells/mL, Evans blue protocol, heat-kill temperature/time, how the submerged head reads 36 tanks a day.
+- [ ] Amendment 2 says "about 30" regrowth vessels for the peroxide screen; all 39 flasks + 3 checks is 42. Fix the estimate when the amendment is finalised.
+- [ ] Meet Ms. Grant with the doc: room/benches, Designated Supervisor, break access, ~60 × 50 mL tubes, hot plate/water bath, Evans blue SDS for Form 3.
 - [ ] CT DEEP reply (multiparameter meter, sonde side-by-side, chlorophyll lab samples); follow up Dec 3. Backups: school, Save the Sound, rent (ProDSS ~$552/week).
 - [ ] Rinaldi questions (Setup Plan section 2).
 - [ ] Mrs. Brown: how Forms 1/1A/1B are submitted (email drafted 11-29).
