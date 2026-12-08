@@ -1,9 +1,73 @@
 # Execution plan: bloom-disruption experiments (aeration and peroxide)
 
+> **Partly superseded (2026-12-06).** The tank experiment is now one 14-tank run on a store-bought
+> dinoflagellate mix (`BENCH_PREREG.md` amendment 4, draft, sections 1 to 10). The current plan is
+> summarised in "Plan change 2026-12-06" below, and the step-by-step procedure is `PROCEDURES.md`
+> (a mirror of the Google Doc, Drive id `18_j4tXnfQK87h6yIQizDZurGGT3vy0c-Om96Zie3RCc`). Sections 3
+> to 8 below (hypothesis wording, timeline, layouts, shopping list) describe the older plan; the
+> evidence reviews and the reasons for the doses still stand.
+
 Written 2026-09-25. Built from the five evidence reviews in `evidence/` (123 sources in total)
 and the shared loop in `00_CONTROL_LOOP.md`. **Updated 2026-10-01: the treatments are now
 aeration and peroxide only** (see "Plan change 2026-10-01" below). **Nothing hands-on starts until
 the sponsor (Designated Supervisor) and forms are signed.**
+
+## Plan change 2026-12-06
+
+Decided by Vihaan (the tank design with Meghana Fernandez) between 2026-12-05 and 2026-12-06,
+**before any experimental flask or tank was inoculated.** Sources: logbook L-030 to L-056;
+`BENCH_PREREG.md` amendments 3 and 4 (both drafts). Where this section and the older sections below
+disagree, this section is current.
+
+| Was | Now |
+|---|---|
+| 36 tanks in two loop runs (aeration, peroxide), arms A-D, n = 4, pilots | **One run of 14 tanks, 6 L, 45 days, one tank per group. No pilots, no false-alarm arm** |
+| *Akashiwo sanguinea* as the dinoflagellate | **Main culture: Carolina Marine Dinoflagellate Mixture (item 151372; listing names *Amphidinium*, *Gymnodinium*, *Prorocentrum*), three bottles planned, not ordered; exact species not confirmed.** Fallbacks to compare if obtained: Sound-collected water (only with Mrs. Brown's written answer) and David's culture. *Nannochloropsis* and *Thalassiosira* kept for side tanks |
+| Groups: untreated, forecast, reactive, false alarm | **Start time:** at forecast, 3 days later, at bloom, plus untreated. The backup start rule is kept |
+| Two treatments in separate runs | **Three treatments side by side:** air, peroxide, air + peroxide |
+| Pilot tanks set the bloom level | **Bloom line is 10 µg/L chlorophyll**, so the sensor must be calibrated to µg/L before day 0 (§14) |
+| Brine shrimp (*Artemia*) safety test | **Removed** (amendment 3). H2 is not tested; no safety claim for animals |
+| Vessels carry blind codes; a second person holds the key | **No blinding** (Vihaan, 2026-12-07, L-060): plain labels with code, alga and treatment; random bench positions stay |
+| Live-cell counts (hemocytometer, Sedgewick-Rafter, Evans blue) | **Removed.** The fluorometer reading in µg/L is the main measure; the regrowth test (5 mL into 45 mL of fresh f/2, day 7 decides, day 14 added) shows killing. The microscope is only for looking |
+| PASS / FAIL on tanks | **Tank results are descriptive** (ordering of tanks, "in this one run"). The flask screens keep their pass rules; S3 is a >= 50% sensor cut at 72 h plus a >= 25% regrowth cut |
+| Air in 48 h rounds | **24 h rounds** |
+| Combined treatment not planned | **Air on for the whole episode; peroxide (0.8 mg/L) at 0, 24 and 48 h, three doses at most, each only if leftover peroxide is 0.5 mg/L or less** |
+| Tanks cooled to 12-15 °C | **Room temperature throughout** |
+| Upper pH limit open | **Same-alga untreated tank's highest pH + 0.2, held between 8.6 and 9.0** |
+| No pigment pictures | **Paper chromatography of every tank before and after treatment, poster visual only.** Sample vacuum-filtered through GF/F, filtrate poured back; acetone for the extract and as the paper solvent |
+| Warm-up water: f/2 trace metals and vitamins at the normal dose, nitrate stock for warm-up N | **Diluted f/2 (1 mL f/2 in 99 mL distilled water) at 0.1 mL/L (0.6 mL per 6 L tank) replaces the warm-up nitrate dose** (~0.9 µM N vs 0.7 µM target). The seller's f/2 is one bottle (L-082 to L-084), so metals and vitamins cannot be added alone. Phosphate, silicate and the pulse are unchanged. Vihaan 2026-12-07 (L-085); DRAFT, pending Ms. Fernandez; vitamins and metals at 1/1000 of the f/2 dose is a stated limitation |
+
+Tank table (14):
+
+| Tanks | Culture | Treatment starts | Treatment |
+|---|---|---|---|
+| 1 | Dinoflagellate mix | never | untreated |
+| 1 | *Nannochloropsis* | never | untreated |
+| 1 | *Thalassiosira* | never | untreated |
+| 3 | Dinoflagellate mix | at forecast | air + peroxide; air; peroxide |
+| 3 | Dinoflagellate mix | 3 days later | air + peroxide; air; peroxide |
+| 3 | Dinoflagellate mix | at bloom | air + peroxide; air; peroxide |
+| 1 | *Nannochloropsis* | at forecast | peroxide |
+| 1 | *Thalassiosira* | at forecast | air |
+
+Screens are unchanged in size (aeration 27 flasks, peroxide 39 plus 3 for the half-life test) but are
+read with the sensor, not by counting.
+
+**Open (2026-12-06):** Carolina's answers on exact species, toxins, bottle volume and shipping; the
+light level; how fast the mix grows; the size of the school's Buchner funnel (Ms. Dodita has one, 12-07); the SRC answer; the
+bloom-pulse size and day-0 starting amount; per-tank firmware and `bench_analysis.py` (still
+count-based); Meghana's agreement to the Dec 6 measurement changes.
+
+**2026-12-07 evening: three proposals, none decided (pending Ms. Fernandez / Meghana; logbook L-094 to L-096).**
+(1) All three algae combined in every tank (one dinoflagellate not yet chosen, plus *Nannochloropsis* and
+*Thalassiosira*); if adopted it replaces "Dinoflagellate mix in 10 tanks + 4 side tanks" in the table above.
+(2) Claude's suggested layout, not chosen: 4 untreated; air at forecast 2; air at bloom 2; peroxide at forecast 2;
+peroxide at bloom 2; 2 flexible (drops the 3-days-later arm and the combined treatment). (3) Two extra freshwater
+tanks (Ms. Fernandez, as Vihaan reported it). Details and open questions: `LAB_SETUP_NOTES.md` open items and
+`BENCH_PREREG.md` Amendment 4 section 13. Also a FINDING the same day: *Nannochloropsis* probably grows about
+0.2-0.4 per day here, so a bloom may take 5-10 days, not 1-2 (`LAB_SETUP_NOTES.md`, "Growth-rate literature
+check"); this may bear on the timeline, and early January is a more realistic day 0 than Dec 21 (Claude's estimate,
+not a decision).
 
 ## Plan change 2026-10-01
 

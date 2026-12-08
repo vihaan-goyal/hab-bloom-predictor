@@ -70,6 +70,11 @@ The current plan is in `notes/mitigation/`:
 - `PROCEDURES.md`, `MATERIALS_LIST.md`, `WATER_RECIPE.md`;
 - one file per method.
 
+## Device work
+
+For anything about the device (sensing head, ESP32 firmware, dosing module, relays), read
+`hardware/DEVICE_BRIEF.md` first and keep it current.
+
 ## End of every session
 
 Update `notes/SCIENTIFIC_METHOD.md` (question, hypotheses, variables, results, conclusion)

@@ -7,6 +7,13 @@
 > re-run section comes from `data/sim/method_summary.csv` and `data/sim/method_design_*.csv`
 > (`python src/sim/method_mc.py`, 2,000 draws per method, seed 42).
 
+> **2026-12-07 note (FINDING, medium to low confidence; parameter NOT changed):** a literature check by a
+> research agent suggests `mu_small` in `src/sim/method_params.csv` (0.8-1.4 per day, from *Micromonas*-type
+> data) is probably too high for the bench conditions (about 30-55 µmol photons m-2 s-1, 12:12, 20-23 C, air only,
+> low nutrients). *Nannochloropsis* there probably grows about 0.2-0.4 per day, so going from 2.5 to 10 µg/L would
+> take roughly 5-10 days, not 1-2. The simulation results below still use the old value. Sources and caveats:
+> `LAB_SETUP_NOTES.md`, "Growth-rate literature check (2026-12-07)".
+
 ## Re-run, 2026-09-28: the protocol as planned
 
 **What changed:**

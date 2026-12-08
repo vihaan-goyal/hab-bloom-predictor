@@ -4,8 +4,9 @@
 Run:  python src/viz/generate_procedure_diagrams.py
 Writes PNGs to figures/lab/procedure/.
 
-These are drawings of the bench design (BENCH_PREREG.md amendments 1-2,
-LOOP_PREREG.md, 00_CONTROL_LOOP.md). They contain no measurements.
+These are drawings of the 14-tank plan (BENCH_PREREG.md amendments 1-4, amendment 4
+still a draft; the procedure doc mirrored in notes/mitigation/PROCEDURES.md).
+They contain no measurements.
 """
 import math
 import os
@@ -205,102 +206,100 @@ N, I = ("normal", "normal"), ("normal", "italic")
 
 # ---------------------------------------------------------------- 1. tanks and groups
 def fig_tanks():
-    fig, ax = fig_ax(6.6)
-    top = 6.5
+    fig, ax = fig_ax(7.2)
+    top = 7.1
     rw, rh = 3.6, 0.78
     box(ax, (W - rw) / 2, top - rh, rw, rh, SLATE, r=0.05)
-    put(ax, W / 2, top - 0.13, ["36 tanks, 6 L of seawater each"], 11.5, "bold", WHITE)
-    put(ax, W / 2, top - 0.46, ["Two runs at the same time, plus 2 spare tanks"], 8.3, color=WHITE)
+    put(ax, W / 2, top - 0.13, ["14 tanks, 6 L of seawater each"], 11.5, "bold", WHITE)
+    put(ax, W / 2, top - 0.46, ["One run of 45 days, plus 2 spare boxes"], 8.3, color=WHITE)
 
-    y = top - rh
-    run_w, run_h = 2.98, 0.88
-    cxl, cxr = 0.18 + run_w / 2, W - 0.18 - run_w / 2
-    yb, run_top = y - 0.2, y - 0.4
-    line(ax, [W / 2, W / 2], [y, yb])
-    line(ax, [cxl, cxr], [yb, yb])
-    line(ax, [cxl, cxl], [yb, run_top])
-    line(ax, [cxr, cxr], [yb, run_top])
-    runs = [
-        (cxl, "air", "Aeration run: 18 tanks",
-         [("Algae: ",) + N, ("Akashiwo",) + I, (", the big swimming one",) + N],
-         "Treatment: bubbling air, 48 hours at a time"),
-        (cxr, "per", "Peroxide run: 18 tanks",
-         [("Algae: ",) + N, ("Nannochloropsis",) + I, (" mixed with ",) + N, ("Thalassiosira",) + I],
-         "Treatment: one 0.8 mg/L peroxide dose a day, 3 at most"),
-    ]
-    for cx, key, title, parts, treat in runs:
-        card(ax, cx - run_w / 2, run_top, run_w, run_h, key)
-        yy = put(ax, cx, run_top - 0.13, [title], 9.8, "bold")
-        yy = rich(ax, cx, yy - 0.06, parts, 7.8)
-        put(ax, cx, yy - 0.02, wrap(treat, run_w - 0.24, 7.8), 7.8)
+    y = top - rh - 0.22
+    put(ax, W / 2, y, ["9 treated tanks of the dinoflagellate mix: one tank in each box"], 9.4, "bold")
+    y -= 0.3
+    lw_, m, g = 1.3, 0.2, 0.07
+    cw = (W - 2 * m - lw_ - 3 * g) / 3
 
-    rb = run_top - run_h
-    yb2 = rb - 0.3
-    cw, gap = 1.17, 0.075
-    xs = row_x(5, cw, gap)
-    cxs = [x + cw / 2 for x in xs]
-    card_top = yb2 - 0.3
-    line(ax, [cxl, cxl], [rb, yb2])
-    line(ax, [cxr, cxr], [rb, yb2])
-    line(ax, [cxs[0], cxs[-1]], [yb2, yb2])
-    for cx in cxs:
-        line(ax, [cx, cx], [yb2, card_top])
-    lab = "Each run has these same 5 groups"
-    pw = tw(lab, 7.8, "bold") + 0.26
-    box(ax, W / 2 - pw / 2, yb2 - 0.12, pw, 0.24, WHITE, edge=LINE, lw=1.0, r=0.05, z=3)
-    put(ax, W / 2, yb2 + 0.078, [lab], 7.8, "bold", MUTED)
+    def hx(c):
+        return m + lw_ + g + c * (cw + g)
 
+    heads = [("Air and peroxide", "air on the whole time, one dose a day", "B"),
+             ("Air only", "24 hours at a time", "air"),
+             ("Peroxide only", "one 0.8 mg/L dose a day, 3 at most", "per")]
+    hh = 0.62
+    for c, (t, s, key) in enumerate(heads):
+        card(ax, hx(c), y, cw, hh, key, strip=0.07, r=0.05)
+        yy = put(ax, hx(c) + cw / 2, y - 0.07, [t], 8.6, "bold")
+        put(ax, hx(c) + cw / 2, yy - 0.01, wrap(s, cw - 0.14, 6.9), 6.9)
+    y -= hh + g
+    rows = [("At forecast", "starts the day the forecast fires"),
+            ("3 days later", "starts 3 days after it fires"),
+            ("At bloom", "starts when the tank passes 10 µg/L")]
+    rh2 = 0.62
+    for nm, sub in rows:
+        box(ax, m, y - rh2, lw_, rh2, PALE[0], r=0.05)
+        yy = put(ax, m + 0.09, y - 0.1, [nm], 8.4, "bold", ha="left")
+        put(ax, m + 0.09, yy - 0.01, wrap(sub, lw_ - 0.16, 6.8), 6.8, color=MUTED, ha="left")
+        for c, (_, _, key) in enumerate(heads):
+            box(ax, hx(c), y - rh2, cw, rh2, "#f3f5f8", r=0.05, z=1)
+            tank(ax, hx(c) + cw / 2, y - rh2 / 2, w=0.34, h=0.26, water=COL[key][1])
+        y -= rh2 + g
+    put(ax, W / 2, y - 0.04,
+        wrap("Down a column: what starting earlier does for one treatment. Across a row: which treatment "
+             "did the most at one start time.", W - 0.6, 7.4), 7.4, color=MUTED)
+
+    y -= 0.62
+    put(ax, W / 2, y, ["The other 5 tanks"], 9.4, "bold")
+    ctop = y - 0.3
+    cw3, gap3 = 1.98, 0.1
+    xs = row_x(3, cw3, gap3)
     groups = [
-        ("A", "A: Untreated", "4 tanks",
-         "Gets nutrients on day 21 and blooms. Never treated. This is the baseline everything else is compared with."),
-        ("B", "B: Forecast", "4 tanks",
-         "Gets nutrients. The device switches treatment on when its forecast says a bloom is coming."),
-        ("C", "C: Late", "4 tanks",
-         "Gets nutrients. Treated only once the bloom reaches half its expected peak, which is how blooms are handled today."),
-        ("D", "D: False alarm", "4 tanks",
-         "No nutrients, so no bloom. Treated anyway on day 21, to see what a wrong alert costs."),
-        ("P", "Pilot", "2 tanks",
-         "Gets nutrients early, about day 7. Shows how big the bloom gets and sets the \"no bloom\" level."),
+        ("A", "Untreated", "3 tanks", [("one of each alga", "normal", "normal")],
+         "Dinoflagellate mix, Nannochloropsis and Thalassiosira. Never treated. Each is the baseline "
+         "for the treated tanks of the same alga.", 3),
+        ("per", "Peroxide", "1 tank", [("Nannochloropsis", "normal", "italic")],
+         "A small alga. Peroxide only, starting the day the forecast fires.", 1),
+        ("air", "Air", "1 tank", [("Thalassiosira", "normal", "italic")],
+         "A diatom. Air only, starting the day the forecast fires.", 1),
     ]
-    pad, fs_t, fs_s, fs_b = 0.09, 8.8, 7.4, 7.2
-    bodies = [wrap(g[3], cw - 2 * pad, fs_b) for g in groups]
+    pad, fs_t, fs_s, fs_b = 0.1, 8.8, 7.4, 7.2
+    bodies = [wrap(g_[4], cw3 - 2 * pad, fs_b) for g_ in groups]
     n = max(len(b) for b in bodies)
     icon_h, strip = 0.3, 0.1
-    ch = 0.1 + lh(fs_t) + lh(fs_s) + 0.05 + n * lh(fs_b) + 0.08 + icon_h + strip
-    for x, cx, g, body in zip(xs, cxs, groups, bodies):
-        card(ax, x, card_top, cw, ch, g[0], strip=strip)
-        yy = put(ax, cx, card_top - 0.1, [g[1]], fs_t, "bold")
-        yy = put(ax, cx, yy, [g[2]], fs_s, color=MUTED)
+    ch = 0.1 + lh(fs_t) + lh(fs_s) + lh(fs_s) + 0.05 + n * lh(fs_b) + 0.08 + icon_h + strip
+    for x, g_, body in zip(xs, groups, bodies):
+        cx = x + cw3 / 2
+        card(ax, x, ctop, cw3, ch, g_[0], strip=strip)
+        yy = put(ax, cx, ctop - 0.1, [g_[1]], fs_t, "bold")
+        yy = put(ax, cx, yy, [g_[2]], fs_s, color=MUTED)
+        yy = rich(ax, cx, yy, g_[3], fs_s)
         put(ax, cx, yy - 0.05, body, fs_b)
-        k = 2 if g[0] == "P" else 4
-        iy = card_top - ch + strip + icon_h / 2 + 0.02
-        for j in range(k):
-            tank(ax, cx + (j - (k - 1) / 2) * 0.24, iy, water=COL[g[0]][1])
-
-    foot = ("4 + 4 + 4 + 4 + 2 = 18 tanks in each run. Groups A to D sit side by side, under the "
-            "same light, on the same days.")
-    put(ax, W / 2, card_top - ch - 0.14, wrap(foot, W - 0.6, 7.6), 7.6, color=MUTED)
+        iy = ctop - ch + strip + icon_h / 2 + 0.02
+        for j in range(g_[5]):
+            tank(ax, cx + (j - (g_[5] - 1) / 2) * 0.26, iy, water=COL[g_[0]][1])
+    foot = ("9 + 3 + 2 = 14 tanks. They all sit under the same light and get the same nutrients on "
+            "the same days.")
+    put(ax, W / 2, ctop - ch - 0.14, wrap(foot, W - 0.6, 7.6), 7.6, color=MUTED)
     save(fig, "tanks_and_groups.png")
 
 
 # ---------------------------------------------------------------- 2. tank run timeline
 def fig_timeline():
-    fig, ax = fig_ax(4.9)
-    top = 4.8
+    fig, ax = fig_ax(4.6)
+    top = 4.5
     x0, x1 = 0.3, 6.2
 
     def X(d):
         return x0 + d * (x1 - x0) / 45.0
 
-    put(ax, W / 2, top, ["One tank run, day by day (45 days)"], 10.5, "bold")
+    put(ax, W / 2, top, ["The tank run, day by day (45 days)"], 10.5, "bold")
     cw, gap = 1.17, 0.075
     xs = row_x(5, cw, gap)
     events = [
-        (0, "A", "Day 0", "Fill the tanks, add the algae, first live count."),
-        (7, "P", "About day 7", "The 2 pilot tanks in each run get their nutrients early."),
+        (0, "A", "Day 0", "Fill the 14 tanks, add the algae, take the first sensor reading."),
+        (14, "B", "Days 14 to 21", "Each tank's normal level is measured. This is its warm-up mean."),
         (21, "per", "Day 21",
-         "Live count. Nutrients go into A, B and C. D is switched on by hand. The device starts deciding for B."),
-        (40, "C", "Day 40", "Live count in every tank. No new treatments after this."),
+         "Nutrients go into every tank. The device starts deciding for the 11 treated tanks."),
+        (40, "C", "Day 40", "Cool-down starts. Readings continue, and no new treatments are started."),
         (45, "D", "Day 45", "Last readings. Then bleach everything and clean up."),
     ]
     pad, fs_t, fs_b = 0.09, 8.6, 7.2
@@ -329,45 +328,42 @@ def fig_timeline():
                 family=FONT, weight="bold", color=INK, zorder=5)
 
     yb = bar_top - bar_h
-    for d, date in [(0, "Dec 21"), (7, "Dec 28"), (21, "Jan 11"), (40, "Jan 30"), (45, "Feb 4")]:
+    for d, date in [(0, "Dec 21"), (14, "Jan 4"), (21, "Jan 11"), (40, "Jan 30"), (45, "Feb 4")]:
         line(ax, [X(d), X(d)], [yb, yb - 0.06], lw=1.0)
         ha = "left" if d == 0 else ("right" if d == 45 else "center")
         put(ax, X(d), yb - 0.09, ["Day %d" % d], 7.4, "bold", ha=ha)
         put(ax, X(d), yb - 0.09 - lh(7.4), [date], 7.0, color=MUTED, ha=ha)
 
-    yk = yb - 0.55
-    line(ax, [X(14), X(14), X(21), X(21)], [yk + 0.05, yk, yk, yk + 0.05], lw=1.0)
-    put(ax, X(17.5), yk - 0.05,
-        ["Days 14 to 21: each tank's normal level is measured (the warm-up mean)"], 7.2, color=MUTED)
-
-    ys = yk - 0.34
+    ys = yb - 0.52
     box(ax, 0.3, ys - 0.3, W - 0.6, 0.3, PALE[0], r=0.05)
     put(ax, W / 2, ys - 0.075, ["Every day, in every tank: sensor reading, pH, temperature and oxygen"],
         7.8, "bold")
-    put(ax, W / 2, ys - 0.37, ["Dates assume day 0 is Dec 21."], 6.8, color=MUTED)
+    put(ax, W / 2, ys - 0.37, ["Dates assume day 0 is Dec 21. If the start slips, every date slides with it."],
+        6.8, color=MUTED)
     save(fig, "tank_run_timeline.png")
 
 
 # ---------------------------------------------------------------- 3. how the device decides
 def fig_decide():
-    fig, ax = fig_ax(8.6)
-    top = 8.5
-    put(ax, W / 2, top, ["How the device decides for a group B tank"], 10.5, "bold")
+    fig, ax = fig_ax(9.0)
+    top = 8.9
+    put(ax, W / 2, top, ["How the device decides for a treated tank"], 10.5, "bold")
     x0, w, pad = 1.0, 3.5, 0.1
     cx = x0 + w / 2
     fs_t, fs_b = 9.0, 7.5
     nodes = [
         ("B", False, "Every day",
-         "Read the tank: chlorophyll sensor, oxygen and temperature. Run the forecast."),
-        ("A", True, "Is a bloom coming?",
-         "Yes if the forecast is 0.45 or higher. Backup rule: the reading went up 2 days in a row and is "
-         "more than 2 times normal, and the forecast is still quiet 2 days later."),
+         "Read the tank: chlorophyll sensor, oxygen, temperature and salinity. Run the forecast."),
+        ("A", True, "Has this tank's start come?",
+         "The forecast fires the first day it reaches 0.45. Each arm then waits a different time "
+         "(see the box). Backup rule: the reading went up 2 days in a row and is more than 2 times "
+         "normal, and the forecast is still quiet 2 days later."),
         ("per", False, "Treatment ON",
-         "Aeration: 48 hours of air. Peroxide: one 0.8 mg/L dose, given only if 0.5 mg/L or less is "
-         "left in the water."),
-        ("C", False, "Check again", "After 48 hours for air, or 24 hours for peroxide."),
+         "Air: 24 hours of air. Peroxide: one 0.8 mg/L dose, given only if 0.5 mg/L or less is left "
+         "in the water. Air and peroxide: the air stays on, with a dose at 0, 24 and 48 hours."),
+        ("C", False, "Check again", "24 hours later."),
         ("A", True, "Time to switch off?",
-         "Yes if all three are true: the forecast is under 0.36, the reading is under C_ok, and the "
+         "Yes if all three are true: the forecast is under 0.36, the reading is under 10 µg/L, and the "
          "reading is not rising. Also yes at the limit (192 hours of air or 3 doses), or if the reading "
          "stays under 80% of normal for 2 days."),
         ("D", False, "Treatment OFF", "Keep reading the tank every day."),
@@ -421,17 +417,22 @@ def fig_decide():
         box(ax, nx, ytop - h, nw, h, COL[key][0], r=0.06)
         yy = put(ax, nx + 0.09, ytop - 0.09, [title], 8.0, "bold", ha="left")
         put(ax, nx + 0.09, yy - 0.03, bl, 7.0, ha="left")
+        return ytop - h
 
-    note(geo[1][0], "pale", "The other groups",
-         ["C switches on when its reading reaches half the pilot peak.",
-          "D is switched on by hand on day 21."])
-    note(geo[2][0], "warn", "Safety stop, any time",
-         ["• Oxygen under 4 mg/L", "• pH outside the safe range", "• Peroxide left over 2.8 mg/L",
-          "• Brine shrimp harmed", "Treatment goes off in that tank and it is logged."])
+    b1 = note(geo[0][0], "pale", "When each arm starts",
+              ["At forecast: the day the forecast fires.",
+               "3 days later: 3 days after it fires, or the day the tank passes 10 µg/L if that "
+               "comes first.",
+               "At bloom: the first day the tank reads above 10 µg/L, whatever the forecast said."])
+    y2 = min(geo[2][0], b1 - 0.14)
+    b2 = note(y2, "warn", "Safety stop, any time",
+              ["• Oxygen under 4 mg/L: peroxide off, air stays on", "• pH outside the safe range",
+               "• Peroxide left over 2.8 mg/L",
+               "The stop is logged and the tank stays in its group."])
     line(ax, [x0 + w, nx], [mid(2), mid(2)], lw=1.2, color=COL["warn"][1], ls=(0, (3, 2)))
-    note(geo[4][0], "pale", "What the words mean",
+    note(min(geo[4][0], b2 - 0.14), "pale", "What the words mean",
          ["Normal: the tank's own average reading from day 14 to day 21.",
-          "C_ok: the \"no bloom\" level, half of the pilot tanks' peak."])
+          "10 µg/L: the bloom line, the same chlorophyll level the forecast model was trained on."])
     save(fig, "how_the_device_decides.png")
 
 
@@ -485,13 +486,13 @@ def fig_aeration_screen():
     heads = [("Still", "no air", "#e4e7f5"), ("Gentle", "a few bubbles a second", "#cfeaf5"),
              ("High", "300 mL of air a minute", "#9fd0ea")]
     rows = [("Nannochloropsis", "small", True), ("Thalassiosira", "medium, a diatom", True),
-            ("Akashiwo", "large, a swimmer", True)]
+            ("Dinoflagellate mix", "three kinds, swimmers", False)]
     screen("aeration_screen_layout.png", "Aeration screen: 3 airflows × 3 algae × 3 flasks = 27 flasks",
            heads, rows, has=lambda r, c: True, liquid=lambda r, c: ALGAE,
            bubbles=lambda r, c: (0, 2, 7)[c], highlight={(2, 0), (2, 2)},
            foot=["Each flask holds 500 mL of culture in a 1 L flask. The air runs for 48 hours, then stays "
-                 "off for 48 hours. Live counts at 0, 48 and 96 hours, sensor readings every day.",
-                 "Dashed boxes are the main comparison: Akashiwo, high against still. It needs at least a "
+                 "off for 48 hours. Sensor readings every day, from 0 to 96 hours.",
+                 "Dashed boxes are the main comparison: the dinoflagellate mix, high against still. It needs at least a "
                  "30% cut, and Thalassiosira has to be cut by less than 20%."])
 
 
@@ -501,7 +502,7 @@ def fig_peroxide_screen():
              ("1.6 mg/L", "one dose", dose[2]), ("3.2 mg/L", "one dose", dose[3]),
              ("0.8 mg/L × 3", "days 0, 1 and 2", dose[4])]
     rows = [("Nannochloropsis", "small", True), ("Thalassiosira", "medium, a diatom", True),
-            ("Akashiwo", "large, a swimmer", True), ("Seawater only", "half-life test, no algae", False)]
+            ("Dinoflagellate mix", "three kinds, swimmers", False), ("Seawater only", "half-life test, no algae", False)]
 
     def has(r, c):
         return (r < 3 and (c < 4 or r == 0)) or (r == 3 and c == 1)
@@ -509,10 +510,10 @@ def fig_peroxide_screen():
     screen("peroxide_screen_layout.png", "Peroxide screen: 39 flasks, plus 3 half-life flasks",
            heads, rows, has=has, liquid=lambda r, c: ("#d6ecf7" if r == 3 else dose[c]),
            bubbles=lambda r, c: 0, highlight={(0, 0), (0, 4)},
-           foot=["Each flask holds 200 mL in a 250 mL flask. Live counts at 0, 24 and 72 hours. Brine "
-                 "shrimp test at 24 and 96 hours. A regrowth tube from every algae flask at 72 hours.",
+           foot=["Each flask holds 200 mL in a 250 mL flask. Sensor readings at 0, 24, 48 and 72 hours. "
+                 "A regrowth tube from every algae flask at 72 hours.",
                  "Dashed boxes are the main comparison: Nannochloropsis, three doses of 0.8 mg/L against "
-                 "no peroxide. It needs a 50% cut, safe brine shrimp, and a 25% regrowth cut."])
+                 "no peroxide. It needs a 50% cut in the sensor reading and a 25% regrowth cut."])
 
 
 # ---------------------------------------------------------------- 6. order of the experiments
@@ -522,12 +523,12 @@ def fig_order():
     put(ax, W / 2, top, ["The order of the experiments"], 10.5, "bold")
     steps = [
         ("B", "Calibrate the sensor", "1 to 2 afternoons",
-         "Makes my sensor agree with the school spectrophotometer."),
-        ("air", "Aeration screen", "4 days, 27 flasks", "Picks the algae for the aeration tanks."),
+         "Makes my sensor agree with the school spectrophotometer, in µg/L."),
+        ("air", "Aeration screen", "4 days, 27 flasks", "Shows which algae bubbling slows down."),
         ("per", "Peroxide screen and half-life", "3 to 4 days, 42 flasks",
-         "Picks the peroxide dose for the tanks."),
-        ("A", "Dosing pump test", "1 afternoon", "Has to pass before the peroxide tanks start."),
-        ("D", "Tank runs", "45 days, 36 tanks", "The main experiment, with the device in charge."),
+         "Finds the peroxide dose for the tanks."),
+        ("A", "Dosing pump test", "1 afternoon", "Has to pass before the tanks start."),
+        ("D", "Tank run", "45 days, 14 tanks", "The main experiment, with the device in charge."),
     ]
     cw, gap, pad = 1.1, 0.2, 0.08
     xs = row_x(5, cw, gap)
@@ -551,7 +552,7 @@ def fig_order():
         if i < 4:
             arrow(ax, x + cw + 0.035, ctop - ch / 2, x + cw + gap - 0.035, ctop - ch / 2, lw=1.8, ms=10)
     put(ax, W / 2, ctop - ch - 0.12,
-        ["The screens are short tests that choose the settings. The tank runs are the main experiment."],
+        ["The screens are short tests that choose the settings. The tank run is the main experiment."],
         7.4, color=MUTED)
     save(fig, "experiment_order.png")
 
@@ -564,12 +565,12 @@ def fig_regrowth():
     cw, gap, pad = 1.42, 0.2, 0.09
     xs = row_x(4, cw, gap)
     stages = [
-        ("C", "1. Take a sample", "1 mL from the treated flask or tank, after mixing it gently."),
-        ("B", "2. Give it fresh food", "Add it to 49 mL of fresh f/2 medium. That is a 1 to 50 dilution."),
-        ("P", "3. Wait a week", "Under the culture light. Sensor reading on days 0, 2, 4 and 7."),
+        ("C", "1. Take a sample", "5 mL from the treated flask or tank, after mixing it gently."),
+        ("B", "2. Give it fresh food", "Add it to 45 mL of fresh f/2 medium. That is a 1 to 10 dilution."),
+        ("P", "3. Wait a week", "Under the culture light, at room temperature. Sensor reading on days 0, 2, 4 and 7, and once more on day 14."),
         ("D", "4. Compare",
-         "Day 7 reading against the untreated sample. Climbing means the cells were alive. Flat means "
-         "they were dead."),
+         "How many times each tube grew by day 7, against the untreated sample. Growing means the cells "
+         "were alive. Flat means no regrowth within 7 days."),
     ]
     fs_t, fs_b = 8.6, 7.2
     bodies = [wrap(s[2], cw - 2 * pad, fs_b) for s in stages]
@@ -584,11 +585,11 @@ def fig_regrowth():
         if i == 0:
             flask(ax, cx - 0.2, ib, s=0.5)
             arrow(ax, cx + 0.02, ib + 0.25, cx + 0.3, ib + 0.25, lw=1.4, ms=8)
-            ax.text(cx + 0.16, ib + 0.3, "1 mL", ha="center", va="bottom", fontsize=6.8, family=FONT,
+            ax.text(cx + 0.16, ib + 0.3, "5 mL", ha="center", va="bottom", fontsize=6.8, family=FONT,
                     weight="bold", color=INK, zorder=6)
         elif i == 1:
             tube(ax, cx, ib, h=0.52, w=0.19, liquid="#e3f3e3", level=0.7)
-            ax.text(cx + 0.17, ib + 0.2, "49 mL", ha="left", va="center", fontsize=6.8, family=FONT,
+            ax.text(cx + 0.17, ib + 0.2, "45 mL", ha="left", va="center", fontsize=6.8, family=FONT,
                     weight="bold", color=INK, zorder=6)
         elif i == 2:
             greens = ["#e3f3e3", "#cdeacd", "#a9d9aa", "#7cc47e"]

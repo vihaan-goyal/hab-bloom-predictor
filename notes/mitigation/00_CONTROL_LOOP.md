@@ -1,5 +1,26 @@
 # Forecast-triggered bloom disruption: the shared control loop
 
+> **Read this first (2026-12-07).** The loop itself (monitor, treat, re-measure, off, cool-down)
+> still stands. The bench design further down ("Bench experiment design", "Organisms", the
+> measurement list) describes the plan before 2026-12-06. The current bench plan is in
+> `PROCEDURES.md` section 11 and `BENCH_PREREG.md` Amendment 4 (a draft, not in force). What
+> differs from this file:
+>
+> | This file says | Current plan |
+> |---|---|
+> | Two loop runs of 18 tanks, arms A to D, pilots | One run of 14 tanks, 6 L, 45 days, one tank per group |
+> | Arms: untreated, forecast, reactive, false alarm | Start time: at forecast, 3 days later, at bloom, plus untreated; three treatments (air, peroxide, air + peroxide) |
+> | Re-check every X = 3 days; MAX_ON = 4 X | Re-check every 24 h; limit 192 h of air or 3 peroxide doses |
+> | C_ok from a pilot bloom | Bloom line fixed at 10 µg/L chlorophyll (sensor calibrated to µg/L) |
+> | T_on, T_off | 0.45 on, 0.36 off (unchanged rule, T_off = 0.8 T_on) |
+> | *Akashiwo sanguinea* | Carolina Marine Dinoflagellate Mixture (not ordered; species unconfirmed), with *Nannochloropsis* and *Thalassiosira* comparison tanks |
+> | Cell counts as the primary measure | Sensor reading only; a regrowth test (5 mL into 45 mL) shows killing |
+> | *Artemia* safety test (H2) | Removed (Amendment 3); no safety claim for animals |
+> | Blind vessel codes | No blinding (2026-12-07); labels are plain, bench positions stay random |
+> | Warm-up nitrate from the nitrate stock; f/2 metals and vitamins at the normal dose (`WATER_RECIPE.md`) | Warm-up nitrate comes from diluted f/2 (1 mL in 99 mL water) at 0.1 mL/L; pulse unchanged (2026-12-07, draft, pending Ms. Fernandez) |
+>
+> The firmware does not yet do the current plan; the gaps are listed in `hardware/DEVICE_BRIEF.md`.
+
 Written 2026-09-24. Every method file in this folder (01-05) plugs into this loop. Only the
 "treatment" block and the numbers change. **Since 2026-10-01 the plan uses two methods only:
 aeration (`01_BUBBLES.md`) and peroxide (`03_PEROXIDE_BAG.md`).** Seaweed, curcumin and shellfish

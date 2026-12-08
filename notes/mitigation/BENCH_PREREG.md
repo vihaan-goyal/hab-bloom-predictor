@@ -524,3 +524,212 @@ endpoints, the regrowth cut and its assay checks, the regrowth-based confirmatio
 its tests. Bring
 `00_CONTROL_LOOP.md` (peroxide OFF rule) in line with this amendment. Open question 5 is settled
 by this amendment for the loop runs: the sensor decides, and counts confirm.
+
+### Amendment 3 (2026-12-05, Vihaan; DRAFT until Meghana Fernandez reviews the wording): the brine shrimp (*Artemia*) safety test is removed
+
+**Written before any experimental flask or tank has been inoculated and before any screen data
+exist.** (A *Nannochloropsis* stock culture was started at home on 2026-12-05; it is stock
+maintenance, not an experimental vessel, and nothing is measured on it for a hypothesis. See
+`notes/LOGBOOK.md` L-010, L-020.) Reason: the Adult Sponsor (Meghana Fernandez) said to remove the
+brine shrimp safety test (reported by Vihaan, 2026-12-05; logbook L-028).
+
+**1. Removed everywhere.** No *Artemia* are hatched and no survival assay is run in any screen or
+tank run. This removes: the *Artemia* row of B2; the survival-point effect size (A2) and the safety
+non-inferiority check (A3) as far as they apply to *Artemia*; the *Artemia* emergency-OFF line and
+the "Go rule" in A9; H2-B in B4 and B5; open question 11.
+
+**2. S3 (peroxide screen, primary) now has two parts,** both needed for a PASS: three daily
+0.8 mg/L pulses cut live *Nannochloropsis* by ≥ 50% at 72 h (A3 rule), **and** the regrowth cut is
+≥ 25% (Amendment 2). The *Artemia* gates at 24 h and 96 h are no longer part of S3.
+
+**3. Loop dose rule (B2 "What it decides").** 3 × 0.8 mg/L if S3 PASSES. Otherwise the lowest
+single dose ≤ 2.8 mg/L that cuts *Nannochloropsis* ≥ 50% at 72 h, which can only be the single
+1.6 mg/L dose. If none qualifies, the loop runs
+at 0.8 mg/L anyway and is reported. No screen result now stops a loop run.
+
+**4. H2 (safety of a false alarm) is not tested.** It was defined only by *Artemia* survival, so
+with the assay gone there is no H2 result in either loop run. The project makes **no claim that the
+treatments are safe for animals or other non-target life**. Arm D (false alarm) stays in both
+runs, n = 4, unchanged: it still gives hours ON, the floor check, and pH, DO and algae readings
+under a treatment that was not needed, which are reported as descriptive results.
+
+**5. Not changed:** S1, H1-delay, H1a, H1b, H3, H4, H5, the marks, the arms, n = 4 per arm, the
+other stopping rules in A9 (DO, pH, peroxide residual, temperature, evaporation, floor OFF),
+blinding, randomisation, and Amendments 1 and 2.
+
+**6. To do before the first screen:** take the *Artemia* endpoints out of
+`src/lab/bench_analysis.py` and its tests; update `PROCEDURES.md`, `EXECUTION_PLAN.md`,
+`MATERIALS_LIST.md` and `00_CONTROL_LOOP.md`, which still describe the assay.
+
+### Amendment 4 (2026-12-06, Vihaan and Meghana Fernandez; DRAFT, NOT IN FORCE: open items in section 8 must be filled and the wording reviewed first): one 14-tank run on harvested algae replaces the two 18-tank loop runs
+
+**Written before any experimental flask or tank has been inoculated and before any screen data
+exist.** Source: design reported by Vihaan in chat on 2026-12-06 as worked out with Meghana
+Fernandez (logbook L-033 to L-041). Not in force until (a) the science fair SRC has answered, in
+writing, whether algae collected from a waterway may be cultured under this plan (Vihaan said they
+will email Mrs. Brown; nothing is collected before her answer), and (b) section 8 is filled in.
+
+**1. Species.** *Akashiwo sanguinea* is dropped (L-030). The main tank culture is algae harvested
+from a real waterway, strained through mesh to remove grazers, with every tank filled from one mixed
+batch. If harvested algae cannot be obtained, the fallback is a big-celled culture from "David"
+(species not recorded). *Nannochloropsis* and *Thalassiosira* are kept for two side tanks each.
+
+**2. Tanks (14).** Replaces the arms A-D, n = 4, and the pilots of B4 and B5.
+
+| Tanks | Culture | Treatment start | Treatment |
+|---|---|---|---|
+| 1 | Harvested | never | untreated |
+| 1 | *Nannochloropsis* | never | untreated |
+| 1 | *Thalassiosira* | never | untreated |
+| 3 | Harvested | at-forecast arm (was "7-day") | air + peroxide; air; peroxide |
+| 3 | Harvested | 3-days-later arm (was "3-day") | air + peroxide; air; peroxide |
+| 3 | Harvested | at-bloom arm (was "0-day") | air + peroxide; air; peroxide |
+| 1 | *Nannochloropsis* | the day the forecast fires (Vihaan, L-048) | peroxide |
+| 1 | *Thalassiosira* | the day the forecast fires (Vihaan, L-048) | air |
+
+Any extra tanks become extra untreated controls, added three at a time (one per culture). No pilot
+tanks. The old arm D (false alarm, no nutrients) is removed.
+
+**3. Trigger.** The device's forecast firing is the start signal for all three arms. 7-day arm:
+treatment starts the day the forecast fires. 3-day arm: 3 days after it fires, or the day the
+tank crosses 10 µg/L if that comes first (Vihaan, 2026-12-06: "a couple days after it fires (like
+three days afte)"; logbook L-044). 0-day arm: the day the tank's chlorophyll first exceeds 10 µg/L, the threshold the forecast
+model was trained on. The backup rule of `00_CONTROL_LOOP.md` carries over unchanged
+(Vihaan, 2026-12-06, L-048: "Keep the backup"). The arms are renamed "at forecast", "3 days later"
+and "at bloom" (L-048); "7-day", "3-day" and "0-day" below mean the same arms. The forecast's realised lead time (days from firing to the tank
+crossing 10 µg/L) is reported for every tank.
+
+**4. After the start, every treated tank follows the same ON/OFF rules** (MAX_ON, re-trigger, floor
+OFF, A9 stops). Hours ON and peroxide doses per tank are reported, because earlier arms can use more
+treatment.
+
+**5. Calibration is now required, not optional.** The 10 µg/L threshold needs the acetone
+extraction and spectrophotometer calibration finished before day 0, done on the harvested culture
+as well as on *Nannochloropsis*.
+
+**6. Analysis: descriptive only.** With one tank per cell there is no interval and no PASS / FAIL.
+H1-delay, H1a and H1b are reported as the ordering of untreated, 0-day, 3-day and 7-day tanks within
+each treatment, and of the three treatments within each arm. The two side tanks are each compared
+with the untreated tank of the same culture; each culture gets one treatment only, so no claim is
+made about which treatment suits which alga (the screens address that). The write-up says "in this
+one run". H2 stays untested (Amendment 3); H3 and H4 are reported per tank.
+
+**7. Predictions to write here before day 0:** what the harvested culture contains (microscope, day
+of collection), and, if it is mostly diatoms, that air alone is expected to make little or no
+difference.
+
+**8. Open, to fill before this amendment is in force:** Meghana's agreement to everything dated
+2026-12-06 in sections 3 and 9 (the 3-day wait, the side-tank start, the backup rule, 24 h air
+rounds, the combined cycle, and above all dropping the live-cell counts she asked for in
+Amendment 2); the combined treatment's exact numbers; the fluorometer's lower limit (not measured);
+the chromatography solvent (must go on Form 3), centrifuge, sample volume and acetone volume;
+whether the bloom pulse is scaled so untreated tanks clearly pass 10 µg/L, and the day-0 starting
+amount; collection site and date; the SRC answer. The device firmware tracks one tank and has no
+arm offsets, and `bench_analysis.py` still expects cell counts and the old tank plan; both must be
+updated before the run.
+
+**9. Measurement and treatment-cycle changes (Vihaan, 2026-12-06, logbook L-045 to L-048; DRAFT,
+needs Meghana).** These replace the parts of Amendment 2 that rest on live-cell counts.
+
+- **No routine cell counts.** The hemocytometer, Sedgewick-Rafter slide and Evans blue are dropped
+  (L-047). The fluorometer reading, converted to µg/L, is the primary measure in the screens and
+  the tanks. The microscope is used only to look (what is in the harvested mix, grazers, whether
+  cells look whole).
+- **Screens.** The percent cut of A2 is computed on fluorometer readings (end / start, treated
+  against control). S3 is: three daily 0.8 mg/L doses cut the *Nannochloropsis* reading by >= 50%
+  at 72 h, AND the regrowth cut is >= 25%. A sensor cut without the regrowth cut is INCONCLUSIVE
+  and reported as "bleached or damaged, not killed". Vessels are started equal by adding the same
+  measured volume from one mixed culture.
+- **Crash rule (tanks).** Day-21 reading under 10% of the day-0 reading, or unreadable.
+- **Regrowth test.** A treated sample and an untreated sample taken the same day go into fresh
+  f/2; the statistic is the growth ratio (day-7 reading / day-0 reading), treated against
+  untreated. Day 7 decides; a day-14 reading is added and reported as slow recovery if growth
+  appears only then. Tubes at room temperature. Heat-killed and blank tubes as before. If the
+  fluorometer cannot read a 1 mL in 49 mL tube, every tube uses 5 mL in 45 mL, fixed before the
+  first screen. A negative is worded "no regrowth within 7 days".
+- **Calibration day additions.** Dilution steps down to 3, 1, 0.3 and 0.1%; 10 blank reads; lower
+  limit = blank mean + 3 x blank spread, converted to µg/L. Optional cross-check (not confirmed by
+  Vihaan): hemocytometer counts and OD750 on the same series. The spectrophotometer has no other
+  role.
+- **Paper chromatography, all 14 tanks, as a poster visual only** (L-046, L-048). Two samples per
+  tank (before the first episode and when it ends; untreated tanks on the days of the first and
+  last treated tank of the same alga). Not a measurement and never used for any rule. Each sample
+  is replaced with the same volume of nutrient-free seawater, and planned samples do not count
+  toward the A7 "lost more than 10% of its water" exclusion (Claude's wording; Vihaan has not been
+  asked about the replacement rule in so many words). Sample volume not set; 250 to 500 mL is
+  Claude's rough estimate.
+- **Air in 24 h rounds** (was 48 h), eight rounds = MAX_ON 192 h (proposal; Vihaan objected to 48 h,
+  L-046).
+- **Combined treatment (proposal).** 24 h air; if still above 10 µg/L or rising, air off and one
+  peroxide dose (0.5 mg/L residual check first); air back on after 24 h; up to 3 rounds; air back
+  on at once if DO < 5 mg/L. The dose stays 0.8 mg/L each time.
+
+**10. Main culture and later changes (Vihaan, 2026-12-06, logbook L-050 to L-055; DRAFT, written
+before any experimental vessel is inoculated).** Where this section differs from sections 1 to 9,
+this section is the current draft.
+
+- **Main culture.** The main tank culture is a store-bought mix, Carolina Marine Dinoflagellate
+  Mixture (item 151372; the listing names *Amphidinium*, *Gymnodinium* and *Prorocentrum*; $19.95
+  seen 2026-12-06), replacing "harvested" in sections 1, 2, 5 and 7. Plan: three bottles. Not
+  ordered. The exact species, whether any makes toxins, and the volume per bottle have been asked
+  of Carolina and are not answered; the species go on the fair forms before the order. Sound
+  water (only with Mrs. Brown's written answer) and David's culture are fallbacks, to be compared
+  with the mix if he can get them. The culture is called the "dinoflagellate mix".
+- **Temperature.** The whole run is at room temperature.
+- **Combined treatment.** Air stays on for the whole episode; peroxide is dosed at 0, 24 and 48 h
+  (three doses at most), each dose given only if the leftover peroxide is 0.5 mg/L or less. This
+  replaces the air-off cycle proposed in section 9.
+- **Upper pH limit.** The same-alga untreated tank's highest pH + 0.2, held between 8.6 and 9.0
+  (decided; was a proposal).
+- **Calibration day.** No lower-limit test and no hemocytometer cross-check (both removed from
+  section 9).
+- **Regrowth tubes.** 5 mL of sample into 45 mL of fresh f/2.
+- **Chromatography.** Each sample is vacuum-filtered through GF/F and the filtrate is poured back
+  into its tank, which replaces the nutrient-free seawater top-up of section 9. Acetone is used for
+  the extract and as the paper solvent. About 250 mL per sample is an estimate, not set.
+- **Open.** Carolina's answers (species, toxins, bottle volume, shipping address); the light
+  level; how fast the mix grows; the size of the school's Buchner funnel (the school has one: Ms. Dodita, 2026-12-07, L-066); the SRC answer;
+  Ms. Fernandez's check of the diluted f/2 warm-up dose (section 12).
+
+**11. No blinding (Vihaan, 2026-12-07, logbook L-060; DRAFT, written before any vessel is
+inoculated).** Section A6 and every later mention of blinding (the regrowth assay, the tank run) are
+removed. Vessels are labelled with their code, alga and treatment, and no key is held by a second
+person. Reason given: a blinded design is more than a high-school experiment needs. What limits the
+bias that blinding guarded against: the primary readings are sensor numbers, not judgements.
+Unchanged: random bench positions from the dated seed (A5), the pre-set exclusion rules, and the
+rule that every reading is recorded. Exclusions are no longer decided "before the arms are
+revealed"; each exclusion and its reason is written down the day it is made. This is a stated
+limitation in the write-up.
+
+**12. Warm-up nitrate from diluted f/2 (Vihaan, 2026-12-07, logbook L-085; DRAFT, written before any vessel is
+inoculated; pending Ms. Fernandez's check).** The seller's f/2 is one bottle with nitrate, phosphate, trace
+metals and vitamins, and the seller said it does not sell the metals and vitamins separately (L-082 to L-084), so
+adding "the f/2 trace metals and vitamins at the normal f/2 dose" is not possible: at 1 mL/L the bottle would add
+about 880 µM nitrate, roughly 100 times the 7.1 µM bloom pulse. New rule: a diluted f/2 stock (1 mL f/2 in 99 mL
+distilled water) is added at 0.1 mL per litre of experiment seawater (2.0 mL per 20 L batch; 0.6 mL per 6 L tank),
+f/2 at one thousandth strength. It replaces the warm-up nitrate dose (0.20 mL nitrate stock per 20 L; 0.06 mL per
+6 L tank) and gives about 0.9 µM N against the 0.7 µM target. Warm-up phosphate and silicate and the whole bloom
+pulse are unchanged; the nitrate stock is still used for the pulse. Stock cultures still grow in normal f/2 (f/20
+for the last transfer). Stated limitation: vitamins and trace metals are at one thousandth of the f/2 dose (sea
+salt supplies metals but no vitamins; dinoflagellates often need B12). If cultures grow poorly in the screens, the
+dose is raised and the added nitrate counted. This assumes the seller's f/2 follows Guillard's standard formula.
+
+**13. Open items added 2026-12-07, evening (logbook L-094 to L-096; nothing here is decided; added to the open
+lists of sections 8 and 10, existing text not changed).**
+
+- **Proposals still open, pending Ms. Fernandez / Meghana.** (1) All three algae combined in every tank (one
+  dinoflagellate, not yet chosen, plus *Nannochloropsis* and *Thalassiosira*); Ms. Fernandez's reply was that it
+  "would basically simulate the natural conditions", with batch cultures staggered so there are replacements;
+  Vihaan has not said it is final. (2) Claude's suggested layout, not chosen: 4 untreated; air at the forecast 2;
+  air at the bloom 2; peroxide at the forecast 2; peroxide at the bloom 2; 2 flexible, which drops the
+  3-days-later arm and the combined treatment (the alternative is the 3 x 3 grid with one tank per cell). (3) Two
+  extra freshwater tanks (Ms. Fernandez, as Vihaan reported it), with the alga, treatment, medium, calibration,
+  fair forms and the salinity-free forecast question all open.
+- **If any of (1) to (3) is adopted,** it changes section 2 (the tank table) and the main culture of section 10,
+  and with it the ordering in section 6, the written prediction of the order, and the tank tables and diagrams.
+  Claude checked on 2026-12-07 that no PASS / FAIL rule depends on the 3-days-later arm, because this amendment
+  makes the tank run descriptive and is still a draft.
+- **Bloom pulse size (FINDING, rough).** Claude's arithmetic from a rule of thumb of about 1-2 µg chlorophyll per
+  µmol nitrogen is that the 7.1 µM N pulse supports roughly 7-14 µg/L, so it may only just reach 10 µg/L. A
+  literature check the same day also put *Nannochloropsis* growth at about 0.2-0.4 per day in these conditions
+  (see `LAB_SETUP_NOTES.md`). Both bear on whether the pulse is scaled (section 8); the planned trial jar decides it.

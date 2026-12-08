@@ -1,5 +1,58 @@
 # Materials list, by experiment
 
+> **Superseded (2026-12-06).** The live priced list is the Google Sheet "Westhill Algae Lab - Supply
+> List" (id `1tb2EYjCVKs7Y4btQuE4JYmLMr_37Sv5ddqhl0Lv93mI`), resized on 2026-12-06 for the 14-tank
+> plan and updated again that night (dinoflagellate mix row, cell-count items cut; still to buy $897.05). The table just below is the current
+> list of what the plan needs; everything after it is the older plan, kept for the reasons behind
+> each item.
+
+## Current list for the 14-tank plan (2026-12-06)
+
+From section 6 of the procedure doc (`PROCEDURES.md`). The school has acetone, bleach, nitrile
+gloves, transfer pipettes, and peroxide test kits and strips (Vihaan, 2026-12-05).
+
+| Item | How many | Used for | Source |
+|---|---|---|---|
+| 1 L flasks, one type | 27 | Aeration screen | Borrow from school labs |
+| 250 mL flasks, one type | 42 | Peroxide screen (39), half-life test (3) | Borrow |
+| 50 mL tubes or small containers, one type | About 45 if washed and reused | Regrowth tests | Borrow or buy |
+| Clear storage boxes, 8 qt or bigger, one model | 16 (14 + 2 spares) | Tank run | Buy |
+| Nylon mesh strainers, about 150-200 µm and 50-80 µm | 1 each | Fallback only: straining collected water | Buy only if needed |
+| Buckets with lids, 5 gal | 2 | Mixing seawater, collecting water | Buy |
+| Microscope | 1 | Looking at the cultures; no counting | Borrow |
+| Micropipettes (10-100 µL, 100-1000 µL) and tips | 1 each | Doses, nutrients, samples | Borrow |
+| Graduated cylinders (10, 100, 1000 mL) | 1 each | Volumes, airflow check | Borrow |
+| 100 mL volumetric flask | 1 | Salinity by weight | Borrow |
+| Balance, 0.01 g | 1 | Stocks, salinity by weight | Borrow |
+| Refractometer | 1 | Salinity | Buy or borrow; fallback is by weight |
+| Spectrophotometer and glass cuvettes | Two sessions | Sensor calibration (*Nannochloropsis*, dinoflagellate mix) | Borrow |
+| Refrigerator space | One shelf | Stocks, acetone extracts | School |
+| Grow lights and outlet timers | Enough to light the benches evenly | Light | Buy |
+| Air pump (about 45 L/min), tubing, valves, air stones | 1 pump | Aeration; at most 7 tanks at once, about 25 L/min | Buy |
+| Peristaltic dosing pump | 1 | Peroxide tanks | Buy |
+| Low-range peroxide kit and strips | 1 kit, 1 tube | Peroxide readings | School has both; ranges and tests left not checked |
+| pH meter, thermometer | 1 each | Daily checks | Have or borrow |
+| Oxygen or multiparameter meter | 1 | About 630 oxygen readings | Asked CT DEEP; backups are the school or renting |
+| Glass fiber filters (GF/F) and holder | About 50 | Calibration, chromatography samples | Ask Meghana, or buy |
+| Hot plate or water bath | 1 | Heat-killed regrowth check | Borrow |
+| Vacuum filter flask, funnel and pump | 1 set | Filtering chromatography samples | Borrow: Ms. Dodita (chemistry) has a Buchner funnel and vacuum setup (12-07, L-066); funnel size not yet known |
+| Chromatography paper, jars with lids | About 28 runs | Poster chromatography | Borrow or buy |
+| Sea salt, distilled water | About 4 kg, about 40 gal | Seawater | Buy |
+| Marine Dinoflagellate Mixture (Carolina 151372) | 3 bottles | Main culture | Buy, $19.95 a bottle (seen 2026-12-06); not ordered until the species are on the forms |
+| Device (ESP32, sensor, relays), laptop | 1 | Tank run | Have |
+
+**No longer needed:** *Akashiwo sanguinea* (NCMA) and its shipping, brine shrimp and hatching
+supplies, hemocytometer, Sedgewick-Rafter slide, Evans blue, pilot tanks, cooling for the tanks.
+
+Dinoflagellate sources compared on 2026-12-06 (prices seen that day): Carolina mixture 151372 $19.95
+(chosen); Carolina *Prorocentrum* 153300 $8.50, phone orders only; Ward's *Amphidinium* 470176-428
+$9.95; Carolina bioluminescent dinoflagellate 153305 $10.45; PyroFarms PyroDinos $29 (*Pyrocystis
+fusiformis*, 200 mL); NCMA about $190 and up; Ward's mixed diatoms and dinoflagellates $15.95; a
+Gulf of Maine net tow $200 and up; Niles *Peridinium* $7.50 and up (freshwater, not usable); the
+Fisher listing is discontinued.
+
+## Older plan (history)
+
 Written 2026-09-26 from `EXECUTION_PLAN.md` §6-8 and the method docs. **Updated 2026-09-28:**
 - every item now says what it does and why we need it;
 - the make-or-break fixes (`EXECUTION_PLAN.md` §11) are added;

@@ -1,5 +1,23 @@
 # Tank water matched to the western Long Island Sound (2026-09-28)
 
+> **Update 2026-12-07 (DRAFT, pending Ms. Fernandez's check).** Vihaan decided this change in chat; the
+> 2026-09-28 text below is left as written. The f/2 from Algae Research Supply is one bottle with nitrate,
+> phosphate, trace metals and vitamins (B12, biotin, thiamine) together, and the seller confirmed on
+> 2026-12-07 that they do not sell the metals and vitamins separately (logbook L-082 to L-084). So "add the f/2
+> trace metals and vitamins at the normal f/2 dose" cannot be done: at 1 mL/L the bottle would add about
+> 880 µM nitrate, roughly 100 times the 7.1 µM bloom pulse.
+> - **New rule:** a "diluted f/2" stock (1 mL f/2 in 99 mL distilled water) is added at 0.1 mL per litre of
+>   experiment seawater: 2.0 mL per 20 L batch, equal to 0.6 mL per 6 L tank. That is f/2 at one thousandth
+>   strength.
+> - It **replaces the warm-up nitrate dose** (was 0.20 mL nitrate stock per 20 L, 0.06 mL per 6 L tank) and gives
+>   about 0.9 µM N against the 0.7 µM target, plus a trace of metals and vitamins. Warm-up phosphate and silicate
+>   doses and the whole bloom pulse are unchanged; the nitrate stock is still used for the pulse. Stock cultures
+>   still grow in normal f/2 (and f/20 for the last transfer).
+> - **Limitation:** vitamins and trace metals are at one thousandth of the f/2 dose (sea salt supplies metals but no
+>   vitamins; dinoflagellates often need B12). If cultures grow poorly in the screens, the dose is raised and the
+>   added nitrate counted. This assumes the seller's f/2 follows Guillard's standard formula, as the seller said.
+> - `PROCEDURES.md` has the current doses for 6 L tanks.
+
 Built by `src/lab/lis_water_recipe.py` from CT DEEP's own measurements: surface samples, 2014-2025,
 with silicate through 2024. It uses medians over 195-1,357 station visits per season. The outputs
 are `data/lab/lis_baseline.csv` and `data/lab/lis_water_recipe.csv`; `data/` is gitignored, so
@@ -48,7 +66,7 @@ That difference is the pulse.
 | **Bloom pulse** (day 21, arms A-C and the pilot) | 1.02 mL | 1.01 mL | 4.98 mL | +7.1 µM N, +1.0 µM P, +35 µM Si: winter minus post-bloom |
 | Arm D (false alarm) | no pulse | | | |
 
-- **Trace metals and vitamins:** add the f/2 trace-metal and vitamin mixes at the normal f/2 dose to every tank, pulse or not. DEEP doesn't measure these, and diatoms need them. This keeps N, P and Si as the only things that differ between tanks.
+- **Trace metals and vitamins:** ~~add the f/2 trace-metal and vitamin mixes at the normal f/2 dose to every tank, pulse or not.~~ **Superseded 2026-12-07 (see the update at the top): the seller's f/2 is one bottle, so metals and vitamins now come only as a trace from the diluted f/2 warm-up dose.** DEEP doesn't measure these, and diatoms need them. The aim is unchanged: every tank gets the same, so N, P and Si are the only things that differ between tanks.
 - **Temperature:** the real spring bloom happens at 2-5 °C, which the lab can't hold. Run at **12-15 °C** (a cool room) and report it as a limitation.
 - **Light:** 12:12 or 16:8, the same in every tank.
 
