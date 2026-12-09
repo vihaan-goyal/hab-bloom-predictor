@@ -107,7 +107,7 @@ P 2020-08-09 p=0.385229 idle n=2
 P 2020-08-10 p=0.380588 idle n=3
 P 2020-08-11 p=0.370153 idle n=4
 P 2020-08-12 p=0.406912 idle n=5
-P 2020-08-13 p=0.759084 ALERT n=6     <- onboard LED and relay pin (GPIO 26) turn ON
+P 2020-08-13 p=0.759084 ALERT n=6     <- onboard LED turns ON (the relays stay off: typed days are DRY)
 P 2020-08-14 p=0.815180 ALERT n=7
 P 2020-08-15 p=0.779669 ALERT n=8
 P 2020-08-16 p=0.966618 ALERT n=9
@@ -120,7 +120,8 @@ Other commands:
 |---|---|
 | `status` | Mode, self-test result, days in the history, last p, ALERT/idle, climatology table |
 | `hist` | Lists the stored days (at most the last 30) |
-| `reset` | Clears the daily history. Calibration and climatology are kept |
+| `reset` | Clears the daily history and the treatment state. Calibration, climatology, loop settings and a latched `stop` are kept. If the board holds stored sensor days or a running episode it refuses, and needs `reset yes` (2026-12-08) |
+| `dry on\|off` | Typed `day` lines and `demo` leave the relays off (`dry on`, the default at every boot) or switch them (`dry off`). See "Safety pass" in section 5 |
 | `vec <23 numbers>` | Scores a raw feature vector, in the order of `BLOOM_FEATURES` in `bloom_model.h` |
 | `clim <month> <value>` | Stores the site's chlorophyll climatology for that month (`nan` clears it). `clim` alone shows the table; `climclear` erases it |
 | `selftest`, `help` | Run the self-test again; list the commands |
@@ -131,6 +132,10 @@ Some details of how days are handled:
 - **Older date:** an older date is refused. Send `reset` first.
 - **Skipped dates:** the board accepts them. "Yesterday" means the previous *row*, exactly as in
   training.
+- **Typed days are dry and are never saved (2026-12-08).** They live in memory only, and the relays
+  stay off (the `L` line says `DRY(relays off)`) unless `dry off` was sent. A value that is not a
+  number or `nan` is refused (`day 2020-08-08 abc ...` used to store 0). A sensor board that holds
+  stored days or a running episode refuses typed days; use `demo`, or `reset yes` first.
 
 ## 4. Replay a real station from the PC
 
@@ -151,6 +156,11 @@ Options:
 - `--start` streams the 21 days before it as warm-up.
 - `--clim none` leaves the climatology out, as a brand-new buoy would have to.
 - The script needs `pyserial` for a board: `pip install pyserial`.
+- **`--reset` (2026-12-08):** the tool used to send `reset` by itself, which erased a board's stored
+  days and treatment state. Now it asks the board for `status` first. If the board holds stored days
+  or a running episode (or the status cannot be read) it stops and sends nothing else. Add `--reset`
+  to erase them on purpose (it sends `reset yes`). An empty board needs no flag.
+- The replayed days are typed days, so the board's relays stay off unless `dry off` was sent to it.
 
 Result on 2026-10-05: `--sim` reproduces the fork's 23 training columns exactly for all 18
 stations: 42,315 days, largest difference 9e-14, zero alert disagreements.
@@ -174,14 +184,20 @@ bottom row in a mini breadboard below. Wiring diagram (not in the repo):
 serial port (close the Serial Monitor), asks the board for a reading every 3 s, and shows each sensor
 with a trend line, the forecast and relay state, the board log and a command box. A pH pin voltage at
 the top of the ADC range is flagged. Send commands through the page or
-`curl -X POST --data "status" http://localhost:8765/cmd`.
+`curl -X POST -H "X-Buoy-Token: <token>" --data "status" http://localhost:8765/cmd`. The token is
+printed when the dashboard starts and changes at every start; a command without it gets a 403
+(2026-12-08), so another web page open in the browser cannot send commands to the board. The relay
+pill also shows `outputs STOPPED` or `outputs DRY` when the relays are being held off.
 
 Turn a sensor on by setting its flag to 1 near the top of `buoy_esp32.ino`. Any flag at 1 switches
 the board to **SENSOR mode**. In that mode the board:
 
 - samples every 15 minutes;
 - averages each local day (midnight to midnight, US Eastern);
-- drops a day with fewer than **48** chlorophyll readings, as training did;
+- drops a day with fewer than **48** chlorophyll readings, as training did (the number is the saved
+  setting `minread`, default 48; see "One reading per day" below);
+- leaves a chlorophyll reading out of the day if the sensor did not answer, saturated, or the value
+  is negative, and counts it (`REJECT` line; the `DAY` line and `status` show the count);
 - scores each completed day automatically.
 
 The last 30 days, the clock, today's partial sums and all calibration are kept in flash memory
@@ -195,7 +211,8 @@ The last 30 days, the clock, today's partial sums and all calibration are kept i
 | (with TSL2591) | Blue excitation LED | **GPIO 25** → 1 kΩ → NPN transistor base; LED + resistor on the collector side (do not drive a bright LED straight from the pin) | — |
 | `USE_EZO_EC` | Atlas EZO-EC conductivity circuit, **I2C mode**, address 0x64 | SDA → **GPIO 21**, SCL → **GPIO 22** (shared with the TSL2591), VCC → 3.3 V, GND | none (Wire) |
 | `USE_PH` | Analog pH module | Po → voltage divider (10 kΩ / 20 kΩ, 5 V → 3.3 V) → **GPIO 34**; module V+ → 5 V, G → GND | none |
-| always | Alert relay module | IN → **GPIO 26**, VCC → 5 V (VIN pin), GND; set `RELAY_ACTIVE_LOW = true` for an opto relay | — |
+| always | Relay module, channel 1 (the single relay, or the air valve) | IN1 → **GPIO 26**, VCC → 5 V (VIN pin), GND; send `polarity low` once for a relay board that switches on a LOW input | — |
+| always | Relay module, channel 2 (the dosing pump; used with `out pulse` or `out both`) | IN2 → **GPIO 27**; see "Two relay outputs" below | — |
 | always | Alert light | the onboard LED on **GPIO 2** | — |
 | `USE_WIFI` | Wi-Fi push alerts (ntfy.sh) + internet clock | — | none |
 
@@ -212,10 +229,13 @@ Sensor commands:
 
 | Command | Does |
 |---|---|
-| `read` | Takes one sample line now (not stored) |
+| `read` | Takes one sample line now (not stored, in either mode). Use it to check the head before `take` |
+| `tank on\|off` | Tank mode for a head carried between bench tanks (kept in NVS, default `off` = buoy). `tank` alone shows it. See "Tank mode" below |
+| `take` | Tank mode only: read the tank now (5 quick reads), store the mean as **today's** value, score it and step the treatment loop. Once a day; no redo |
 | `date 2026-10-05 14:30` | Sets the clock (needed without Wi-Fi; the board has no battery-backed clock) |
 | `blank` | With the cuvette full of filtered seawater: stores its signal as zero chlorophyll |
-| `chlk <k>` | Sets µg/L per fluorometer count, from a dilution series against a sonde or lab value |
+| `chlk <k>` | Sets µg/L per fluorometer count, from a dilution series against a sonde or lab value. Must be a number above 0 |
+| `minread <n>` | Chlorophyll readings a day needs to be stored and scored (1 to 96, kept in NVS, default 48). `minread` alone shows it |
 | `gain auto` | TSL2591 gain chosen each sample (`AUTO_GAIN 1` builds; the default). Kept in NVS |
 | `gain l\|m\|h\|x` | Locks one TSL2591 gain (kept in NVS). `gain` alone shows the gain, integration time and thresholds; `status` shows them too |
 | `cal686`, `cal918` | pH probe in the 6.86 buffer, then in the 9.18 buffer. `cal` shows the calibration; `calclear` erases it |
@@ -242,6 +262,259 @@ Fluorometer gain (`AUTO_GAIN`, added 2026-10-24; compiled, not yet run on the bo
   should be about 23.1. If it is not, put the measured ratio in `GAIN_X` in the sketch. Send `gain auto`
   when done.
 
+### Two relay outputs: air valve and dosing pump (added 2026-12-08)
+
+**Compiled (2026-12-08, with the safety pass below); not run on a board yet.** Checked on the PC only
+(see the end of this section and "Safety pass").
+
+One bench tank (the "automatic tank") gets air and peroxide together, with nobody switching anything:
+its 12 V air valve stays open while treatment is ON, and its dosing pump runs a timed pulse at START
+and at each check day that continues the episode. The ON/OFF rules are the same as before; only the
+outputs differ. The sensing head is still placed by hand for the daily reading.
+
+The `out` command chooses what the two relay channels do. It is kept in NVS, and `out` alone shows it.
+
+| Command | Relay 1 (GPIO 26) | Relay 2 (GPIO 27) |
+|---|---|---|
+| `out one` (default) | As before: held ON for the episode when `pulse` is 0, or pulsed when `pulse <s>` is set | Always off |
+| `out air` | Air valve: held ON for the whole episode | Always off |
+| `out pulse` | Always off | Dosing pump: runs `pulse <s>` seconds at START and at each continuing check day |
+| `out both` | Air valve: held ON for the whole episode | Dosing pump: the timed pulses |
+
+- For the automatic tank send `out both` and `pulse <s>` (the pump's seconds per dose, from the pump
+  test). With `pulse 0` the pump never runs; `loop` says so.
+- `skip` skips the next pump pulse and leaves the air alone. `stop` switches both relays off at once
+  and holds them off until `arm` (see "Safety pass" below). To stop peroxide but keep air, send `out air`.
+- `status` shows `relay=` (channel 1), `relay2=` and `out=`. The web page shows both relays. With any
+  setting other than `one`, each `L` line ends with `out=.. relay=.. relay2=..`.
+- GPIO 27 was chosen because it is next to GPIO 26 on the 30-pin board, it is not a strapping pin
+  (0, 2, 5, 12, 15), it is not input-only (34 to 39), and nothing else uses it.
+- **Both relays are switched OFF first thing at boot**, before the self-test.
+- A pulse that is cut short by a reset or a power cut is not repeated.
+- **`demo` and typed `day` lines do not switch the relays** (2026-12-08) unless `dry off` was sent since
+  the last boot. Unplug the 12 V supply anyway before sending `dry off`.
+
+Wiring for the ProtoSupplies RLY-2 (2-channel, opto-isolated, energises on a LOW input). **Send
+`polarity low` once for this board** (it is saved). With the wrong polarity the valve is open and
+the pump runs whenever they should be off. The sketch's default is still `polarity high`, which is
+what the relay module tested on 2026-10-10 needs.
+
+| From | To |
+|---|---|
+| Relay board VCC | ESP32 VIN (5 V) |
+| Relay board GND | ESP32 GND |
+| Relay board IN1 | ESP32 **GPIO 26** (air valve) |
+| Relay board IN2 | ESP32 **GPIO 27** (dosing pump) |
+| 12 V supply + | Relay 1 COM and relay 2 COM |
+| Relay 1 NO | Air valve, one wire |
+| Air valve, other wire | 12 V supply − |
+| Relay 2 NO | Dosing pump + |
+| Dosing pump − | 12 V supply − |
+| 1N4007 diode across the air valve | Stripe end on the wire from relay 1 NO (+), other end on 12 V − |
+| 1N4007 diode across the dosing pump | Stripe end on pump + (from relay 2 NO), other end on 12 V − |
+
+- Use NO (normally open), not NC, so a board with no power means valve closed and pump stopped.
+- The 12 V side only touches the relay contacts. It does not connect to any ESP32 pin.
+- Before connecting the valve or the pump, do the "Relay bench check" in the safety pass below. Not
+  checked yet: whether this relay board switches fully off from the ESP32's 3.3 V HIGH level.
+- PC check (2026-12-08): the sketch's output lines were built with `loop_control.h` on the PC and run
+  through an episode in each setting, with and without a pulse and a skipped pulse: 288 rows, 0
+  differences. `out one` matched the old single-relay code on every row. `check_loop_port.py` still
+  passes (0 mismatches); `loop_control.h` was not changed.
+
+### Safety pass (2026-12-08)
+
+**Compiled for the ESP32 with the file's own flags (`USE_TSL2591 1`, the rest 0); not run on a
+board.** The builds with `USE_WIFI`, the other sensors and `USE_LCD` set to 1, and the build with no
+sensors, were **not compiled** after this change (the computer ran low on memory and stopped them);
+compile before using those flags. (Later on 2026-12-08, with tank mode added, all three builds compiled
+with 0 errors; sizes are in "Size".) The logic was tested on the PC (end of this section).
+No treatment rule was changed: `loop_control.h` is untouched and `check_loop_port.py` still gives
+0 mismatches.
+
+| Command | Default | Does |
+|---|---|---|
+| `stop` | — | **Manual safety stop.** Both relays go OFF at once; a running pump pulse is cut and logged (`PUMP off: pulse CUT after 2.0 s of 5 s (stop)`). The stop is saved, so it is still there after a reboot, and it is kept when the tank is idle. A running episode is ended by the loop's own safety stop at the next scored day (`L ... -> OFF ... WARN(safety stop)`). After that, a day on which the rules would start treatment is logged `idle ... HELD(...)` and nothing starts |
+| `arm` | — | Clears the stop. Treatment can start again when the rules say so. `reset` does **not** clear a stop |
+| `polarity low\|high` | `high` | Which pin level means relay ON, for both relays. Saved. `polarity` alone shows it. The boot log and `status` state it in words |
+| `relaytest` | — | Relay 1 ON for 1 s, then relay 2 ON for 1 s. Runs only on this command; refused while stopped, while treatment is ON, or during a demo |
+| `dry on\|off` | `on` at every boot | `on`: typed `day` lines and `demo` leave the relays off. `off`: they switch the relays. Not saved. Days measured by the sensors always switch the relays |
+| `minread <n>` | 48 | Chlorophyll readings a day needs (1 to 96). Saved |
+| `reset yes` | — | `reset` now needs the word `yes` when the board holds stored sensor days or a running episode |
+| `pulse <s>` | 0 | Now 0 to 300 s only. `pulse 70000` used to wrap round to 4,464 s |
+
+**One reading per day (`minread`).** A day is stored and scored only if it has at least `minread`
+chlorophyll readings. The default is 48, the training rule, so the buoy behaves as before. For the
+bench tanks send `minread 1`: one reading counts as the day's value (Vihaan's decision, 2026-12-08).
+Every stored day says how many readings it had, twice: `DAY 2026-01-10 closed: 1 chl readings (needs
+1; 0 rejected) ...` and `readings=1` on that day's `L` line (typed days say `readings=typed`).
+
+- **This differs from training and must be said in the write-up.** The model was trained on days
+  that each average 48 or more readings. The 23 inputs are built in exactly the same way, but a day
+  made of one reading is noisier, and it is a single moment, not a daily mean.
+- `minread 1` alone is not usable with a hand-carried head: in buoy mode the board still takes a
+  reading by itself every 15 minutes and closes a day at the first reading after midnight, so
+  readings taken while the head is out of the tank would be averaged in (or could make a day by
+  themselves), and the day is scored a day late. **Use tank mode for the bench** (`tank on`, then
+  one `take` a day; next section). Tank mode does not use `minread`.
+
+### Tank mode: one reading a day, taken by hand (added 2026-12-08)
+
+**Compiled for the ESP32 (three builds, each with 0 errors: the file's own flags, no sensors, and Wi-Fi + all sensors + LCD); tested on the PC; not run on a board.**
+
+For the bench the head is carried from tank to tank, and the board decides the treatment for one
+tank only, the **automatic tank** (air + peroxide, `out both`). The other treated tanks are
+switched by hand from the laptop's list (`src/lab/tank_decisions.py`, end of this section).
+
+| Command | Default | Does |
+|---|---|---|
+| `tank on` / `tank off` | `off` | `on`: the board takes **no** readings by itself and nothing closes a day at midnight. `off`: the buoy behaviour, unchanged. Saved. `tank` alone shows it; `status` and the boot log say it, and whether today's reading is stored |
+| `take` | (none) | Tank mode only. Takes 5 quick reads (`TAKE_READS`), prints each, and stores their mean as **today's** value for the automatic tank. The forecast is scored and the treatment loop steps at once, so the relays can switch. The `L` line says `readings=1 quick=5` |
+| `read` | (none) | Unchanged: one reading, shown, never stored. The dashboard sends `read` every few seconds, which is why the storing command has its own name |
+
+What `take` refuses (each refusal stores nothing and switches nothing, so `take` can be sent again):
+
+- **A second `take` on the same calendar day.** The first one has already stepped the loop and may
+  have dosed the tank, so there is **no redo** (`take redo` is refused too). If the stored reading
+  was wrong, write that in the notebook. The only way to erase it is `reset yes`, which erases
+  every stored day.
+- **Any of the 5 quick reads failed, saturated or was negative.** One bad read usually means the
+  head is out of the water or light is getting in. Fix it and send `take` again.
+- **No calibration** (`blank` or `chlk` not set): there is no chlorophyll value to store.
+- **The clock is not set, or was restored after a restart.** Without Wi-Fi the board has no real
+  clock, and opening the Serial Monitor usually restarts it. Send `date yyyy-mm-dd hh:mm` first.
+  This is what puts the reading on the right day.
+- A demo is running, or the board already holds a day dated today or later.
+
+`stop` / `arm`, the loop's own safety stop, `skip`, `out` and every rule in `loop_control.h` work on
+a `take` exactly as on a buoy day. A `take` is a real reading: it is never dry.
+
+**What the forecast gets in tank mode.** The model needs one row per day with chlorophyll; the
+other inputs may be missing. From a `take` it gets:
+
+| Input | In tank mode |
+|---|---|
+| Chlorophyll today, its last 4 stored days, rolling means over 3 to 21 stored days, trend | From the `take` readings of this tank, one per day. Enough, with the same thin first days as limitation 4 |
+| Temperature (and yesterday's) | Only if `USE_DS18B20` is 1 and the probe is in the tank at the `take`; else missing |
+| Salinity (and its last 4 days) | Only with `USE_EZO_EC` and `USE_DS18B20`; else missing |
+| Oxygen (and yesterday's) | Always missing: no oxygen sensor on the board, and a hand reading cannot be typed in |
+| Climatology, anomaly | The `clim` table if one was loaded; else missing |
+| Month | From the clock |
+
+A missing input is filled with the model's training median inside `bloom_prob()`, as on any buoy
+day (temperature 18.8 °C, salinity 28.2, oxygen 7.8 mg/L, climatology 9.2 µg/L, read from the
+release model file on 2026-12-08). Nothing is typed in or
+made up. With the committed flags (`USE_TSL2591` only) the automatic tank's forecast therefore runs
+on chlorophyll and the month alone. The measured cost of that on real Narragansett data is in
+`notes/mitigation/00_CONTROL_LOOP.md` ("What a tank can feed the model").
+
+**Daily steps, automatic tank** (after `tank on`, `out both`, `pulse <s>`, the loop settings and the
+calibration are done once):
+
+1. Put the head in the automatic tank, as in procedure P4 (same time each day).
+2. Open the Serial Monitor and send `date 2026-12-21 16:05` with the real date and time.
+3. Send `read` once or twice. Check the reading looks steady and `sat=0`.
+4. Send `take`. Hold the head still for about 10 seconds, until the `TAKE`, `P` and `L` lines print.
+5. Read the `L` line: `START`, `ON`, `OFF`, `OFF_FLOOR`, `STOP_MAX_ON` or `idle`. Copy the `chl`
+   value, the label and `readings=1 quick=5` into the tank log. The board has already switched the
+   air valve and run the pump if the rule said so.
+6. If `take` printed `ERR`, nothing was stored: fix what it says and send `take` again.
+
+Not done by the board in tank mode: the peroxide check before a dose (send `skip` before `take` if
+more than 0.5 mg/L is left), the oxygen rule (`out air` by hand), the "3 days later" and "at
+bloom" starts, the day-21 start and day-40 end of control (keep `stop` latched until day 21's
+`take` if the board must not act during the warm-up), and the 3-dose count of the air + peroxide
+tank (with `out both` the pump runs at every check day up to `maxon`). These are device-brief gaps
+2, 3 and 5; nothing here changes them.
+
+**PC tests of tank mode (2026-12-08).** The sketch was compiled with g++ against the Arduino
+stand-in (now with a fake TSL2591, a fake I2C bus and a settable clock; kept outside the repo) and
+driven through its real command handler: 48 checks, 0 failed. They cover: the default is off and
+the buoy still samples every 15 minutes; `tank on` is saved and survives a restart; no automatic
+sample and no `DAY` line across a midnight in tank mode; `take` refused with no clock, a restored
+clock, no calibration, in buoy mode; a good `take` stores the mean of 5 reads (5.0 to 7.0 gives
+6.00), saves it, and logs `readings=1 quick=5`; a second `take` reads nothing and leaves the
+history and loop state byte-for-byte the same, also after a restart; bad reads (sensor silent, one
+negative of five, saturated) store nothing and the retry works; a `take` switches both relays and
+the pulse ends on time; `stop` holds on a `take` (`OFF`, then `HELD`) until `arm`. Removing each of
+four guards on purpose (same-day, no-sampling, bad-read, restored-clock) made checks fail. The
+earlier 69 + 91 safety-pass checks still pass on the new sketch. **Not tested anywhere:** a real
+board, the real sensor, real NVS, a real clock across a night.
+
+**The other treated tanks: `src/lab/tank_decisions.py`.** After the day's readings are in the tank
+log (the file `bench_analysis.py` reads), run:
+
+```bash
+~/anaconda3/python.exe src/lab/tank_decisions.py --chlk dino=<k>,nanno=<k>,thal=<k> --auto <tank_id of the automatic tank>
+```
+
+It prints one line per tank (`START air`, `keep air ON`, `dose now (0.8 mg/L)`, `air OFF (floor:
+...)`, `NO DECISION: no usable reading ...`) and the rows to add to the log. The ON/OFF rule is the
+tested Python mirror of `loop_control.h` (`alerter_link.Reference`), run at the bench settings; the
+forecast is the release model through `replay_demo.py`'s copy of the board's feature rules. What it
+adds, and its open points, are in `hardware/DEVICE_BRIEF.md` section 6b.
+
+**Relay bench check (do this before the 12 V side is connected, and again with it).**
+
+1. Wire only the relay board (VCC, GND, IN1 → GPIO 26, IN2 → GPIO 27). Leave the 12 V supply unplugged.
+2. Open the Serial Monitor and press EN. Read the line `RELAYS: polarity=...`. Both relay lights
+   must be dark from the moment the board starts until `READY`.
+3. If a light is on, the polarity is wrong. For the RLY-2 send `polarity low`. Press EN again and
+   check that both lights stay dark through the whole boot.
+4. Send `relaytest`. Right: relay 1 clicks on, its light is lit for 1 s, it clicks off; then the
+   same for relay 2. Wrong (lit all the time and dark for that 1 s): send the other polarity.
+5. Send `stop`, then press EN: the boot log must say `STOPPED`, and `relaytest` must be refused.
+   Send `arm`.
+6. Only now, to watch the loop drive the relays: send `dry off`, `out both`, `pulse 2`, `ton 0.01`,
+   then a day line. Relay 1 clicks on and stays on; relay 2 clicks on for 2 s. Send `stop`: both go
+   off at once. Then `arm`, `ton 0.45`, `reset` and press EN (which also puts `dry` back on).
+
+**What else changed.**
+
+- **Boot.** The saved polarity is read first (a few milliseconds, while the relay pins are still
+  inputs as they are after a reset), then both pins are driven to OFF, then everything else runs.
+  The self-test never touches the relay pins.
+- **Demo and replay.** Typed days and `demo` are dry, are never saved, and cannot be mixed into
+  real sensor days. `demo` is refused while a real episode is ON (it would switch that episode's
+  air off while it plays). `replay_demo.py` needs `--reset` before it erases anything (section 4).
+- **Typed values.** Every setting must be a number in its range, or it is refused and nothing
+  changes: `x` 1 to 30, `cok` 0.01 to 1000, `ton` 0.01 to 1, `floor` 0 to 1, `maxon` 0 to 365,
+  `warm` above 0 (or `nan` to clear it), `mode` F, R or H, `chlk` above 0, `clim` month 1 to 12.
+  Before, `ton abc` set T_on to 0, which starts treatment on any forecast.
+- **Pump pulse and busy code.** The pulse used to be ended by the main loop, so the pump stayed on
+  while the board was busy: up to about 15 s joining Wi-Fi plus the HTTPS post of a bulletin, or up
+  to about 16 s in a fluorometer reading. A one-shot timer now ends the pulse on time whatever the
+  main loop is doing; the expected overrun is a few milliseconds (not measured on a board). The main
+  loop keeps its own check as a backup. The air relay is meant to stay on through those calls.
+- **Missing warm-up mean.** Without `warm <mean chl>` the floor stop is off, mode R can never start,
+  and the backup rule of mode H is off. `loop`, `status`, the boot log and each `START` line now say
+  so. Mode F has no backup rule at all; that is also stated.
+- **Bad chlorophyll readings.** A reading is left out of the day and counted when the sensor did
+  not answer, when it saturated, or when the value is negative (below the blank). The Adafruit
+  TSL2591 library (1.4.5) does not report a failed read: after a good start it ignores the I2C
+  result and returns whatever was in memory, which looks like a real count. So the sketch asks the
+  bus directly whether the sensor answers, before and after each reading. This catches a dead or
+  unplugged sensor, not a single corrupted byte in the middle of a reading. Note: dropping negative
+  readings pushes the mean of a tank that sits at the blank slightly up; many `REJECT ... negative`
+  lines mean the blank should be taken again.
+- **Smaller things.** `skip` is saved at once (it used to be lost by a reboot before the next
+  day). After a restart without Wi-Fi the boot log and `status` warn that the clock came from the
+  last saved time and is late. `loop` notes when MAX_ON is not a multiple of X, because MAX_ON is
+  tested only on check days (`x 3`, `maxon 4` runs 6 days). The dashboard's `/cmd` needs a token.
+- Updating from an older build discards today's partial sums once (the stored record grew by the
+  rejected-reading count). Stored days, calibration and settings are kept.
+
+**PC tests (2026-12-08).** The sketch itself was compiled with g++ against a small stand-in for the
+Arduino functions (fake pins, fake clock, fake NVS; kept outside the repo) and driven through its
+real command handler: 69 checks in a no-sensor build and 91 in a sensor build, 0 failed. They cover
+boot pin levels in both polarities, each refused value above, dry typed days and a dry 150-day demo,
+the pulse ending by the timer with the main loop not running, `stop` during a pulse, across a
+simulated reboot, while idle and until `arm`, `minread` on the day-closing code, the reset and
+typed-day refusals, and the reading-rejection rule. Removing the output gate on purpose made 7 checks
+fail, so the checks do test it. `replay_demo.py` was run against a fake serial port (5 cases) and the
+dashboard token against its own web server (403 without, 200 with). **Not tested anywhere:** the real
+timer, real pins, real NVS, the I2C check, Wi-Fi, and any relay.
+
 LCD (`USE_LCD 1`, added 2026-10-10): a 16x2 character LCD with an I2C backpack (PCF8574) shares SDA/SCL
 (GPIO 21/22) with the light sensor. No library is needed.
 
@@ -256,8 +529,10 @@ Demo mode (added 2026-10-10): `demo` makes the board replay a real season by its
 
 - `demo` plays the 150 days of station B3, 2023 (after 21 silent warm-up rows), one day every 2 s;
   `demo 1` is faster; `demo off` stops it. Add `nopush` to keep it off the phone: `demo 2 nopush`.
-- Each day goes through the same code as a live day: features, model, treatment loop, relay, bulletins.
+- Each day goes through the same code as a live day: features, model, treatment loop, bulletins.
   The numbers are real sonde data; nothing is invented.
+- Since 2026-12-08 a demo is **dry**: the relays stay off unless `dry off` was sent since the last
+  boot. A demo is refused while a real treatment episode is ON.
 - Every bulletin is marked **DEMO** and says it is a replay, on Serial, on the web page and on the phone.
 - Sampling waits during a demo, nothing is written to NVS, and the real history and loop state come back
   when it ends.
@@ -335,10 +610,18 @@ head, not a cuvette. Design, risks and checks: `notes/mitigation/EXECUTION_PLAN.
      for 2 s and switched it off.
    - With the defaults (X = 3, MAX_ON = 12, no warm-up mean) that season is ON for most of the summer.
      Set X, C_ok, `maxon` and `warm` for the run before trusting the relay.
+   - Added 2026-12-08: a second relay output (GPIO 27) and the `out` setting, so one tank can get air
+     and peroxide pulses together ("Two relay outputs" in section 5), and the safety pass (`stop` /
+     `arm`, `polarity`, `relaytest`, `dry`, `minread`; "Safety pass" in section 5). Compiled; not run
+     on a board.
    - Not ported: the Uno's two-pump dosing module (`USE_DOSER`: circulation pump, flow switch,
      reservoir float) and its temperature alarm. Nothing has been tested with a real pump.
 6. **Clock.** Without Wi-Fi the clock starts again from the last saved time after a power cut.
-   Send `date` again after any long outage, or days will be stamped late.
+   Send `date` again after any long outage, or days will be stamped late. Since 2026-12-08 the boot
+   log and `status` print a warning until `date` is sent or Wi-Fi connects.
+7. **One reading per day (tank mode, or `minread 1`).** Allowed for the bench tanks since 2026-12-08.
+   The model was trained on days of 48 or more readings spread over the day; a `take` is 5 quick
+   reads within seconds. Say so wherever a tank-mode result is reported.
 
 ## Regenerating after a model update
 
@@ -354,5 +637,12 @@ head, not a cuvette. Design, risks and checks: `notes/mitigation/EXECUTION_PLAN.
 ESP32 Dev Module, esp32 core 3.3.12, all flags 0: 352,322 bytes flash (26%), 24,664 bytes RAM (7%).
 With USE_TSL2591 (2026-10-24 build): 410,778 bytes flash (31%), 26,328 bytes RAM with `AUTO_GAIN 1`;
 410,502 bytes with `AUTO_GAIN 0`. Gain ranging costs about 2 KB of flash and 16 bytes of RAM.
-With USE_EZO_EC + USE_PH + USE_WIFI: 1,128,844 bytes flash (86%; Wi-Fi + HTTPS is most of it), 52,456 bytes RAM.
+With USE_TSL2591 after the two relay outputs and the safety pass (2026-12-08 build, esp32 core 3.3.12):
+421,682 bytes flash (32%), 26,360 bytes RAM; the safety pass itself added about 10 KB of flash.
+With USE_EZO_EC + USE_PH + USE_WIFI: 1,128,844 bytes flash (86%; Wi-Fi + HTTPS is most of it), 52,456 bytes RAM (2026-10 build).
+With tank mode (2026-12-08 evening, esp32 core 3.3.12, arduino-cli, one build at a time): the file's own
+flags (`USE_TSL2591`) 426,418 bytes flash (32%), 26,376 bytes RAM; no sensors (`USE_TSL2591 0`) 377,670 bytes
+(28%), 24,840 bytes RAM; Wi-Fi + DS18B20 + EZO-EC + pH + LCD + TSL2591 **1,203,392 bytes (91%)**, 56,152 bytes
+RAM. The full build leaves about 107 KB of the default 1.3 MB program space. The last two builds were made
+from a copy of the sketch with only the flag lines changed.
 The model tables take about 37 KB of flash.

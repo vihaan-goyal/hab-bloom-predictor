@@ -13,11 +13,15 @@
       day <yyyy-mm-dd> <chl> <temp> <sal> <do> [clim]   one DAILY MEAN row (nan = missing);
                     optional 6th value = that day's chl_climatology (the replay tool sends the fork's)
       vec <23 numbers>   score a raw feature vector (BLOOM_FEATURES order, nan allowed)
-      status   reset (clears the daily history)   selftest   hist (print the stored days)
+      status   reset (clears the daily history; `reset yes` if the board holds real data)
+      selftest   hist (print the stored days)
+      Typed `day` lines live in memory only and are DRY (relays off) unless `dry off`; a board that
+      holds sensor days refuses them (use `demo`, or `reset yes` first).
       site <name>   name used in bulletins (e.g. Newport-Harbor), kept in NVS
       demo [<s>] [nopush]   replay the real station-season in demo_season.h by itself, one day every <s>
                     seconds (default 2), through the same code as live days: forecast, treatment loop,
-                    relay, bulletins (marked DEMO; pushed to the phone unless `nopush`). Sampling waits,
+                    bulletins (marked DEMO; pushed to the phone unless `nopush`). DRY: the relays stay
+                    off unless `dry off` was sent. Refused while a real episode is ON. Sampling waits,
                     nothing is saved, and the real history and loop state come back at the end.  demo off
       clim <month> <value>   per-site chl climatology for that month, kept in NVS (nan clears it)
       clim     show the table              climclear   erase it
@@ -30,9 +34,21 @@
 
   SENSOR mode (set any USE_ flag below to 1; needs the libraries named next to it):
       samples every 15 min, keeps daily means, closes a day at local midnight; a day with fewer than
-      MIN_READINGS (48) chl readings is dropped, like training; the last 30 days and all calibration
-      live in NVS (Preferences), so a reboot keeps them.
-      read     one sample line, not stored      date <yyyy-mm-dd> <hh:mm>   set the clock (no Wi-Fi)
+      `minread` chl readings (default MIN_READINGS = 48, like training) is dropped; the last 30 days
+      and all calibration live in NVS (Preferences), so a reboot keeps them. A chl reading that failed
+      (sensor silent on I2C, saturated) or is negative is left out of the day and counted (REJECT line).
+      TANK MODE (`tank on`, saved; default off = the buoy behaviour above, unchanged). For a sensing head
+      that is carried from tank to tank on the bench (2026-12-08):
+        - the board takes NO readings by itself, and nothing closes a day at midnight;
+        - `take` reads the tank now (TAKE_READS = 5 quick reads, averaged), stores the mean as TODAY's
+          value, scores it and steps the treatment loop at once. The log says `readings=1 quick=5`.
+          `minread` is not used: one `take` is the day (owner's rule, 2026-12-08).
+        - one `take` per calendar day. A second one is refused and changes nothing; there is no redo.
+        - nothing is stored if any quick read failed, saturated or was negative, if the calibration
+          (`blank`, `chlk`) is missing, or if the clock is not trustworthy (send `date` first).
+      tank on|off   `tank` alone shows it.     take   (tank mode only)
+      read     one sample line, not stored (use it to check the head before `take`)
+      date <yyyy-mm-dd> <hh:mm>   set the clock (no Wi-Fi)
       blank    fluorometer: plain seawater = zero chl      chlk <k>   ug/L per count (sonde-equivalent)
       gain auto      TSL2591 gain chosen each sample from the LED-off light (AUTO_GAIN 1, the default)
       gain l|m|h|x   lock one gain (saved). fl is always in gain-x counts; `gain` alone shows the gain
@@ -46,22 +62,46 @@
 
   Treatment loop (loop_control.h, the Uno alerter's rules; checked on the PC by check_loop_port.py):
       x <days>   cok <ug/L>   ton <p>   mode F|R|H   warm <mean chl>   floor <frac>   maxon <days>
-      pulse <s>  dosing-pump mode: the relay runs <s> seconds at START and at each check day that
-                 continues the episode. 0 (default) = relay held ON for the whole episode (air pump)
-      skip       skip the next pulse        stop   safety stop at the next scored day
+      Each needs a number in its range (x 1-30, cok 0.01-1000, ton 0.01-1, floor 0-1, maxon 0-365,
+      warm above 0 or nan); anything else is refused and nothing changes.
+      pulse <s>  dosing-pump mode: the relay runs <s> seconds (0-300) at START and at each check day that
+                 continues the episode. 0 (default) = relay held ON for the whole episode (air pump).
+                 A timer ends the pulse on time even while the board is busy with Wi-Fi or a reading.
+      skip       skip the next pulse
+      stop       MANUAL SAFETY STOP: both relays OFF at once (a running pulse is cut and logged). It is
+                 remembered over a reboot and is not lost when the tank is idle. A running episode is
+                 ended by the loop's own safety stop at the next scored day; no new episode starts until
+      arm        clears the stop. (`reset` does not.)
+      polarity low|high   which pin level means relay ON (saved; `polarity` alone shows it; RLY-2: low)
+      relaytest  bench check: relay 1 ON for 1 s, then relay 2 ON for 1 s. Only on this command
+      dry on|off typed `day` lines and `demo` never switch the relays (dry on, the default at EVERY boot);
+                 `dry off` lets them. Days measured by the sensors always switch the relays.
+      minread <n>  chlorophyll readings a day needs to be stored and scored (saved; default 48, the
+                 training rule; the bench tanks use 1). Every stored day logs its reading count.
+      out one|air|pulse|both   which relay channel does what (kept in NVS; `out` alone shows it):
+                 one   (default) the single relay on GPIO 26, held or pulsed as `pulse` says, as before
+                 air   relay 1 (GPIO 26, air valve) held ON for the whole episode; relay 2 never runs
+                 pulse relay 2 (GPIO 27, dosing pump) runs each `pulse <s>` run; relay 1 stays off
+                 both  relay 1 held ON for the episode AND relay 2 runs each pulse (the automatic tank)
+                 The ON/OFF rules are the same in every setting; only the outputs differ.
       loop       show the loop settings and state (also part of `status`)
     Each scored day also prints   L <date> -> START|ON|OFF|OFF_FLOOR|STOP_MAX_ON|idle next_check=.. episodes=..
+                                  readings=<n>|typed|demo   (a `take` adds quick=<n>)
+                                  and, when they apply:  DRY(..) STOPPED(..) HELD(..) WARN(..)
     Settings are kept in NVS; the loop state too in SENSOR mode. `reset` clears the state.
     Not ported: the Uno's two-pump dosing module (USE_DOSER) and its temperature alarm.
 
-  Outputs: onboard LED (GPIO 2) ON while the latest forecast is ALERT; relay (GPIO 26) follows the
-  treatment loop.
+  Outputs: onboard LED (GPIO 2) ON while the latest forecast is ALERT; relay 1 (GPIO 26) and relay 2
+  (GPIO 27) follow the treatment loop as `out` says. Both relays are switched OFF first thing at boot
+  (after reading the saved polarity), and the boot log says which pin level means ON.
   Wiring and a walkthrough: hardware/buoy_esp32/README.md.
 */
 #include <Arduino.h>
 #include <Preferences.h>
 #include <time.h>
 #include <sys/time.h>
+#include <Ticker.h>              // one-shot timer that ends a pump pulse even while loop() is busy (esp32 core)
+#include "driver/gpio.h"         // gpio_set_level: sets a relay pin's level before it becomes an output
 
 // declared before any function: the Arduino builder puts its auto-prototypes here
 enum Notify { N_SILENT = 0, N_SERIAL = 1, N_PUSH = 2 };   // bulletins: restore / demo day / live sensor day
@@ -115,13 +155,22 @@ enum Notify { N_SILENT = 0, N_SERIAL = 1, N_PUSH = 2 };   // bulletins: restore 
 
 // ---- pins (ESP32 Dev Module)
 const int PIN_LED = 2;          // onboard blue LED
-const int PIN_RELAY = 26;
+const int PIN_RELAY = 26;       // relay channel 1: the single relay (`out one`), or the air valve
+const int PIN_RELAY2 = 27;      // relay channel 2: the dosing pump (`out pulse` / `out both`). GPIO 27 is next
+                                // to 26 on the board, is not a strapping pin, and can be an output
 const int PIN_TEMP = 4;         // DS18B20 data, 4.7 kOhm pull-up to 3.3 V
 const int PIN_FLUOR_LED = 25;   // fluorometer's blue excitation LED (through a transistor)
 const int PIN_PH = 34;          // ADC1 (ADC2 pins stop working while Wi-Fi is on)
 const int PIN_SDA = 21, PIN_SCL = 22;
 const uint8_t EZO_ADDR = 0x64;
-const bool RELAY_ACTIVE_LOW = false;  // true for most opto-isolated relay modules
+// Relay polarity is a SAVED SETTING since 2026-12-08: `polarity low|high` (NVS "rlow"), for BOTH relay pins.
+//   low  = the relay is ON when its pin is LOW  (most opto-isolated modules; ProtoSupplies RLY-2: low)
+//   high = the relay is ON when its pin is HIGH
+// Wrong value = relays ON when they should be off. The boot log states which one is in use; check it
+// with `relaytest` (README "Relay bench check") before the 12 V side is connected.
+const bool RELAY_ACTIVE_LOW_DEFAULT = false;   // used only until `polarity` has been sent once
+bool relayActiveLow = RELAY_ACTIVE_LOW_DEFAULT;
+const uint16_t PULSE_MAX_S = 300;     // longest pump pulse `pulse <s>` accepts (5 min); a typing slip cannot run it for hours
 const unsigned long SAMPLE_MS = 15UL * 60UL * 1000UL;
 const char *BUOY_TZ = "EST5EDT,M3.2.0,M11.1.0";   // days close at local midnight (Narragansett / LIS)
 
@@ -130,13 +179,30 @@ Preferences prefs;               // NVS namespace "buoy"
 History hist;
 float climTable[13];             // [1..12] chl climatology per month, NAN = unknown
 bool alertOn = false, relayOn = false;
+bool relay2On = false;           // relay channel 2 (GPIO 27, dosing pump); relayOn is channel 1 (GPIO 26)
+char outMode = 'O';              // `out`: 'O' one relay (as before), 'A' air, 'P' pulse, 'B' both (NVS "omode")
 float lastP = NAN;
 int32_t lastDate = 0;
 int selftestFails = -1;
 LoopCfg lc;                      // treatment-loop settings (NVS "lcfg")
 LoopState ls;                    // treatment-loop state (NVS "lstate", SENSOR mode only)
-bool pumpOn = false;             // pulse mode: the timed pump run is in progress
+volatile bool pumpOn = false;    // pulse mode: the timed pump run is in progress (the pump timer clears it)
 unsigned long pumpStartMs = 0;
+Ticker pumpTimer;                // ends the pulse on time even if loop() is stuck in a Wi-Fi call or a reading
+volatile bool pumpEnded = false; // set by the timer; loop() prints "PUMP off"
+portMUX_TYPE outMux = portMUX_INITIALIZER_UNLOCKED;   // relay decisions and pin writes happen in one step
+// ---- safety state added 2026-12-08
+bool stopLatched = false;        // `stop`: both relays OFF and no new episode until `arm` (NVS "stopped")
+bool typedSession = false;       // the history and loop state in RAM come from typed `day` lines (never saved)
+bool dryTyped = true;            // typed days and `demo` leave the relays off unless `dry off` (not saved)
+uint16_t minReadings = MIN_READINGS;   // chl readings a day needs to be stored: `minread <n>` (NVS "minread")
+int dayReadings = -1;            // readings behind the day being scored; -1 = a typed or demo day
+bool clockRestored = false;      // the clock came from the last saved time after a restart: it may be late
+// ---- tank mode added 2026-12-08: a head carried between bench tanks; one `take` is the day's value
+bool tankMode = false;           // `tank on|off` (NVS "tank"); off = the buoy samples by itself, as before
+const int TAKE_READS = 5;        // quick reads that one `take` averages (a few seconds in all)
+int takeQuick = 0;               // quick reads behind the `take` being scored; 0 = this day is not a take
+int32_t takeDate = 0;            // yyyymmdd of the last `take` (NVS "takeday"); 0 = none
 // ---- demo: replays the real season in demo_season.h through the normal code path (`demo`)
 bool demoOn = false, demoPush = true;
 int demoIdx = 0;
@@ -149,10 +215,11 @@ const uint32_t CAL_MAGIC = 0xB0A70001;
 Cal cal = {CAL_MAGIC, NAN, NAN, NAN, NAN, 'm'};
 
 // daily accumulator (sensor mode): sums of the 15-min readings of the current local day
-struct Acc { int32_t date; double sChl, sTemp, sSal, sPh; uint16_t nChl, nTemp, nSal, nPh; };
+// nBad = chlorophyll readings left out of the day (sensor did not answer, saturated, negative)
+struct Acc { int32_t date; double sChl, sTemp, sSal, sPh; uint16_t nChl, nTemp, nSal, nPh, nBad; };
 Acc acc;
-struct Sample { float temp, cond, sal, ph, phV, fl, chl, flRaw; char gain; bool sat; };   // one 15-min reading (NAN = sensor off)
-struct FlRead { float fl, raw; char gain; bool sat; };   // fl in gain-x counts; raw at `gain`; sat = no valid reading
+struct Sample { float temp, cond, sal, ph, phV, fl, chl, flRaw; char gain; bool sat, fail; };   // one 15-min reading (NAN = sensor off)
+struct FlRead { float fl, raw; char gain; bool sat, fail; };   // fl in gain-x counts; raw at `gain`; sat = saturated; fail = sensor did not answer
 
 #if USE_DS18B20
 OneWire oneWire(PIN_TEMP);
@@ -197,9 +264,31 @@ int webN = 0, webHead = 0;             // webHead = slot of the next sample
 #endif
 
 // ------------------------------------------------------------------ helpers
-float parseVal(const char *s) {
-  if (s == NULL || s[0] == '\0' || (s[0] == '-' && s[1] == '\0') || s[0] == 'n' || s[0] == 'N') return NAN;
-  return strtof(s, NULL);
+/* Strict number parsing (2026-12-08). The whole word must be a number inside [lo, hi]; anything else is
+   refused and the caller changes nothing. Before this, `ton abc` became 0 and started treatment. */
+bool numArg(const char *s, float lo, float hi, float &out) {
+  if (s == NULL || *s == '\0') return false;
+  char *end;
+  float v = strtof(s, &end);
+  if (end == s || *end != '\0' || !isfinite(v) || v < lo || v > hi) return false;
+  out = v;
+  return true;
+}
+
+bool intArg(const char *s, long lo, long hi, long &out) {
+  if (s == NULL || *s == '\0') return false;
+  char *end;
+  long v = strtol(s, &end, 10);
+  if (end == s || *end != '\0' || v < lo || v > hi) return false;
+  out = v;
+  return true;
+}
+
+/* a data value: `nan`, `-` or nothing = missing (NAN, accepted); otherwise it must be a plain number */
+bool dataVal(const char *s, float &out) {
+  out = NAN;
+  if (s == NULL || s[0] == '\0' || !strcmp(s, "-") || !strcasecmp(s, "nan")) return true;
+  return numArg(s, -1e6f, 1e6f, out);
 }
 
 void printDate(int32_t d) { Serial.printf("%04ld-%02ld-%02ld", (long)(d / 10000), (long)(d / 100 % 100), (long)(d % 100)); }
@@ -214,8 +303,75 @@ void clearAcc(int32_t date) { memset(&acc, 0, sizeof(acc)); acc.date = date; }
 
 // ------------------------------------------------------------------ alert outputs
 /* The relay: held ON for the whole treatment episode (air pump), or, in pulse mode (`pulse <s>`), ON
-   only for the timed pump run at START and at each check day that continues the episode. */
-bool relayWanted() { return lc.pulseSec > 0 ? (ls.on && pumpOn) : ls.on; }
+   only for the timed pump run at START and at each check day that continues the episode.
+   `out one` (default): relay 1 does whichever of the two `pulse` selects, and relay 2 stays off.
+   `out air|pulse|both`: relay 1 is the air valve (held while treatment is ON) and relay 2 is the dosing
+   pump (the timed run); each is used only if the setting names it. The loop rules do not look at `out`. */
+/* Three things keep BOTH relays off whatever the loop says (2026-12-08):
+     stopLatched     the manual safety stop (`stop`), until `arm`; it survives a reboot
+     ls.safetyStop   an episode that `stop` is ending; the loop logs its OFF at the next scored day
+     dryNow()        the data in RAM is a demo or typed `day` lines, and `dry off` has not been sent */
+bool sandbox() { return demoOn || typedSession; }      // data that is never saved to NVS
+bool dryNow() { return sandbox() && dryTyped; }
+bool outputsBlocked() { return stopLatched || ls.safetyStop || dryNow(); }
+const char *outputsName() { return stopLatched ? "STOPPED" : ls.safetyStop ? "STOPPING" : dryNow() ? "DRY" : "LIVE"; }
+
+bool relayWanted() {
+  if (outputsBlocked()) return false;
+  if (outMode == 'O') return lc.pulseSec > 0 ? (ls.on && pumpOn) : ls.on;
+  return (outMode == 'A' || outMode == 'B') && ls.on;
+}
+bool relay2Wanted() { return !outputsBlocked() && (outMode == 'P' || outMode == 'B') && ls.on && pumpOn; }
+const char *outName() { return outMode == 'A' ? "air" : outMode == 'P' ? "pulse" : outMode == 'B' ? "both" : "one"; }
+
+int relayLevel(bool on) { return (on != relayActiveLow) ? HIGH : LOW; }   // the pin level that means ON or OFF
+
+/* Decide both relays and write the pins in one step. The pump timer runs in another task and may fire at
+   any moment, so the decision and the write are done together under a lock. */
+void writeRelays() {
+  portENTER_CRITICAL(&outMux);
+  relayOn = relayWanted();
+  relay2On = relay2Wanted();
+  digitalWrite(PIN_RELAY, relayLevel(relayOn));
+  digitalWrite(PIN_RELAY2, relayLevel(relay2On));
+  portEXIT_CRITICAL(&outMux);
+}
+
+void setOutputs() {
+  digitalWrite(PIN_LED, alertOn ? HIGH : LOW);
+  writeRelays();
+}
+
+/* ---- the timed pump pulse. It is ended by a one-shot timer (Ticker, the esp_timer task), not by loop():
+   loop() can sit in a Wi-Fi call (up to about 15 s to join plus the HTTPS post) or in a fluorometer
+   reading (up to about 16 s), and the pump used to stay on until it came back. With the timer the pulse
+   ends within a few milliseconds of `pulse <s>`. loop() keeps its own check as a backup. */
+void pumpTimerFire() {
+  pumpOn = false;
+  writeRelays();
+  pumpEnded = true;
+}
+
+void startPulse() {
+  pumpOn = true;
+  pumpEnded = false;
+  pumpStartMs = millis();
+  pumpTimer.once_ms((uint32_t)lc.pulseSec * 1000UL, pumpTimerFire);
+}
+
+/* end a pulse early and say so (stop, reset, a changed setting, the end of the episode) */
+void cutPulse(const char *why) {
+  pumpTimer.detach();
+  if (pumpOn) Serial.printf("PUMP off: pulse CUT after %.1f s of %u s (%s)\n", (millis() - pumpStartMs) / 1000.0, lc.pulseSec, why);
+  pumpOn = false;
+  pumpEnded = false;
+}
+
+void saveLoopState() {
+#if SENSOR_MODE
+  if (!sandbox()) prefs.putBytes("lstate", &ls, sizeof(ls));   // demo and typed days never touch the stored state
+#endif
+}
 
 /* controlHook -- the ONE place that decides the relay from a scored day: the treatment-loop rules of
    loop_control.h (START at p >= T_on; recheck every X days; OFF only if p < 0.8 T_on AND chl < C_ok AND
@@ -230,25 +386,52 @@ bool controlHook(int32_t date, float p, float chl, bool alert) {
   int32_t day = loop_day_number(date);
   if (day <= ls.histDay) return relayWanted();     // the same day again (replaced row, or a restore at boot)
   bool was = ls.on;
+  LoopState before = ls;
   LoopOut o = loop_step(lc, ls, day, p, chl);
-  if (!ls.on) pumpOn = false;
-  if (o.dose && !o.skipped) { pumpOn = true; pumpStartMs = millis(); }
+  /* Manual stop still latched and the rules would START today: no episode starts. Everything the step
+     changed is put back except the chlorophyll history, so the day is still remembered. The loop rules
+     are untouched (loop_control.h); this is the `stop` / `arm` layer on top of them. */
+  bool held = false;
+  if (stopLatched && o.started) {
+    LoopState stepped = ls;
+    ls = before;
+    ls.histDay = stepped.histDay;
+    memcpy(ls.chlHist, stepped.chlHist, sizeof(ls.chlHist));
+    ls.warn = ls.safetyStop = false;
+    o.started = o.dose = o.skipped = false;
+    held = true;
+  }
+  if (!ls.on) cutPulse("treatment ended");
+  bool dose = o.dose && outMode != 'A';            // `out air`: no pump, so no timed run
+  if (dose && !o.skipped && !outputsBlocked()) startPulse();
   Serial.print("L "); printDate(date);
   Serial.printf(" -> %s", loop_label(ls, o, was));
   if (ls.on) { Serial.print(" next_check="); printDate(loop_date_of(ls.checkDay)); }
   Serial.printf(" episodes=%ld", (long)ls.episodes);
-  if (o.dose) { if (o.skipped) Serial.print(" pulse=skipped"); else Serial.printf(" pulse=%us", lc.pulseSec); }
+  if (dose) { if (o.skipped) Serial.print(" pulse=skipped"); else Serial.printf(" pulse=%us", lc.pulseSec); }
+  if (outMode != 'O') Serial.printf(" out=%s relay=%s relay2=%s", outName(), relayWanted() ? "ON" : "off", relay2Wanted() ? "ON" : "off");
+  // how many chlorophyll readings made this day's value (owner's rule 2026-12-08: always in the log)
+  if (dayReadings >= 0) Serial.printf(" readings=%d", dayReadings);
+  else Serial.print(demoOn ? " readings=demo" : " readings=typed");
+  if (takeQuick > 0) Serial.printf(" quick=%d", takeQuick);   // a `take`: 1 reading = the mean of this many quick reads
   if (ls.warn) Serial.print(" WARN(safety stop)");
+  if (held) Serial.print(" HELD(stop is latched: this START was ignored; send `arm`)");
+  else if (stopLatched) Serial.print(" STOPPED(relays off until `arm`)");
+  if (dryNow()) Serial.print(" DRY(relays off)");
+  if (o.started && isnan(lc.warmMean)) Serial.print(" WARN(no warm value: floor stop and backup rule are off)");
   Serial.println();
-#if SENSOR_MODE
-  if (!demoOn) prefs.putBytes("lstate", &ls, sizeof(ls));   // a demo never touches the stored state
-#endif
+  saveLoopState();
   return relayWanted();
 }
 
-void setOutputs() {
-  digitalWrite(PIN_LED, alertOn ? HIGH : LOW);
-  digitalWrite(PIN_RELAY, (relayOn != RELAY_ACTIVE_LOW) ? HIGH : LOW);
+/* Boot: make a relay pin an output that is already at its OFF level, so the valve and the pump do not
+   twitch on reset. The level is set first (gpio_set_level works while the pin is still an input; the
+   esp32 core 3.x digitalWrite does not), then the pin becomes an output, then OFF is written again. */
+void relayPinOff(int pin) {
+  const int off = relayLevel(false);
+  gpio_set_level((gpio_num_t)pin, off);
+  pinMode(pin, OUTPUT);
+  digitalWrite(pin, off);
 }
 
 #if USE_WIFI
@@ -260,7 +443,7 @@ bool wifiUp(unsigned long waitMs = 15000) {
   unsigned long t0 = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - t0 < waitMs) delay(250);
   bool ok = WiFi.status() == WL_CONNECTED;
-  if (ok) configTzTime(BUOY_TZ, "pool.ntp.org", "time.nist.gov");   // keeps the clock right
+  if (ok) { configTzTime(BUOY_TZ, "pool.ntp.org", "time.nist.gov"); clockRestored = false; }   // keeps the clock right
   else Serial.println("wifi: not connected");
   return ok;
 }
@@ -313,8 +496,8 @@ const int QUIET_ROWS = 5;
 void applyForecast(int32_t date, float p, float chl, bool onset, Notify mode) {
   bool was = alertOn;
   alertOn = !isnan(p) && p >= BLOOM_THRESHOLD;
-  relayOn = controlHook(date, p, chl, alertOn);
-  setOutputs();
+  controlHook(date, p, chl, alertOn);
+  setOutputs();                    // decides both relays (relayWanted / relay2Wanted) and writes the pins
   lastP = p;
   if (date == 0) return;           // `vec` rows have no date: no bulletins
   String where = siteName + " " + dateStr(date);
@@ -389,7 +572,7 @@ bool addDay(const DayRec &r, Notify mode) {
     if (gap > 1) Serial.printf("note %s: %ld-day gap; lags step over it (row-based, as in training)\n", tag, gap);
   }
 #if SENSOR_MODE
-  if (!demoOn) saveHist();
+  if (!sandbox()) saveHist();    // demo and typed days are never saved
 #endif
   scoreLatest(mode);
   return true;
@@ -427,13 +610,24 @@ float tslRead(int n, uint16_t &peak) {
 }
 #endif
 
+#if USE_TSL2591
+/* Is the sensor still on the bus? The Adafruit library (1.4.5) does not report a failed read:
+   getFullLuminosity() returns 0 only if begin() fails, and after a good begin() its read16() ignores the
+   I2C result and returns the register address in the low byte with whatever was in memory in the high
+   byte. A dead sensor would therefore look like a real count, so the bus is asked directly. */
+bool tslAnswers() {
+  Wire.beginTransmission((uint8_t)TSL2591_ADDR);
+  return Wire.endTransmission() == 0;
+}
+#endif
+
 FlRead readFluor() {
   // Blue LED off, then on: the difference is the chlorophyll glow (ambient light cancels), as alerter_uno.
   // Auto gain: the gain is chosen from the LED-off reading BEFORE the LED goes on, so both halves of one
   // sample use the same gain and integration time.
-  FlRead r = {NAN, NAN, '-', false};
+  FlRead r = {NAN, NAN, '-', false, false};
 #if USE_TSL2591
-  if (!tslOk) return r;
+  if (!tslOk || !tslAnswers()) { r.fail = true; Serial.println("fluor: TSL2591 did not answer (I2C): no reading"); return r; }
   const float lim = tslLimit();
   bool noUp = false;               // after a step down, no step back up within the same sample
   for (int tries = 0; tries < 8; tries++) {   // at most 3 steps down + 3 up; 8 is a safety stop
@@ -458,6 +652,11 @@ FlRead readFluor() {
       if (autoGain && gainIdx > 0) { applyGain(gainIdx - 1); noUp = true; continue; }   // the LED tipped it over
       r.sat = true;
       Serial.println(autoGain ? "fluor: SATURATED at the lowest gain" : "fluor: SATURATED, lower the gain");
+      return r;
+    }
+    if (!tslAnswers()) {             // it dropped off the bus during the reading: the counts cannot be trusted
+      r.fail = true;
+      Serial.println("fluor: TSL2591 stopped answering during the reading (I2C): no reading");
       return r;
     }
     r.raw = lit - dark;
@@ -532,9 +731,20 @@ Sample takeSample() {
   s.phV = readPhVolts();
   s.ph = phFromVolts(s.phV);
   FlRead f = readFluor();
-  s.fl = f.fl; s.flRaw = f.raw; s.gain = f.gain; s.sat = f.sat;
+  s.fl = f.fl; s.flRaw = f.raw; s.gain = f.gain; s.sat = f.sat; s.fail = f.fail;
   s.chl = chlFromFluor(s.fl);
   return s;
+}
+
+/* Why a chlorophyll reading is left out of the day's mean, or NULL if it is used (or there is none).
+   A reading with no calibration (blank / chlk unset) is simply missing, as before; it is not counted. */
+const char *chlReject(const Sample &s) {
+  if (s.fail) return "the sensor did not answer";
+  if (s.sat) return "saturated";
+  if (isnan(s.chl)) return NULL;
+  if (!isfinite(s.chl)) return "not a finite number";
+  if (s.chl < 0) return "negative: below the blank";
+  return NULL;
 }
 
 void printSample(const Sample &s) {
@@ -565,12 +775,28 @@ void setClock(int32_t d, int hh, int mm) {
   struct timeval tv; tv.tv_sec = e; tv.tv_usec = 0;
   settimeofday(&tv, NULL);
   prefs.putLong64("clock", (int64_t)e);
+  clockRestored = false;
 }
 
-/* close the accumulated day: a row only if it has >= MIN_READINGS chl readings (training rule) */
+void restoreState();             // defined with the demo code below
+
+/* Close the accumulated day: it becomes a row only if it has at least `minReadings` chl readings.
+   minReadings is 48 by default (the training rule, MIN_READINGS); `minread <n>` changes it. The bench
+   tanks use `minread 1`: one reading is the day's value (owner's decision, 2026-12-08). The features are
+   built the same way either way, but a day made of 1 reading is noisier than the 48+ reading days the
+   model was trained on. The DAY line and the L line both state the reading count. */
 void closeDay() {
   if (acc.date == 0) return;
-  if (acc.nChl >= MIN_READINGS) {
+  if (typedSession) {            // a real sensor day must not be mixed into typed days
+    Serial.println("note: a sensor day is closing: the typed-day session ends and the stored data is back");
+    restoreState();
+  }
+  if (acc.date == takeDate) {    // only after `tank off` on a day that already has its `take`
+    Serial.print("DAY "); printDate(acc.date);
+    Serial.println(" already has its value from `take`: the automatic readings of that day are not used");
+    return;
+  }
+  if (acc.nChl >= minReadings) {
     DayRec r;
     r.date = acc.date;
     r.chl = (float)(acc.sChl / acc.nChl);
@@ -579,14 +805,19 @@ void closeDay() {
     r.dox = NAN;                 // no DO sensor: the model fills the training median
     r.clim = NAN;                // per-month table (`clim`), else NAN
     Serial.printf("DAY "); printDate(acc.date);
-    Serial.printf(" closed: %u chl, %u temp, %u sal, %u pH readings; pH mean %.2f\n",
-                  acc.nChl, acc.nTemp, acc.nSal, acc.nPh, acc.nPh ? acc.sPh / acc.nPh : NAN);
+    Serial.printf(" closed: %u chl readings (needs %u; %u rejected), %u temp, %u sal, %u pH readings; pH mean %.2f\n",
+                  acc.nChl, minReadings, acc.nBad, acc.nTemp, acc.nSal, acc.nPh, acc.nPh ? acc.sPh / acc.nPh : NAN);
+    if (acc.nChl < MIN_READINGS)
+      Serial.printf("note: this day has %u chl readings; the model was trained on days with %d or more\n", acc.nChl, MIN_READINGS);
+    dayReadings = acc.nChl;      // printed on this day's L line
     addDay(r, N_PUSH);
+    dayReadings = -1;
   } else {
     Serial.printf("DAY "); printDate(acc.date);
-    Serial.printf(" dropped: %u chl readings < %d (training drops such days)\n", acc.nChl, MIN_READINGS);
+    Serial.printf(" dropped: %u chl readings < %u (%u rejected); no forecast, the treatment loop does not step\n",
+                  acc.nChl, minReadings, acc.nBad);
     bulletin(N_PUSH, "Buoy check needed",
-             siteName + " " + dateStr(acc.date) + ": only " + String(acc.nChl) + " of " + String(MIN_READINGS) +
+             siteName + " " + dateStr(acc.date) + ": only " + String(acc.nChl) + " of " + String(minReadings) +
              " chlorophyll readings yesterday, so no forecast was made. Check the fluorometer, power and fouling.");
   }
 }
@@ -614,7 +845,7 @@ main{max-width:900px;margin:0 auto;padding:16px}h1{font-size:19px;margin:0 0 8px
 .n{font-size:12.5px;color:var(--dim);min-height:18px}canvas{width:100%;height:44px;display:block;margin-top:6px}
 button{margin-top:12px;padding:8px 16px;border:0;border-radius:7px;background:var(--acc);color:#fff;font:inherit;font-weight:600}
 </style></head><body><main><h1 id="h">HAB buoy</h1>
-<div><span class="p" id="a">forecast</span><span class="p" id="t">treatment</span><span class="p" id="r">relay</span></div>
+<div><span class="p" id="a">forecast</span><span class="p" id="t">treatment</span><span class="p" id="r">relay</span><span class="p" id="r2">relay 2</span></div>
 <div class="n" id="m"></div><div class="g" id="g"></div><button id="b">Read now</button>
 </main><script>
 const T=[["temp","Temperature","°C",2,1],["ph","pH","",2,3],["phv","pH pin voltage","V",3,2],["fl","Light signal","counts",1,4],["chl","Chlorophyll","µg/L",2,5]];
@@ -627,7 +858,8 @@ function pill(id,t,k){const e=document.getElementById(id);e.textContent=t;e.styl
 async function tick(){let d;try{d=await (await fetch("/data")).json()}catch(e){document.getElementById("m").textContent="buoy not reachable";return}
 document.getElementById("h").textContent="HAB buoy: "+d.site;
 pill("a","forecast "+(d.alert?"ALERT":"idle")+(d.p===null?"":" (risk "+d.p.toFixed(2)+")"),d.alert?"bad":"ok");
-pill("t","treatment "+(d.treat?"ON":"idle"),d.treat?"warn":"ok");pill("r","relay "+(d.relay?"ON":"off"),d.relay?"warn":"ok");
+pill("t","treatment "+(d.treat?"ON":"idle")+(d.outputs=="LIVE"?"":" · outputs "+d.outputs),d.outputs=="STOPPED"?"bad":d.treat?"warn":"ok");pill("r",(d.out=="one"?"relay ":"relay 1 air ")+(d.relay?"ON":"off"),d.relay?"warn":"ok");
+pill("r2","relay 2 pump "+(d.relay2?"ON":"off")+" · out "+d.out,d.relay2?"warn":"ok");
 const L=d.s.at(-1);document.getElementById("m").textContent=(d.demo?"DEMO replay of a real 2023 season · ":"")+(d.day?"day "+d.day+", chl "+(d.daychl===null?"–":d.daychl)+" µg/L · ":"")+"self-test "+d.selftest+" · stored days "+d.days+" · "+d.s.length+" readings"+(L?" · last "+Math.max(0,d.now-L[0])+" s ago":"");
 for(const [k,,,dp,i] of T){const q=L?L[i]:null;document.getElementById("v"+k).textContent=q===null?"–":q.toFixed(dp);document.getElementById("n"+k).textContent=q===null?(N[k]||"no reading"):"";sp("c"+k,d.s.map(a=>a[i]))}}
 document.getElementById("b").onclick=async()=>{await fetch("/read");tick()};tick();setInterval(tick,5000);
@@ -637,7 +869,8 @@ void webData() {
   String site = siteName;
   site.replace("\\", ""); site.replace("\"", "");
   String j = "{\"site\":\"" + site + "\",\"now\":" + String((uint32_t)time(NULL)) + ",\"alert\":" + (alertOn ? "true" : "false") +
-             ",\"p\":" + jnum(lastP, 4) + ",\"relay\":" + (relayOn ? "true" : "false") + ",\"treat\":" + (ls.on ? "true" : "false") +
+             ",\"p\":" + jnum(lastP, 4) + ",\"relay\":" + (relayOn ? "true" : "false") +
+             ",\"relay2\":" + (relay2On ? "true" : "false") + ",\"out\":\"" + outName() + "\",\"outputs\":\"" + outputsName() + "\",\"treat\":" + (ls.on ? "true" : "false") +
              ",\"selftest\":\"" + (selftestFails == 0 ? "PASS" : selftestFails < 0 ? "not run" : "FAIL") + "\",\"days\":" + String(hist.n) +
              ",\"demo\":" + (demoOn ? "true" : "false") +
              ",\"day\":" + (hist.n ? String("\"") + dateStr(hist.r[hist.n - 1].date) + "\"" : String("null")) +
@@ -679,12 +912,118 @@ void sampleTick() {
   if (!clockOk()) { Serial.println("clock not set: send `date yyyy-mm-dd hh:mm` (or enable Wi-Fi); sample not stored"); return; }
   int32_t today = localDate();
   if (acc.date != today) { closeDay(); clearAcc(today); }
-  if (!isnan(s.chl))  { acc.sChl += s.chl;   acc.nChl++; }
+  const char *why = chlReject(s);      // failed, saturated or negative readings stay out of the day's mean
+  if (why) {
+    acc.nBad++;
+    Serial.printf("REJECT chl reading (%s): left out of the day; %u rejected today\n", why, acc.nBad);
+  } else if (!isnan(s.chl)) { acc.sChl += s.chl; acc.nChl++; }
   if (!isnan(s.temp)) { acc.sTemp += s.temp; acc.nTemp++; }
   if (!isnan(s.sal))  { acc.sSal += s.sal;   acc.nSal++; }
   if (!isnan(s.ph))   { acc.sPh += s.ph;     acc.nPh++; }
   saveAcc();
   prefs.putLong64("clock", (int64_t)time(NULL));   // a reboot resumes from here (minus the downtime)
+}
+
+/* `take` -- TANK MODE: read the tank the head is in NOW and make that today's value (2026-12-08).
+   Why: on the bench one head is carried from tank to tank, so the buoy's own 15-minute readings would
+   average in readings taken in air or in another tank, and a day that closes at midnight is scored a
+   day late. In tank mode the board therefore reads only when told to.
+   What it does, in order:
+     1. refuses if anything makes the reading or its date doubtful (see each ERR below); a refusal
+        stores nothing and switches nothing, so `take` can simply be sent again;
+     2. takes TAKE_READS quick reads and averages them. ALL of them must be good: one failed,
+        saturated or negative read usually means the head is out of the water or light is leaking in;
+     3. stores the mean as today's row, exactly as a closed buoy day is stored (addDay): the forecast
+        is scored and the treatment loop steps once, at once. `stop`, the loop's own safety stop and
+        every rule in loop_control.h apply as on any sensor day. A `take` is a real reading, never dry.
+   One `take` per calendar day. A second one is refused: the loop has already acted on the first (a
+   dose may already be in the tank), so there is no redo. Write a wrong reading in the notebook.
+   What the forecast gets: chlorophyll from this reading; temperature and salinity only if those
+   sensors are built in (else missing); oxygen always missing; climatology from the `clim` table if
+   one was loaded. Missing inputs are filled with the training medians inside bloom_prob(), the same
+   as on a buoy day. Nothing is made up here. */
+void takeReading() {
+  if (!tankMode) { Serial.println("ERR `take` works only in tank mode (`tank on`). In buoy mode the board samples by itself; `read` shows one reading without storing it."); return; }
+  if (demoOn) { Serial.println("ERR a demo is running; send `demo off` first. Nothing was read."); return; }
+  if (!clockOk()) { Serial.println("ERR the clock is not set, so the reading has no date. Send `date yyyy-mm-dd hh:mm`, then `take`. Nothing was read."); return; }
+  if (clockRestored) {
+    Serial.println("ERR the clock was restored from the last saved time after a restart, so it is late and today's date may be wrong. "
+                   "Send `date yyyy-mm-dd hh:mm`, then `take`. Nothing was read.");
+    return;
+  }
+  if (typedSession) {            // typed practice days must not be mixed with a real reading
+    Serial.println("note: a real reading is being taken: the typed-day session ends and the stored data is back");
+    restoreState();
+  }
+  int32_t today = localDate();
+  int32_t last = hist.n ? hist.r[hist.n - 1].date : 0;
+  if (last == today || takeDate == today) {
+    Serial.print("ERR today ("); printDate(today);
+    if (last == today) Serial.printf(") already has its reading: chl=%.2f ug/L.", (double)hist.r[hist.n - 1].chl);
+    else Serial.print(") already has its reading.");
+    Serial.println(" One reading per day is the day's value, and the treatment loop has already acted on it, so there is no redo. "
+                   "Nothing was read or changed. If that reading was wrong, write it in the notebook.");
+    return;
+  }
+  if (last > today || (ls.histDay != LOOP_NO_DAY && loop_day_number(today) <= ls.histDay)) {
+    Serial.print("ERR the board already holds a day dated "); printDate(last > today ? last : loop_date_of(ls.histDay));
+    Serial.print(", which is not before today ("); printDate(today);
+    Serial.println("): the clock is wrong. Send `date yyyy-mm-dd hh:mm`. Nothing was read.");
+    return;
+  }
+  // ---- the quick reads
+  double sChl = 0, sTemp = 0, sSal = 0, sPh = 0;
+  int nChl = 0, nTemp = 0, nSal = 0, nPh = 0, nBad = 0, nNone = 0;
+  float lo = NAN, hi = NAN;
+  for (int i = 0; i < TAKE_READS; i++) {
+    Sample s = takeSample();
+    printSample(s);
+#if USE_WIFI
+    webPush(s);
+#endif
+    const char *why = chlReject(s);
+    if (why) { nBad++; Serial.printf("REJECT quick read %d of %d (%s)\n", i + 1, TAKE_READS, why); }
+    else if (isnan(s.chl)) nNone++;
+    else {
+      sChl += s.chl; nChl++;
+      if (isnan(lo) || s.chl < lo) lo = s.chl;
+      if (isnan(hi) || s.chl > hi) hi = s.chl;
+    }
+    if (!isnan(s.temp)) { sTemp += s.temp; nTemp++; }
+    if (!isnan(s.sal))  { sSal += s.sal;   nSal++; }
+    if (!isnan(s.ph))   { sPh += s.ph;     nPh++; }
+  }
+  if (nNone) {
+    Serial.printf("ERR NOT stored: %d of %d quick reads gave no chlorophyll value. The calibration is missing (`cal` shows it; "
+                  "set `blank` and `chlk`), or this build has no fluorometer. Nothing changed.\n", nNone, TAKE_READS);
+    return;
+  }
+  if (nBad) {
+    Serial.printf("ERR NOT stored: %d of %d quick reads were rejected (lines above). Check that the head is under water, "
+                  "shaded and plugged in, then send `take` again. Nothing changed.\n", nBad, TAKE_READS);
+    return;
+  }
+  DayRec r;
+  r.date = today;
+  r.chl = (float)(sChl / nChl);
+  r.temp = nTemp ? (float)(sTemp / nTemp) : NAN;
+  r.sal = nSal ? (float)(sSal / nSal) : NAN;
+  r.dox = NAN;                   // no DO sensor: the model fills the training median
+  r.clim = NAN;                  // per-month table (`clim`), else NAN
+  Serial.print("TAKE "); printDate(today);
+  Serial.printf(": chl=%.2f ug/L is today's value, the mean of %d quick reads (lowest %.2f, highest %.2f); temp=%.2f sal=%.3f pH=%.2f\n",
+                (double)r.chl, nChl, (double)lo, (double)hi, (double)r.temp, (double)r.sal, nPh ? sPh / nPh : NAN);
+  Serial.printf("note: this day is 1 reading (%d quick reads within seconds); the model was trained on days with %d or more readings\n",
+                nChl, MIN_READINGS);
+  takeDate = today;              // saved first: if the power fails from here on, today cannot be taken twice
+  prefs.putInt("takeday", takeDate);
+  dayReadings = 1;               // printed on this day's L line, with quick=<n>
+  takeQuick = nChl;
+  bool stored = addDay(r, N_PUSH);   // saves the row, scores it, steps the loop and switches the relays
+  dayReadings = -1;
+  takeQuick = 0;
+  prefs.putLong64("clock", (int64_t)time(NULL));
+  if (!stored) Serial.println("ERR the reading was NOT stored (see the line above)");
 }
 
 // ------------------------------------------------------------------ commands
@@ -758,7 +1097,9 @@ void lcdShow() {
 // ------------------------------------------------------------------ demo replay
 /* put back what a demo displaced: the stored days and loop state (SENSOR mode), or an empty history */
 void restoreState() {
-  hist_clear(&hist); loop_reset(ls); pumpOn = false; alertOn = relayOn = false; lastP = NAN; lastDate = 0;
+  cutPulse("demo or typed days ended");
+  typedSession = false;
+  hist_clear(&hist); loop_reset(ls); alertOn = relayOn = relay2On = false; lastP = NAN; lastDate = 0;
 #if SENSOR_MODE
   if (prefs.getBytesLength("hist") == sizeof(hist)) prefs.getBytes("hist", &hist, sizeof(hist));
   if (hist.n < 0 || hist.n > HIST_MAX) hist_clear(&hist);
@@ -783,10 +1124,14 @@ void demoStart(int secPerDay, bool push) {
   demoOn = true; demoPush = push; demoIdx = 0;
   demoStepMs = (unsigned long)max(1, secPerDay) * 1000UL;
   demoLastMs = millis() - demoStepMs;
-  hist_clear(&hist); loop_reset(ls); pumpOn = false; alertOn = relayOn = false; lastP = NAN; lastDate = 0;
+  cutPulse("demo started");
+  typedSession = false;          // typed days in RAM are replaced by the demo
+  hist_clear(&hist); loop_reset(ls); alertOn = relayOn = relay2On = false; lastP = NAN; lastDate = 0;
   setOutputs();
   Serial.printf("DEMO start: station %s, %d real days (after %d warm-up rows), %lu s per day, phone alerts %s. `demo off` stops it.\n",
                 DEMO_STATION, DEMO_N - DEMO_WARMUP, DEMO_WARMUP, demoStepMs / 1000UL, push ? "on" : "off");
+  Serial.println(dryTyped ? "DEMO is DRY: the relays stay off (`dry off` lets a demo or typed days switch them)"
+                          : "DEMO is LIVE (`dry off` was sent): THE RELAYS WILL SWITCH. `dry on` stops that");
 }
 
 /* one stored day per step, through addDay like any other day; the warm-up rows go through at once, silently */
@@ -807,25 +1152,62 @@ void printLoop() {
                 (double)lc.tOn, (double)(0.8f * lc.tOn), (double)lc.cOk, (long)(lc.maxOnDays > 0 ? lc.maxOnDays : 4 * lc.X),
                 (double)lc.warmMean, (double)lc.floorFrac);
   if (lc.pulseSec > 0) Serial.printf(" pulse=%us%s", lc.pulseSec, ls.skipNext ? "(skip next)" : "");
+  Serial.printf(" out=%s", outName());
+  if ((outMode == 'P' || outMode == 'B') && lc.pulseSec == 0) Serial.print(" (pulse is 0: the pump will not run; send `pulse <s>`)");
   Serial.printf(" treatment=%s episodes=%ld", ls.on ? "ON" : "idle", (long)ls.episodes);
   if (ls.on) { Serial.print(" next_check="); printDate(loop_date_of(ls.checkDay)); }
-  Serial.println();
+  Serial.printf(" outputs=%s\n", outputsName());
+  // ---- warnings (2026-12-08): settings that quietly switch a safeguard off
+  if (stopLatched) Serial.println("  STOPPED: manual safety stop is latched. Both relays stay OFF and no episode starts until `arm`.");
+  else if (ls.safetyStop) Serial.println("  STOPPING: the stopped episode ends at the next scored day; the relays are already OFF.");
+  if (dryNow()) Serial.println("  DRY: the data in memory is a demo or typed days, so the relays stay off (`dry off` to let them switch).");
+  if (isnan(lc.warmMean)) {
+    Serial.print("  WARNING: no warm-up mean (`warm <mean chl>`): the floor stop is OFF");
+    Serial.println(lc.mode == 'R' ? ", and mode R can never start." : lc.mode == 'H' ? ", and the backup rule (handover) is OFF." : ".");
+  } else if (!(lc.floorFrac > 0)) Serial.println("  WARNING: floor is 0: the floor stop is OFF.");
+  if (lc.mode == 'F') Serial.println("  note: mode F has no backup rule; the backup rule is mode H (needs `warm`).");
+  long maxOn = lc.maxOnDays > 0 ? lc.maxOnDays : 4 * lc.X;
+  if (lc.X > 0 && maxOn % lc.X != 0)   // loop_control.h tests MAX_ON only on check days
+    Serial.printf("  note: MAX_ON=%ld is tested only on check days (every X=%ld days), so an episode can run %ld days.\n",
+                  maxOn, (long)lc.X, (maxOn / lc.X + 1) * lc.X);
+}
+
+void printPolarity() {
+  Serial.printf("RELAYS: polarity=%s, so a relay is ON when its pin is %s and OFF when it is %s (GPIO %d and %d). Change: `polarity low|high`. Check: `relaytest`.\n",
+                relayActiveLow ? "low" : "high", relayActiveLow ? "LOW" : "HIGH", relayActiveLow ? "HIGH" : "LOW", PIN_RELAY, PIN_RELAY2);
+}
+
+/* tank mode in one line: on or off, and whether today already has its reading */
+void printTank() {
+  if (!tankMode) { Serial.println("tank mode=off: the board samples by itself every 15 minutes and closes each day at midnight (buoy)"); return; }
+  Serial.printf("tank mode=ON: no automatic readings, no midnight close; `take` stores 1 reading (%d quick reads) as the day's value. Today: ", TAKE_READS);
+  if (!clockOk() || clockRestored) { Serial.println("clock not trustworthy, send `date yyyy-mm-dd hh:mm` before `take`"); return; }
+  int32_t today = localDate();
+  printDate(today);
+  bool have = (hist.n && !typedSession && hist.r[hist.n - 1].date == today) || takeDate == today;
+  Serial.println(have ? ", reading stored" : ", reading NOT taken yet");
 }
 
 void printStatus() {
   Serial.printf("site=\"%s\" mode=%s selftest=%s history=%ld days", siteName.c_str(), SENSOR_MODE ? "SENSOR" : "DEMO",
                 selftestFails < 0 ? "not run" : selftestFails == 0 ? "PASS" : "FAIL", (long)hist.n);
   if (hist.n) { Serial.print(" ("); printDate(hist.r[0].date); Serial.print(".."); printDate(hist.r[hist.n - 1].date); Serial.print(")"); }
-  Serial.printf(" last_p=%.4f state=%s relay=%s threshold=%.2f\n", (double)lastP, alertOn ? "ALERT" : "idle",
-                relayOn ? "ON" : "off", (double)BLOOM_THRESHOLD);
+  Serial.printf(" last_p=%.4f state=%s relay=%s relay2=%s out=%s threshold=%.2f\n", (double)lastP, alertOn ? "ALERT" : "idle",
+                relayOn ? "ON" : "off", relay2On ? "ON" : "off", outName(), (double)BLOOM_THRESHOLD);
   printLoop();
+  printPolarity();
   printClim();
+  Serial.printf("minread=%u (chl readings a day needs; the model was trained with %d)%s\n", minReadings, MIN_READINGS,
+                minReadings < MIN_READINGS ? "  NOTE: fewer than training; say so in the write-up" : "");
 #if SENSOR_MODE
   printCal();
   printGain();
   Serial.printf("sensors: ds18b20=%d tsl2591=%d ezo_ec=%d ph=%d  today=", USE_DS18B20, USE_TSL2591, USE_EZO_EC, USE_PH);
   if (acc.date) printDate(acc.date); else Serial.print("-");
-  Serial.printf(" chl_readings=%u/%d  clock=%s\n", acc.nChl, MIN_READINGS, clockOk() ? "set" : "NOT SET");
+  Serial.printf(" chl_readings=%u/%u rejected=%u  clock=%s\n", acc.nChl, minReadings, acc.nBad, clockOk() ? "set" : "NOT SET");
+  if (clockRestored) Serial.println("  WARNING: the clock was restored from the last saved time after a restart, so it is late by "
+                                    "however long the board was off. Send `date yyyy-mm-dd hh:mm`.");
+  printTank();
 #endif
 #if USE_WIFI
   Serial.printf("wifi ssid=\"%s\" pass=%s ntfy_topic=\"%s\" connected=%s\n", wifiSsid.c_str(),
@@ -836,12 +1218,18 @@ void printStatus() {
 
 void printHelp() {
   Serial.println("demo:   day <yyyy-mm-dd> <chl> <temp> <sal> <do> [clim]   vec <23 numbers>");
-  Serial.println("        status  reset  selftest  hist  site [<name>]  clim [<month> <value>]  climclear  help");
+  Serial.println("        status  reset [yes]  selftest  hist  site [<name>]  clim [<month> <value>]  climclear  help");
   Serial.println("        demo [<seconds per day>] [nopush]   demo off     (replays a real season; real data is kept)");
-  Serial.println("loop:   x <days>  cok <ug/L>  ton <p>  mode F|R|H  warm <mean chl>  floor <frac>  maxon <days>");
-  Serial.println("        pulse <s>  skip  stop  loop");
+  Serial.println("        dry on|off   typed days and demo: relays stay off (on, the default at every boot) or switch (off)");
+  Serial.println("loop:   x <1-30 days>  cok <ug/L>  ton <0.01-1>  mode F|R|H  warm <mean chl|nan>  floor <0-1>  maxon <0-365 days>");
+  Serial.printf("        pulse <0-%u s>  skip  loop  out one|air|pulse|both   (relay 1 = GPIO 26 air, relay 2 = GPIO 27 pump)\n", PULSE_MAX_S);
+  Serial.println("safety: stop   both relays OFF now, remembered over a reboot, nothing restarts until:   arm");
+  Serial.println("        polarity low|high   pin level that means relay ON (saved)     relaytest   clicks each relay 1 s");
+  Serial.println("        minread <1-96>   chl readings a day needs (default 48 = training; bench tanks 1)");
 #if SENSOR_MODE
   Serial.println("sensor: read  date <yyyy-mm-dd> <hh:mm>  blank  chlk <k>  gain [auto|l|m|h|x]  cal686  cal918  cal  calclear");
+  Serial.println("tank:   tank on|off   bench tanks: no automatic readings, no midnight close (saved; default off = buoy)");
+  Serial.printf("        take   tank mode: read now (%d quick reads), store the mean as TODAY's value, step the loop. Once a day, no redo\n", TAKE_READS);
 #endif
 #if USE_WIFI
   Serial.println("wifi:   wifi <ssid>  wifipass <password>  ntfy <topic>  ntfytest  ap on|off  ip");
@@ -914,15 +1302,35 @@ void handleLine(char *line) {
     char *t[6];
     for (int i = 0; i < 6; i++) t[i] = strtok(NULL, " \t");
     int32_t d = parse_date(t[0]);
-    if (!d || !t[1]) { Serial.println("ERR usage: day <yyyy-mm-dd> <chl> <temp> <sal> <do> [clim]"); Serial.println("P ? p=nan SKIP"); return; }
-    DayRec r = {d, parseVal(t[1]), parseVal(t[2]), parseVal(t[3]), parseVal(t[4]), parseVal(t[5])};
+    float v[5];
+    bool ok = d && t[1];
+    for (int i = 0; ok && i < 5; i++) ok = dataVal(t[i + 1], v[i]);   // each value: a number, or nan
+    if (!ok) { Serial.println("ERR usage: day <yyyy-mm-dd> <chl> <temp> <sal> <do> [clim]   (numbers or nan); nothing stored"); Serial.println("P ? p=nan SKIP"); return; }
+    if (demoOn) { Serial.println("ERR a demo is running; send `demo off` first"); Serial.println("P ? p=nan SKIP"); return; }
+#if SENSOR_MODE
+    // A typed day must never be mixed into real sensor days or step a live episode.
+    if (!typedSession && (hist.n > 0 || ls.on)) {
+      Serial.println("ERR this board holds sensor days or a running episode; a typed day would be mixed into them. "
+                     "Use `demo` (keeps the real data), or erase first with `reset yes`.");
+      Serial.println("P ? p=nan SKIP");
+      return;
+    }
+#endif
+    if (!typedSession) {
+      typedSession = true;
+      Serial.printf("note: typed days are kept in memory only, and they are %s\n",
+                    dryTyped ? "DRY: the relays stay off (`dry off` lets them switch)" : "LIVE: THE RELAYS WILL SWITCH (`dry on` stops that)");
+    }
+    DayRec r = {d, v[0], v[1], v[2], v[3], v[4]};
     addDay(r, N_SERIAL);         // demo days print bulletins but never send ntfy
     return;
   }
   if (!strcmp(a, "vec")) {
     float x[BLOOM_NF];
     int n = 0;
-    for (char *t; n < BLOOM_NF && (t = strtok(NULL, " \t,")); ) x[n++] = parseVal(t);
+    bool ok = true;
+    for (char *t; ok && n < BLOOM_NF && (t = strtok(NULL, " \t,")); n++) ok = dataVal(t, x[n]);
+    if (!ok) { Serial.printf("ERR vec: value %d is not a number or nan\n", n); return; }
     if (n != BLOOM_NF) { Serial.printf("ERR vec needs %d numbers, got %d\n", BLOOM_NF, n); return; }
     printFeatures("vec", x);
     float p = bloom_prob(x);
@@ -944,49 +1352,190 @@ void handleLine(char *line) {
   if (!strcmp(a, "selftest")) { selftestFails = run_selftest(); return; }
   if (!strcmp(a, "demo")) {
     if (b && !strcmp(b, "off")) { if (demoOn) demoStop("stopped"); else Serial.println("no demo is running"); return; }
-    demoStart(b ? atoi(b) : 2, !(c && !strcmp(c, "nopush")));
+    long sec = 2;
+    bool push = true;
+    char *opt[2] = {b, c};
+    for (int i = 0; i < 2; i++) {
+      if (!opt[i]) continue;
+      if (!strcmp(opt[i], "nopush")) push = false;
+      else if (!intArg(opt[i], 1, 3600, sec)) { Serial.println("ERR demo [<seconds per day, 1-3600>] [nopush]   or   demo off"); return; }
+    }
+    if (ls.on && !sandbox()) {   // a demo borrows the relays' state: it would switch a real episode's air off
+      Serial.println("ERR treatment is ON: a demo would switch its outputs off while it plays. Not started.");
+      return;
+    }
+    demoStart((int)sec, push);
     return;
   }
+  /* reset: erases the daily history, today's partial sums and the treatment-loop state. With real data
+     on the board (stored sensor days, or an episode running) it needs the word `yes`, so a replay tool
+     or a slip of the hand cannot wipe a live run. The manual stop (`stop`) is NOT cleared: only `arm` does that. */
   if (!strcmp(a, "reset")) {
-    demoOn = false;
-    hist_clear(&hist); clearAcc(0); alertOn = relayOn = false; lastP = NAN; lastDate = 0;
-    loop_reset(ls); pumpOn = false; setOutputs();
+    if (demoOn) { Serial.println("ERR a demo is running; send `demo off` first (the real data is then back)"); return; }
+    bool live = ls.on && !sandbox();
+#if SENSOR_MODE
+    live = live || (!sandbox() && hist.n > 0);
+#endif
+    if (live && !(b && !strcmp(b, "yes"))) {
+      Serial.printf("ERR reset would ERASE %ld stored days%s. Nothing was erased. To do it, send:  reset yes\n",
+                    (long)hist.n, ls.on ? " and the RUNNING treatment episode" : "");
+      return;
+    }
+    cutPulse("reset");
+    typedSession = false;
+    hist_clear(&hist); clearAcc(0); alertOn = relayOn = relay2On = false; lastP = NAN; lastDate = 0;
+    loop_reset(ls); setOutputs();
     prefs.remove("hist"); prefs.remove("acc"); prefs.remove("lstate");
+    takeDate = 0; prefs.remove("takeday");   // the history is gone, so today has no reading any more
     Serial.println("history and treatment loop cleared (calibration, climatology and loop settings kept)");
+    if (stopLatched) Serial.println("the manual stop is still latched: send `arm` to allow treatment again");
     return;
   }
   if (!strcmp(a, "clim")) {
     if (b && c) {
-      int m = atoi(b);
-      if (m < 1 || m > 12) { Serial.println("ERR clim <month 1-12> <value|nan>"); return; }
-      climTable[m] = parseVal(c);
+      long m;
+      float v;
+      if (!intArg(b, 1, 12, m) || !dataVal(c, v) || v < 0) { Serial.println("ERR clim <month 1-12> <value >= 0 | nan>; nothing changed"); return; }
+      climTable[m] = v;
       saveClim();
     }
     printClim();
     return;
   }
-  // ---- treatment loop (same commands as the Uno alerter)
+  // ---- manual safety stop. Acts at once, is remembered over a reboot, and holds until `arm`.
+  if (!strcmp(a, "stop")) {
+    cutPulse("stop");                                   // a running pump pulse ends here and is logged
+    stopLatched = true;
+    prefs.putBool("stopped", true);
+    if (ls.on) ls.safetyStop = true;                    // the loop's own safety stop: the episode's OFF is logged at the next scored day
+    setOutputs();                                       // both relays OFF now
+    saveLoopState();
+    Serial.println("STOP: both relays are OFF now. This is remembered over a reboot, and no treatment starts until `arm`.");
+    printLoop();
+    return;
+  }
+  if (!strcmp(a, "arm")) {
+    if (!stopLatched) { Serial.println("not stopped; nothing to re-arm"); printLoop(); return; }
+    stopLatched = false;
+    prefs.putBool("stopped", false);
+    setOutputs();
+    Serial.println("ARMED: the manual stop is cleared; treatment can start again when the rules say so.");
+    printLoop();
+    return;
+  }
+  // ---- typed days and demo: relays off (dry, the default at every boot) or switching (`dry off`)
+  if (!strcmp(a, "dry")) {
+    if (b && strcmp(b, "on") && strcmp(b, "off")) { Serial.println("ERR dry on|off"); return; }
+    if (b) {
+      cutPulse("dry changed");
+      dryTyped = !strcmp(b, "on");
+      setOutputs();
+    }
+    Serial.println(dryTyped ? "dry on: typed days and `demo` leave the relays off (sensor days always switch them)"
+                            : "dry OFF: typed days and `demo` WILL SWITCH THE RELAYS until `dry on` or a restart");
+    return;
+  }
+  // ---- relay polarity (saved) and the bench click test
+  if (!strcmp(a, "polarity")) {
+    if (b && strcmp(b, "low") && strcmp(b, "high")) { Serial.println("ERR polarity low|high"); return; }
+    if (b) {
+      relayActiveLow = !strcmp(b, "low");
+      prefs.putBool("rlow", relayActiveLow);
+      setOutputs();              // the same ON/OFF decision, written with the new pin levels
+    }
+    printPolarity();
+    return;
+  }
+  if (!strcmp(a, "relaytest")) {
+    if (stopLatched) { Serial.println("ERR stopped: the relays stay off. Send `arm` first if you mean to test them."); return; }
+    if (ls.on || demoOn) { Serial.println("ERR treatment is ON or a demo is running: no relay test now"); return; }
+    printPolarity();
+    Serial.println("RELAYTEST: relay 1 (GPIO 26, air) ON for 1 s ...");
+    digitalWrite(PIN_RELAY, relayLevel(true)); delay(1000); digitalWrite(PIN_RELAY, relayLevel(false));
+    delay(1000);
+    Serial.println("RELAYTEST: relay 2 (GPIO 27, pump) ON for 1 s ...");
+    digitalWrite(PIN_RELAY2, relayLevel(true)); delay(1000); digitalWrite(PIN_RELAY2, relayLevel(false));
+    setOutputs();
+    Serial.println("RELAYTEST done: both OFF. Right: each relay clicked on, its light was lit for 1 s, then it clicked off. "
+                   "Wrong (lit all the time and dark for that 1 s): the polarity is the other one.");
+    return;
+  }
+  if (!strcmp(a, "minread")) {
+    long n;
+    if (b && !intArg(b, 1, 96, n)) { Serial.println("ERR minread <1-96>   (96 = every 15-minute reading of a day); nothing changed"); return; }
+    if (b) { minReadings = (uint16_t)n; prefs.putUShort("minread", minReadings); }
+    Serial.printf("minread=%u: a day is stored and scored when it has at least %u chlorophyll reading%s.", minReadings, minReadings, minReadings == 1 ? "" : "s");
+    Serial.println(minReadings < MIN_READINGS ? " NOTE: the model was trained on days with 48 or more; say so in the write-up." : "");
+    return;
+  }
+  // ---- which relay channel does what (`out` alone shows it). Any timed pump run in progress is ended.
+  if (!strcmp(a, "out")) {
+    if (b) {
+      char m = !strcmp(b, "one") ? 'O' : !strcmp(b, "air") ? 'A' : !strcmp(b, "pulse") ? 'P' : !strcmp(b, "both") ? 'B' : '\0';
+      if (!m) { Serial.println("ERR out one|air|pulse|both"); return; }
+      cutPulse("out changed");
+      outMode = m; prefs.putUChar("omode", (uint8_t)m);
+      setOutputs();
+    }
+    printLoop();
+    return;
+  }
+  /* ---- treatment loop settings (same commands as the Uno alerter). Each value must be a number in
+     the range shown, or the command is refused and nothing changes. These are only limits on what can
+     be typed: the rules themselves (loop_control.h) and the defaults are unchanged. */
   bool loopCmd = true;
-  if (!strcmp(a, "x") && b) lc.X = max(1, atoi(b));
-  else if (!strcmp(a, "cok") && b) lc.cOk = atof(b);
-  else if (!strcmp(a, "ton") && b) lc.tOn = atof(b);
-  else if (!strcmp(a, "mode") && b) { char m = toupper(b[0]); lc.mode = (m == 'R' || m == 'H') ? m : 'F'; }
-  else if (!strcmp(a, "warm") && b) lc.warmMean = parseVal(b);
-  else if (!strcmp(a, "floor") && b) lc.floorFrac = atof(b);
-  else if (!strcmp(a, "maxon") && b) lc.maxOnDays = max(0, atoi(b));
-  else if (!strcmp(a, "pulse") && b) { lc.pulseSec = (uint16_t)max(0, atoi(b)); pumpOn = false; relayOn = relayWanted(); setOutputs(); }
-  else if (!strcmp(a, "skip")) ls.skipNext = true;        // e.g. H2O2 residual > 0.5 mg/L at the check
-  else if (!strcmp(a, "stop")) { ls.safetyStop = true; Serial.println("safety stop at the next scored day"); }
+  const char *usage = NULL;      // set when the argument is refused
+  float v;
+  long n;
+  if (!strcmp(a, "x") && b) { if (intArg(b, 1, 30, n)) lc.X = n; else usage = "x <days, 1-30>"; }
+  else if (!strcmp(a, "cok") && b) { if (numArg(b, 0.01f, 1000.0f, v)) lc.cOk = v; else usage = "cok <ug/L, 0.01-1000>"; }
+  else if (!strcmp(a, "ton") && b) { if (numArg(b, 0.01f, 1.0f, v)) lc.tOn = v; else usage = "ton <probability, 0.01-1>"; }
+  else if (!strcmp(a, "mode") && b) {
+    char m = toupper(b[0]);
+    if (b[1] == '\0' && (m == 'F' || m == 'R' || m == 'H')) lc.mode = m; else usage = "mode F|R|H";
+  }
+  else if (!strcmp(a, "warm") && b) {      // `warm nan` clears it (the floor stop and backup rule then switch off)
+    if (dataVal(b, v) && (isnan(v) || (v > 0 && v <= 10000.0f))) lc.warmMean = v; else usage = "warm <mean chl ug/L, above 0> | nan";
+  }
+  else if (!strcmp(a, "floor") && b) { if (numArg(b, 0.0f, 1.0f, v)) lc.floorFrac = v; else usage = "floor <fraction, 0-1; 0 = off>"; }
+  else if (!strcmp(a, "maxon") && b) { if (intArg(b, 0, 365, n)) lc.maxOnDays = n; else usage = "maxon <days, 0-365; 0 = 4 x X>"; }
+  else if (!strcmp(a, "pulse") && b) {
+    if (intArg(b, 0, PULSE_MAX_S, n)) { cutPulse("pulse changed"); lc.pulseSec = (uint16_t)n; setOutputs(); }
+    else usage = "pulse <seconds, 0-300; 0 = relay held>";
+  }
+  else if (!strcmp(a, "skip")) { ls.skipNext = true; saveLoopState(); }   // e.g. H2O2 residual > 0.5 mg/L at the check; kept over a reboot
   else if (strcmp(a, "loop")) loopCmd = false;
+  if (usage) { Serial.printf("ERR `%s` refused, nothing changed. Usage: %s\n", raw, usage); return; }
   if (loopCmd) { saveLoopCfg(); printLoop(); return; }
   if (!strcmp(a, "climclear")) { for (int m = 0; m < 13; m++) climTable[m] = NAN; saveClim(); printClim(); return; }
 #if SENSOR_MODE
-  if (!strcmp(a, "read")) { printSample(takeSample()); return; }
+  if (!strcmp(a, "read")) { printSample(takeSample()); return; }   // look only: never stored, in either mode
+  // ---- tank mode: a head carried between bench tanks (2026-12-08). Saved; default off = buoy, unchanged
+  if (!strcmp(a, "tank")) {
+    if (b && strcmp(b, "on") && strcmp(b, "off")) { Serial.println("ERR tank on|off"); return; }
+    bool want = b ? !strcmp(b, "on") : tankMode;
+    if (want != tankMode) {
+      if (demoOn) { Serial.println("ERR a demo is running; send `demo off` first"); return; }
+      tankMode = want;
+      prefs.putBool("tank", tankMode);
+      // partial sums of automatic readings never cross the switch, in either direction
+      if (acc.nChl || acc.nBad) Serial.printf("note: today's %u automatic chlorophyll reading(s) are dropped\n", (unsigned)(acc.nChl + acc.nBad));
+      clearAcc(0);
+      prefs.remove("acc");
+    }
+    printTank();
+    return;
+  }
+  if (!strcmp(a, "take")) {
+    if (b) { Serial.println("ERR `take` has no options. There is no redo: one reading per day. Nothing was read."); return; }
+    takeReading();
+    return;
+  }
   if (!strcmp(a, "date")) {
     int32_t d = parse_date(b);
     int hh = 12, mm = 0;
-    if (c) sscanf(c, "%d:%d", &hh, &mm);
-    if (!d) { Serial.println("ERR date <yyyy-mm-dd> <hh:mm>"); return; }
+    bool timeOk = !c || (sscanf(c, "%d:%d", &hh, &mm) == 2 && hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59);
+    if (!d || !timeOk) { Serial.println("ERR date <yyyy-mm-dd> <hh:mm>; the clock was not changed"); return; }
     setClock(d, hh, mm);
     Serial.print("clock set to "); printDate(localDate()); Serial.printf(" %02d:%02d\n", hh, mm);
     return;
@@ -996,7 +1545,11 @@ void handleLine(char *line) {
     if (isnan(f)) { Serial.println("blank NOT saved: no valid fluorometer reading (saturated or no sensor)"); printCal(); return; }
     cal.blank = f; saveCal(); printCal(); return;
   }
-  if (!strcmp(a, "chlk") && b) { cal.chlK = atof(b); saveCal(); printCal(); return; }
+  if (!strcmp(a, "chlk") && b) {
+    float k;
+    if (!numArg(b, 1e-9f, 1e6f, k)) { Serial.println("ERR chlk <ug/L per count, above 0>; nothing changed"); return; }
+    cal.chlK = k; saveCal(); printCal(); return;
+  }
   if (!strcmp(a, "gain")) { if (b) for (char *q = b; *q; q++) *q = tolower(*q); setGain(b); return; }
   if (!strcmp(a, "cal686")) { cal.v686 = readPhVolts(); saveCal(); printCal(); return; }
   if (!strcmp(a, "cal918")) { cal.v918 = readPhVolts(); saveCal(); printCal(); return; }
@@ -1029,8 +1582,16 @@ void blinkLed(int n, int ms) {
 }
 
 void setup() {
+  /* Relays first. The polarity is a saved setting, so NVS is opened first (a few milliseconds, during
+     which the relay pins are still inputs, as they are from reset); then both pins are driven to OFF
+     before anything else runs. Nothing below switches a relay ON until a day is scored, and the
+     self-test never touches the relay pins. */
+  prefs.begin("buoy", false);
+  relayActiveLow = prefs.getBool("rlow", RELAY_ACTIVE_LOW_DEFAULT);
+  relayPinOff(PIN_RELAY);
+  relayPinOff(PIN_RELAY2);
+  stopLatched = prefs.getBool("stopped", false);   // a manual stop survives a reboot
   pinMode(PIN_LED, OUTPUT);
-  pinMode(PIN_RELAY, OUTPUT);
   pinMode(PIN_FLUOR_LED, OUTPUT);
   digitalWrite(PIN_FLUOR_LED, LOW);
   setOutputs();
@@ -1038,11 +1599,17 @@ void setup() {
   delay(500);
   Serial.println();
   Serial.println("buoy_esp32: Narragansett bloom forecast on the chip");
+  printPolarity();
+  Serial.println("RELAYS: both are OFF now. If a relay's light is ON at this point the polarity is wrong: "
+                 "unplug the 12 V supply and send the other `polarity`.");
+  if (stopLatched) Serial.println("STOPPED: a manual safety stop is latched from before the restart. Both relays stay OFF and no "
+                                  "treatment starts until `arm`.");
   selftestFails = run_selftest();
   blinkLed(selftestFails ? 10 : 3, selftestFails ? 60 : 200);   // 3 slow = pass, 10 fast = FAIL
 
   setenv("TZ", BUOY_TZ, 1); tzset();
-  prefs.begin("buoy", false);
+  minReadings = prefs.getUShort("minread", MIN_READINGS);
+  if (minReadings < 1 || minReadings > 96) minReadings = MIN_READINGS;
   for (int m = 0; m < 13; m++) climTable[m] = NAN;
   if (prefs.getBytesLength("clim") == sizeof(climTable)) prefs.getBytes("clim", climTable, sizeof(climTable));
   Cal stored;
@@ -1052,14 +1619,24 @@ void setup() {
   loop_reset(ls);
   LoopCfg storedCfg;
   if (prefs.getBytesLength("lcfg") == sizeof(LoopCfg) && prefs.getBytes("lcfg", &storedCfg, sizeof(LoopCfg)) && storedCfg.magic == LOOP_CFG_MAGIC) lc = storedCfg;
+  outMode = (char)prefs.getUChar("omode", 'O');
+  if (outMode != 'A' && outMode != 'P' && outMode != 'B') outMode = 'O';
   hist_clear(&hist);
   clearAcc(0);
 #if SENSOR_MODE
   if (prefs.getBytesLength("hist") == sizeof(hist)) prefs.getBytes("hist", &hist, sizeof(hist));
   if (hist.n < 0 || hist.n > HIST_MAX) hist_clear(&hist);
   if (prefs.getBytesLength("acc") == sizeof(acc)) prefs.getBytes("acc", &acc, sizeof(acc));
+  tankMode = prefs.getBool("tank", false);         // default off: the buoy behaviour
+  takeDate = prefs.getInt("takeday", 0);
+  if (tankMode) clearAcc(0);                       // tank mode keeps no partial sums
   int64_t saved = prefs.getLong64("clock", 0);
-  if (saved > 1600000000 && !clockOk()) { struct timeval tv; tv.tv_sec = (time_t)saved; tv.tv_usec = 0; settimeofday(&tv, NULL); }
+  if (saved > 1600000000 && !clockOk()) {
+    struct timeval tv; tv.tv_sec = (time_t)saved; tv.tv_usec = 0; settimeofday(&tv, NULL);
+    clockRestored = true;        // late by however long the board was off, until `date` or Wi-Fi sets it
+    Serial.print("WARNING: clock restored from the last saved time ("); printDate(localDate());
+    Serial.println("). It is late by however long the board was off: send `date yyyy-mm-dd hh:mm`, or days will be stamped late.");
+  }
   LoopState storedLoop;
   if (prefs.getBytesLength("lstate") == sizeof(LoopState) && prefs.getBytes("lstate", &storedLoop, sizeof(LoopState)) && storedLoop.magic == LOOP_STATE_MAGIC) ls = storedLoop;
   if (hist.n) Serial.printf("restored %ld days from NVS\n", (long)hist.n);
@@ -1102,6 +1679,11 @@ void setup() {
 #if USE_LCD
   lcdShow();
 #endif
+  printLoop();                   // the loop settings, with any warning (stop latched, no warm value, ...)
+  if (minReadings != MIN_READINGS) Serial.printf("minread=%u: days are stored with %u chl reading(s), not the %d of training\n", minReadings, minReadings, MIN_READINGS);
+#if SENSOR_MODE
+  if (tankMode) printTank();     // said at every boot, so nobody waits for automatic readings that will not come
+#endif
   Serial.printf("READY mode=%s. Send `help`, or a day line, e.g.  day 2023-08-03 6.87 22.66 27.44 6.35\n",
                 SENSOR_MODE ? "SENSOR" : "DEMO");
 }
@@ -1121,14 +1703,22 @@ void loop() {
     else if (len < sizeof(buf) - 1) buf[len++] = ch;
   }
   demoTick();
-  if (pumpOn && millis() - pumpStartMs >= lc.pulseSec * 1000UL) {      // pulse mode: the timed run is over
+  if (pumpEnded) { pumpEnded = false; Serial.println("PUMP off"); }   // the pump timer already switched it off
+  if (pumpOn && millis() - pumpStartMs >= lc.pulseSec * 1000UL + 250UL) {   // backup: the timer did not fire
+    pumpTimer.detach();
     pumpOn = false;
-    relayOn = relayWanted();
     setOutputs();
-    Serial.println("PUMP off");
+    Serial.println("PUMP off (backup check: the pump timer did not fire)");
   }
 #if SENSOR_MODE
-  if (!demoOn && ((firstSample && millis() > 10000) || millis() - lastSampleMs >= SAMPLE_MS)) {   // sampling waits for a demo
+  if (tankMode) {
+    // Tank mode: no automatic readings, and so nothing that could close a day at midnight. Only the
+    // clock is still saved every 15 minutes, so a restart resumes close to the right time.
+    if (millis() - lastSampleMs >= SAMPLE_MS) {
+      lastSampleMs = millis();
+      if (clockOk()) prefs.putLong64("clock", (int64_t)time(NULL));
+    }
+  } else if (!demoOn && ((firstSample && millis() > 10000) || millis() - lastSampleMs >= SAMPLE_MS)) {   // sampling waits for a demo
     firstSample = false;
     lastSampleMs = millis();
     sampleTick();

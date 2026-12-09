@@ -48,9 +48,12 @@ Input 1: tank_log.csv -- one row per vessel per reading or event (template: src/
     airflow_mL_min     measured airflow (aerated vessels)
     dose_mgL           H2O2 added at this row (PULSE rows), mg/L of vessel volume
     air_on_h           hours the air was ON since the previous row (tank run)
-    event              FORECAST (the start signal fired) | ON (an episode starts) | PULSE (one
-                       peroxide dose) | OFF | FLOOR_OFF | MAX_ON | SAFETY_STOP (an episode ends)
-                       | SKIP (dose skipped) | REFILL | HUMAN (a person had to step in)
+    event              FORECAST (the start signal fired) | START (an episode starts) | ON (the
+                       episode is still on; an ON row while the tank is off also starts one)
+                       | PULSE (one peroxide dose) | OFF | FLOOR_OFF | MAX_ON | SAFETY_STOP (an
+                       episode ends) | SKIP (dose skipped) | REFILL | HUMAN (a person had to step
+                       in). The device's own labels are accepted: OFF_FLOOR = FLOOR_OFF,
+                       STOP_MAX_ON = MAX_ON, idle = no event. Any other word stops the run
     trigger            on FORECAST rows: model (forecast p reached 0.45) | rule (backup rule)
     grazers_seen       microscope check rows only: 1 if animals that eat algae were seen, else 0
     foreign_gt10pct    microscope check rows only (nanno, thal): 1 if other kinds of cells were
@@ -58,6 +61,8 @@ Input 1: tank_log.csv -- one row per vessel per reading or event (template: src/
     excluded           1 = exclude this vessel (fill exclusion_reason); see the prereg's rules
     exclusion_reason   contamination | equipment | crash | lost | other: <text>
     notes
+    Every row needs experiment and tank_id. arm and species belong to the vessel: a row that
+    leaves them empty takes them from the vessel's other rows.
 
 Input 2: regrowth.csv -- one row per regrowth tube per read day (template: src/lab/templates/regrowth.csv)
     date, batch        batch = the tubes started together on one day, with their three check tubes
@@ -68,6 +73,8 @@ Input 2: regrowth.csv -- one row per regrowth tube per read day (template: src/l
     fl_counts          fluorometer reading of the tube, raw counts (the blank tube is subtracted here)
     h2o2_strip_mgL     peroxide strip reading of the vessel when the sample was taken
     notes
+    Every row needs batch, tube_id, role and day; a sample row also needs an experiment and a
+    tank_id that are in the tank log. A row that fails this stops the run.
 
 Settings the documents leave open; each must be given, or the result that needs it is reported
 as not defined:
@@ -109,8 +116,11 @@ REGROW_COLUMNS = ["date", "batch", "tube_id", "role", "experiment", "tank_id", "
                   "h2o2_strip_mgL", "notes"]
 REGROW_ROLES = ("sample", "heat_killed", "untreated_check", "blank")
 EXPERIMENTS = ("aeration_screen", "peroxide_screen", "tank_run")
-EVENTS = ("FORECAST", "ON", "PULSE", "OFF", "FLOOR_OFF", "MAX_ON", "SAFETY_STOP", "SKIP", "REFILL",
-          "HUMAN")
+EVENTS = ("FORECAST", "START", "ON", "PULSE", "OFF", "FLOOR_OFF", "MAX_ON", "SAFETY_STOP", "SKIP",
+          "REFILL", "HUMAN")
+# the labels the device prints (hardware/buoy_esp32/loop_control.h loop_label) -> the names above
+EVENT_ALIASES = {"OFF_FLOOR": "FLOOR_OFF", "STOP_MAX_ON": "MAX_ON", "IDLE": ""}
+EPISODE_ENDS = ("OFF", "FLOOR_OFF", "MAX_ON", "SAFETY_STOP")
 # algae: PROCEDURES 1 "The algae"; BENCH_PREREG Amendment 4 s1 and s10 (Akashiwo dropped)
 SPECIES = {"nanno": "Nannochloropsis", "thal": "Thalassiosira", "dino": "dinoflagellate mix"}
 MIX = "dino"                     # a mix on purpose: other algae are not contamination (PROCEDURES P16)
@@ -147,6 +157,10 @@ EXPECTED_HALF_LIFE_H = (2.4, 14.4)               # B3 "Expected" (src/sim/method
 # regrowth test (BENCH_PREREG Amendment 2 s5, Amendment 4 s9-10; PROCEDURES P7)
 REGROW_DAY, REGROW_LATE_DAY = 7, 14              # P7: day 7 decides; day 14 is extra (slow recovery)
 DETECT_SD = 3.0                  # Amendment 2 s5 / P7: blank mean + 3 x the blank's spread
+MIN_DETECT_COUNTS = 1.0 / 3      # BENCH_PREREG Amendment 5 (2026-12-08, before any data): the smallest value
+#                                  3 x the blank's spread may take, one step of a logged reading (the mean of
+#                                  3 whole-count readings). Without it a blank tube that reads the same every
+#                                  day gives a spread of 0 and a no-regrowth tube has no growth ratio
 REGROW_CHECK_X = 4.0             # Amendment 2 s5 / P7: untreated check tube reaches 4 x its day-0 reading
 # tank run (BENCH_PREREG Amendment 4 s2-6, DRAFT; PROCEDURES 11 and Stage 17)
 BLOOM_LINE_UGL = 10.0            # Amendment 4 s3 / PROCEDURES 11: a bloom is chlorophyll above 10 ug/L
@@ -259,19 +273,55 @@ def load(log_path=IN_LOG, regrowth_path=IN_REGROWTH):
     return pd.read_csv(log_path), reg
 
 
+def _text(s):
+    """A text column with spaces trimmed and empty cells as NaN."""
+    t = s.where(s.isna(), s.astype(str).str.strip())
+    return t.where(t != "", np.nan)
+
+
+def _file_rows(mask):
+    """The spreadsheet row numbers (the header is row 1) of the rows where mask is True."""
+    at = np.flatnonzero(np.asarray(mask))
+    return ", ".join(str(i + 2) for i in at[:10]) + (" ..." if len(at) > 10 else "")
+
+
+def _need(df, cols, what):
+    for c in cols:
+        b = df[c].isna()
+        if b.any():
+            raise ValueError(f"{what}: {int(b.sum())} row(s) with no {c} (file rows {_file_rows(b)})")
+
+
 def prepare(log):
     """Adds the time columns and the reading: fl_net = fl_counts - that day's blank (PROCEDURES P4).
-    A row with no blank has no reading; nothing is assumed in its place."""
+    A row with no blank has no reading; nothing is assumed in its place.
+    Every row must count for its vessel, so a row with no experiment or tank_id, a vessel with no
+    arm or species (or two different ones), and an unknown event all stop the run."""
     missing = [c for c in ("experiment", "arm", "species", "tank_id") if c not in log]
     if missing:
         raise ValueError(f"missing columns: {missing}")
-    unknown = sorted(set(log.experiment.dropna()) - set(EXPERIMENTS))
-    if unknown:
-        raise ValueError(f"unknown experiment(s) {unknown}; use one of {list(EXPERIMENTS)}")
     log = _time_cols(log)
     for c in LOG_COLUMNS:
         if c not in log:
             log[c] = np.nan
+    for c in ("experiment", "arm", "species", "tank_id"):
+        log[c] = _text(log[c])
+    _need(log, ("experiment", "tank_id"), "tank log")
+    unknown = sorted(set(log.experiment) - set(EXPERIMENTS))
+    if unknown:
+        raise ValueError(f"unknown experiment(s) {unknown}; use one of {list(EXPERIMENTS)}")
+    for c in ("arm", "species"):         # event and microscope-check rows may leave these empty
+        by = log.groupby(["experiment", "tank_id"])[c]
+        n = by.nunique()
+        for bad, why in ((n[n > 1], f"more than one {c} logged for"), (n[n == 0], f"no {c} on any row of")):
+            if len(bad):
+                raise ValueError(f"{why} {', '.join(f'{e} {t}' for e, t in bad.index)}")
+        log[c] = by.transform("first")
+    ev = log.event.fillna("").astype(str).str.strip().str.upper().replace(EVENT_ALIASES)
+    unknown = sorted(set(ev) - set(EVENTS) - {""})
+    if unknown:
+        raise ValueError(f"unknown event(s) {unknown}; use one of {list(EVENTS)}")
+    log["event"] = ev.where(ev != "", np.nan)
     log["fl_net"] = log.fl_counts.astype(float) - log.fl_blank_counts.astype(float)
     return log
 
@@ -281,13 +331,17 @@ TUBE_COLUMNS = ["batch", "tube_id", "role", "experiment", "tank_id", "f0", "f7",
                 "no_regrowth", "slow_recovery", "batch_ok", "batch_note"]
 
 
-def prepare_regrowth(reg):
-    """One row per regrowth tube.
+def prepare_regrowth(reg, log=None):
+    """One row per regrowth tube. With `log` (the prepared tank log), a sample tube whose
+    experiment and tank_id are not in the log stops the run, as a mistyped code would otherwise
+    drop the tube without a word.
     f0, f7, f14  the tube's reading on days 0, 7 and 14 minus the blank tube's reading that day
     no_regrowth  True if the day-7 reading is no higher than the blank tube's mean + 3 x its
                  spread (the blank's readings up to day 7). Read here on the raw scale: the
                  tube's own day-7 reading against that limit. Its f7 is then set to the limit
-                 (3 x the spread once the blank is subtracted) for the growth ratio
+                 (3 x the spread once the blank is subtracted) for the growth ratio. 3 x the
+                 spread is never taken as less than MIN_DETECT_COUNTS, so a blank that reads the
+                 same every day still gives a limit and a growth ratio
     growth       f7 / f0, how many times the tube grew (P7 step 6)
     slow_recovery  no regrowth at day 7, but the day-14 reading is above the same limit
     batch_ok     the batch's heat-killed tube shows no regrowth AND its untreated check tube
@@ -304,12 +358,29 @@ def prepare_regrowth(reg):
     for c in REGROW_COLUMNS:
         if c not in reg:
             reg[c] = np.nan
+    for c in ("batch", "tube_id", "role", "experiment", "tank_id"):
+        reg[c] = _text(reg[c])
+    _need(reg, ("batch", "tube_id", "role", "day"), "regrowth file")
+    smp = reg[reg.role == "sample"]
+    for c in ("experiment", "tank_id"):
+        b = (reg.role == "sample") & reg[c].isna()
+        if b.any():
+            raise ValueError(f"regrowth file: {int(b.sum())} sample row(s) with no {c} (file rows {_file_rows(b)})")
+    unknown = sorted(set(smp.experiment) - set(EXPERIMENTS))
+    if unknown:
+        raise ValueError(f"regrowth file: unknown experiment(s) {unknown}; use one of {list(EXPERIMENTS)}")
+    if log is not None:
+        lost = sorted(set(zip(smp.experiment, smp.tank_id)) - set(zip(log.experiment, log.tank_id)))
+        if lost:
+            raise ValueError("regrowth tubes for tank_id(s) not in the tank log: "
+                             + ", ".join(f"{e} {t}" for e, t in lost))
     rows = []
     for b, g in reg.groupby("batch"):
         blank = g[g.role == "blank"].groupby("day").fl_counts.mean()
         bl = blank[blank.index <= REGROW_DAY]
-        spread = bl.std(ddof=1) if len(bl) >= 2 else np.nan
-        limit = bl.mean() + DETECT_SD * spread if len(bl) >= 2 else np.nan
+        # 3 x the blank's spread once the blank is subtracted; see MIN_DETECT_COUNTS
+        det = max(DETECT_SD * bl.std(ddof=1), MIN_DETECT_COUNTS) if len(bl) >= 2 else np.nan
+        limit = bl.mean() + det if len(bl) >= 2 else np.nan
         tubes = []
         for (tid, role), tg in g[g.role != "blank"].groupby(["tube_id", "role"]):
             raw = tg.groupby("day").fl_counts.mean()
@@ -317,7 +388,7 @@ def prepare_regrowth(reg):
             f0, f7, f14 = (net.get(d, np.nan) for d in (0, REGROW_DAY, REGROW_LATE_DAY))
             raw7, raw14 = raw.get(REGROW_DAY, np.nan), raw.get(REGROW_LATE_DAY, np.nan)
             none = None if (np.isnan(limit) or np.isnan(raw7)) else bool(raw7 <= limit)
-            f7_used = DETECT_SD * spread if none else f7
+            f7_used = det if none else f7
             growth = f7_used / f0 if (f0 > 0 and f7_used > 0) else np.nan
             slow = bool(none and not np.isnan(raw14) and raw14 > limit)
             tubes.append(dict(batch=b, tube_id=tid, role=role, experiment=tg.experiment.iloc[0],
@@ -707,6 +778,7 @@ def tank_metrics(g, k):
     """The per-tank numbers of PROCEDURES 11 'What I report' / Stage 17 step 3, from one tank's
     log rows. k = that alga's calibration slope (ug/L per blank-subtracted count) or None; with
     no slope the ug/L numbers are not defined and stay empty."""
+    g = g.sort_values("day", kind="stable")       # rows of one day stay in file order
     s = g.dropna(subset=["fl_net"]).groupby("day").fl_net.mean().sort_index()
     warm = s[(s.index >= WARM_FROM) & (s.index <= NUTRIENTS_DAY)]
     late = s[(s.index >= NUTRIENTS_DAY) & (s.index <= RUN_END)]
@@ -738,11 +810,25 @@ def tank_metrics(g, k):
         m["lead_days"] = m["first_day_above"] - m["forecast_day"]
         if m["forecast_day"] < NUTRIENTS_DAY:
             notes.append("forecast fired during the warm-up (false alarm)")
-    pulses = g[ev == "PULSE"]
-    m.update(treat_start_day=g[ev == "ON"].day.min() if (ev == "ON").any() else np.nan,
-             air_h=g.air_on_h.fillna(0).astype(float).sum(), on_episodes=int((ev == "ON").sum()),
+    # an episode starts at a START row, or at an ON row while the tank is off (the device
+    # prints ON again on every day an episode goes on, and that is not a new episode)
+    starts, on = [], False
+    for d, e in zip(g.day, ev):
+        if e == "START" or (e == "ON" and not on):
+            starts.append(d)
+            on = True
+        elif e in EPISODE_ENDS:
+            on = False
+    # mg per dose = dose x the tank's volume: the row's own, else its last logged one, else its first
+    pulses = g.assign(vol=g.volume_L.astype(float).ffill().bfill())[ev == "PULSE"]
+    mg = pulses.dose_mgL.astype(float) * pulses.vol
+    if mg.isna().any():
+        notes.append(f"{int(mg.isna().sum())} dose row(s) with no dose or no tank volume logged: "
+                     "H2O2 dosed not defined")
+    m.update(treat_start_day=starts[0] if starts else np.nan,
+             air_h=g.air_on_h.fillna(0).astype(float).sum(), on_episodes=len(starts),
              doses=len(pulses), doses_skipped=int((ev == "SKIP").sum()),
-             h2o2_mg=(pulses.dose_mgL.astype(float) * pulses.volume_L.astype(float)).sum(),
+             h2o2_mg=np.nan if mg.isna().any() else mg.sum(),
              min_do=g.do_mgL.min(), safety_stops=int((ev == "SAFETY_STOP").sum()),
              floor_offs=int((ev == "FLOOR_OFF").sum()), max_ons=int((ev == "MAX_ON").sum()),
              human=int((ev == "HUMAN").sum()), note="; ".join(notes))
@@ -818,7 +904,8 @@ def _tank_rows(tab):
 
 # --- driver --------------------------------------------------------------------------------
 def _sets(log, regrowth, apply_exclusions):
-    log, tubes = prepare(log), prepare_regrowth(regrowth)
+    log = prepare(log)
+    tubes = prepare_regrowth(regrowth, log)
     excl = exclusions(log)
     if apply_exclusions and excl:
         log = log[~pd.Series(list(zip(log.experiment, log.tank_id))).isin(excl.keys()).to_numpy()]
@@ -826,7 +913,12 @@ def _sets(log, regrowth, apply_exclusions):
     return log, tubes, excl
 
 
-def analyse(log, regrowth=None, apply_exclusions=True, chlk=None, size_order=None, kit_lowest_step=None):
+SETS = ((True, "per-protocol"), (False, "all-vessels"))
+
+
+def _analyse(log, regrowth=None, apply_exclusions=True, chlk=None, size_order=None, kit_lowest_step=None):
+    """One analysis set: (the result rows, the per-tank table those rows were built from)."""
+    name = dict(SETS)[apply_exclusions]
     log, tubes, excl = _sets(log, regrowth, apply_exclusions)
     out = [reported(e, "exclusion", f"{t} excluded", np.nan, "", reason) for (e, t), reason in excl.items()]
     fl = log[log.fl_counts.notna()]
@@ -838,27 +930,31 @@ def analyse(log, regrowth=None, apply_exclusions=True, chlk=None, size_order=Non
     out += aeration_screen(log)
     out += peroxide_screen(log, tubes, size_order)
     out += half_lives(log, kit_lowest_step)
-    out += _tank_rows(tank_run(log, tubes, chlk))
+    tab = tank_run(log, tubes, chlk)
+    out += _tank_rows(tab)
     res = pd.DataFrame(out)
-    res.insert(0, "analysis_set", "per-protocol" if apply_exclusions else "all-vessels")
-    return res
+    res.insert(0, "analysis_set", name)
+    tab.insert(0, "analysis_set", name)
+    return res, tab
+
+
+def analyse(log, regrowth=None, apply_exclusions=True, **settings):
+    return _analyse(log, regrowth, apply_exclusions, **settings)[0]
+
+
+def run_all(log, regrowth=None, **settings):
+    """Both analysis sets (BENCH_PREREG A7): per-protocol (exclusions applied; the main one) and
+    all-vessels (nothing excluded). Returns (result rows, per-tank table)."""
+    res, tabs = zip(*(_analyse(log, regrowth, flag, **settings) for flag, _ in SETS))
+    return pd.concat(res, ignore_index=True), pd.concat(tabs, ignore_index=True)
 
 
 def run(log, regrowth=None, **settings):
-    """Both analysis sets (BENCH_PREREG A7): per-protocol (exclusions applied; the main one) and
-    all-vessels (nothing excluded)."""
-    a, b = analyse(log, regrowth, True, **settings), analyse(log, regrowth, False, **settings)
-    return pd.concat([a, b], ignore_index=True)
+    return run_all(log, regrowth, **settings)[0]
 
 
 def tank_tables(log, regrowth=None, chlk=None):
-    out = []
-    for flag, name in ((True, "per-protocol"), (False, "all-vessels")):
-        lg, tubes, _ = _sets(log, regrowth, flag)
-        tab = tank_run(lg, tubes, chlk)
-        tab.insert(0, "analysis_set", name)
-        out.append(tab)
-    return pd.concat(out, ignore_index=True)
+    return run_all(log, regrowth, chlk=chlk)[1]
 
 
 def _fmt(r):
@@ -952,7 +1048,7 @@ def main(argv=None):
     lay.add_argument("--experiment", required=True, choices=sorted(DESIGNS))
     lay.add_argument("--seed", type=int, required=True, help="setup date as YYYYMMDD")
     ap.add_argument("--log", default=IN_LOG)
-    ap.add_argument("--regrowth", default=IN_REGROWTH)
+    ap.add_argument("--regrowth", default=None, help=f"default: {IN_REGROWTH}")
     ap.add_argument("--out", default=OUT_CSV)
     ap.add_argument("--tanks-out", default=OUT_TANKS)
     ap.add_argument("--chlk", default="", help="calibration slopes, e.g. nanno=0.02,dino=0.05,thal=0.05")
@@ -964,11 +1060,14 @@ def main(argv=None):
         return
     if not os.path.exists(a.log):
         sys.exit(f"no data yet: {a.log} (templates in {TEMPLATE_DIR}/)")
-    log, reg = load(a.log, a.regrowth)
-    chlk = parse_chlk(a.chlk)
-    res = run(log, reg, chlk=chlk, size_order=parse_size_order(a.size_order),
-              kit_lowest_step=a.kit_lowest_step)
-    tanks = tank_tables(log, reg, chlk)
+    if a.regrowth is not None and not os.path.exists(a.regrowth):
+        sys.exit(f"regrowth file not found: {a.regrowth}")
+    reg_path = a.regrowth or IN_REGROWTH
+    if not os.path.exists(reg_path):
+        print(f"note: no regrowth file at {reg_path}; every regrowth result will be empty")
+    log, reg = load(a.log, reg_path)
+    res, tanks = run_all(log, reg, chlk=parse_chlk(a.chlk), size_order=parse_size_order(a.size_order),
+                         kit_lowest_step=a.kit_lowest_step)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     res.to_csv(a.out, index=False)
     print_table(res, tanks)

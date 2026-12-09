@@ -449,3 +449,94 @@ def test_full_run_prints(capsys):
     assert "Tank run, one tank per group" in out
     with pytest.raises(ValueError):
         B.prepare(log.assign(experiment="aeration_loop"))       # an old-plan file is refused
+
+
+# --- rows that used to drop out without a word (review of 2026-12-08) -------------------------
+def test_constant_blank_tube_still_gives_a_growth_ratio():
+    reg = batch("R0", [("peroxide_screen", "T1", 0.0), ("peroxide_screen", "T2", 0.0),
+                       ("peroxide_screen", "C1", 8.0), ("peroxide_screen", "C2", 8.0)])
+    reg.loc[reg.role == "blank", "fl_counts"] = 10.0             # the blank reads the same every day
+    tubes = B.prepare_regrowth(reg)
+    dead = tubes[tubes.tank_id == "T1"].iloc[0]
+    assert tubes.batch_ok.all() and dead.no_regrowth
+    assert dead.growth == pytest.approx(B.MIN_DETECT_COUNTS / 50.0)
+    res = B.regrowth_compare(tubes, "peroxide_screen", ["T1", "T2"], ["C1", "C2"], B.S3_REGROW_MARK)
+    assert res["n"] == "2 v 2" and res["estimate"] > 0.99 and "left out" not in res["note"]
+
+
+def test_regrowth_rows_that_match_nothing_stop_the_run():
+    log, lay = peroxide_data()
+    reg = screen_tubes(lay)
+    one = reg[reg.role == "sample"].tube_id.iloc[0]
+    with pytest.raises(ValueError, match="not in the tank log"):
+        B.run(log, reg.assign(tank_id=reg.tank_id.where(reg.tube_id != one, "PS7")), **SETTINGS)
+    with pytest.raises(ValueError, match="unknown experiment"):
+        B.run(log, reg.assign(experiment=reg.experiment.where(reg.tube_id != one, "peroxide screen")), **SETTINGS)
+    for col, why in (("experiment", "sample row"), ("tank_id", "sample row"), ("batch", "no batch")):
+        with pytest.raises(ValueError, match=why):
+            B.run(log, reg.assign(**{col: reg[col].where(reg.tube_id != one)}), **SETTINGS)
+
+
+def test_rows_without_arm_or_species_still_count_for_their_tank():
+    log, lay = tank_data()
+    want = B.tank_run(B.prepare(log), B.prepare_regrowth(tank_tubes(lay)), SETTINGS["chlk"])
+    bare = log.copy()
+    bare.loc[bare.event.notna(), ["arm", "species"]] = np.nan    # event rows with only the tank code
+    got = B.tank_run(B.prepare(bare), B.prepare_regrowth(tank_tubes(lay)), SETTINGS["chlk"])
+    pd.testing.assert_frame_equal(got, want)
+    a, alay = aeration_data()
+    dino = tid(alay, "still", "dino", 1)
+    checks = pd.DataFrame([dict(experiment="aeration_screen", tank_id=dino, timepoint_h=t, grazers_seen=1)
+                           for t in (0, 48)])
+    assert ("aeration_screen", dino) in B.exclusions(B.prepare(pd.concat([a, checks], ignore_index=True)))
+    with pytest.raises(ValueError, match="more than one arm"):
+        B.prepare(pd.concat([a, checks.assign(arm="high")], ignore_index=True))
+    with pytest.raises(ValueError, match="no tank_id"):
+        B.prepare(pd.concat([a, checks.assign(tank_id=np.nan)], ignore_index=True))
+    with pytest.raises(ValueError, match="no species on any row"):
+        B.prepare(checks.assign(arm="still", species=np.nan))
+
+
+def test_device_event_labels_count_one_episode():
+    log, lay = tank_data()
+    t = tid(lay, "at_forecast:air", "dino")
+    base = log[log.tank_id == t].iloc[0][["experiment", "arm", "species", "tank_id", "volume_L"]].to_dict()
+    log = log[~((log.tank_id == t) & log.event.isin(["ON", "OFF"]))]
+    dev = [(22, "START"), (23, "ON"), (24, "ON"), (25, "OFF_FLOOR"), (31, "START"), (32, "idle"),
+           (33, "ON"), (39, "STOP_MAX_ON")]                       # the labels the device prints
+    log = pd.concat([log, pd.DataFrame([dict(base, day=d, event=e) for d, e in dev])], ignore_index=True)
+    r = B.tank_run(B.prepare(log), B.prepare_regrowth(tank_tubes(lay)), SETTINGS["chlk"]).set_index("tank_id").loc[t]
+    assert (r.on_episodes, r.treat_start_day, r.floor_offs, r.max_ons) == (2, 22, 1, 1)
+    with pytest.raises(ValueError, match="unknown event"):
+        B.prepare(log.assign(event=log.event.replace("START", "BEGIN")))
+
+
+def test_h2o2_total_uses_the_tank_volume_or_is_not_defined():
+    log, lay = tank_data()
+    t = tid(lay, "at_forecast:peroxide", "dino")
+    log.loc[log.event == "PULSE", "volume_L"] = np.nan           # volume logged on reading rows only
+    tubes = B.prepare_regrowth(tank_tubes(lay))
+    r = B.tank_run(B.prepare(log), tubes, SETTINGS["chlk"]).set_index("tank_id").loc[t]
+    assert r.doses == 2 and r.h2o2_mg == pytest.approx(2 * 0.8 * 6.0)
+    r = B.tank_run(B.prepare(log.assign(volume_L=np.nan)), tubes, SETTINGS["chlk"]).set_index("tank_id").loc[t]
+    assert r.doses == 2 and np.isnan(r.h2o2_mg) and "H2O2 dosed not defined" in r.note
+
+
+def test_a_regrowth_path_that_does_not_exist_stops_the_run(tmp_path, capsys):
+    log = tmp_path / "log.csv"
+    aeration_data()[0].to_csv(log, index=False)
+    out = ["--out", str(tmp_path / "res.csv"), "--tanks-out", str(tmp_path / "tanks.csv")]
+    with pytest.raises(SystemExit, match="regrowth file not found"):
+        B.main(["--log", str(log), "--regrowth", str(tmp_path / "regrowh.csv")] + out)
+    assert not (tmp_path / "res.csv").exists()
+    if not os.path.exists(B.IN_REGROWTH):                         # no path given: it says so and goes on
+        B.main(["--log", str(log)] + out)
+        assert "no regrowth file at" in capsys.readouterr().out and (tmp_path / "res.csv").exists()
+
+
+def test_tank_table_and_result_rows_come_from_one_pass():
+    log, lay = tank_data()
+    res, tanks = B.run_all(log, tank_tubes(lay), chlk=SETTINGS["chlk"])
+    pd.testing.assert_frame_equal(tanks, B.tank_tables(log, tank_tubes(lay), SETTINGS["chlk"]))
+    pd.testing.assert_frame_equal(res, B.run(log, tank_tubes(lay), chlk=SETTINGS["chlk"]))
+    assert list(tanks.analysis_set.unique()) == ["per-protocol", "all-vessels"] and len(tanks) == 28

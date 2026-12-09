@@ -66,11 +66,15 @@ def main():
     df = load_locked_dataframe()
     df = add_forward_label(df, horizon=HORIZON_DAYS)
 
-    # Walk-forward: train only on rows whose label window closed by target.
-    train_end = target - pd.Timedelta(days=HORIZON_DAYS)
-    bundle = fit_locked_model(df, label_col="bloom_fwd", train_end=train_end)
+    # Walk-forward: train only on rows whose label window closed by target. fit_locked_model
+    # does that purge itself (it keeps rows dated <= train_end - HORIZON_DAYS), so it is given
+    # the target date. Passing target - HORIZON_DAYS purged twice and stopped training 42 days
+    # before the target (fixed 2026-12-08).
+    bundle = fit_locked_model(df, label_col="bloom_fwd", train_end=target,
+                              purge_days=HORIZON_DAYS)
+    last_train = target - pd.Timedelta(days=HORIZON_DAYS)
     print(f"Trained locked LR on {bundle['n_train']:,} rows through "
-          f"{train_end.date()} (bloom rate "
+          f"{last_train.date()} (bloom rate "
           f"{bundle['train_bloom_rate']*100:.1f}%)")
 
     # Latest visit per station at or before target.

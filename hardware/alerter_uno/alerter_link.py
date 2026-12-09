@@ -82,11 +82,13 @@ def fmt2(v):
 class Reference:
     """The Python controller, labelled the way the sketch labels its decisions."""
 
-    def __init__(self, x, c_ok, mode="F", warm=None, floor_frac=0.8, max_on=0):
+    def __init__(self, x, c_ok, mode="F", warm=None, floor_frac=0.8, max_on=0, t_on=T_ON):
+        # t_on (added 2026-12-08): the ON threshold, as the firmware's `ton`. The default is the
+        # controller's 0.50, so every older caller behaves as before; the bench uses 0.45.
         floor = floor_frac * warm if (warm is not None and floor_frac > 0) else None
-        self.c = Controller(1, x, max_on=max_on or None, floor=floor,
+        self.c = Controller(1, x, t_on=t_on, max_on=max_on or None, floor=floor,
                             handover_days=HANDOVER_DAYS if mode == "H" else None)
-        self.c_ok, self.mode, self.warm = c_ok, mode, warm
+        self.c_ok, self.mode, self.warm, self.t_on = c_ok, mode, warm, t_on
         self.hist = {}
 
     def rule(self, day, chl):
@@ -96,17 +98,22 @@ class Reference:
         return (all(v is not None and not math.isnan(v) for v in vals)
                 and c1 > c0 and chl > c1 and chl > 2 * self.warm)
 
-    def step(self, day, p, chl, force_off=False):
+    def step(self, day, p, chl, force_off=False, start=None):
+        """One day. `start` (added 2026-12-08, used only by src/lab/tank_decisions.py): None = the
+        mode's own start trigger, as before. True / False = the caller decides whether an idle tank
+        starts today (the bench arms "3 days later" and "at bloom", which the firmware does not
+        have); the mode's own trigger and the handover are then not used that day. `start` never
+        changes what happens to a tank that is ON: OFF, MAX_ON and the floor are the same rules."""
         was = bool(self.c.on[0])
         maxed_before, floor_before = int(self.c.maxed[0]), int(self.c.floor_stops[0])
         rule = self.rule(int(day), chl)
         self.hist[int(day)] = chl
         p_ = np.nan if p is None else p
         chl_ = np.nan if chl is None else chl
-        fc = not math.isnan(p_) and p_ >= T_ON
-        trig = np.array([rule if self.mode == "R" else fc])
+        fc = not math.isnan(p_) and p_ >= self.t_on
+        trig = np.array([(rule if self.mode == "R" else fc) if start is None else bool(start)])
         self.c.step(int(day), trig, np.array([p_]), np.array([chl_]), self.c_ok,
-                    force_off=np.array([force_off]), rule=np.array([rule]))
+                    force_off=np.array([force_off]), rule=np.array([rule]) if start is None else None)
         on = bool(self.c.on[0])
         if not was and on:
             label = "START"

@@ -21,10 +21,15 @@ changes the forecasts.
 Usage (BASE env):
   ~/anaconda3/python.exe hardware/buoy_esp32/replay_demo.py --sim --station B3
   ~/anaconda3/python.exe hardware/buoy_esp32/replay_demo.py --port COM5 --station B3 --start 2023-07-01 --days 60
+
+Safety (2026-12-08): the tool no longer sends `reset` by itself. If the board holds stored days or a
+running treatment episode it stops and sends nothing; add --reset to erase them on purpose. Typed days
+are DRY on the board: its relays stay off unless `dry off` was sent to it.
 """
 import argparse
 import math
 import os
+import re
 import sys
 import time
 from collections import deque
@@ -123,7 +128,7 @@ def to_rec(r, send_clim):
 
 # ---------------------------------------------------------------- board link
 class Board:
-    def __init__(self, port, baud=115200):
+    def __init__(self, port, baud=115200, reset=False):
         import serial                      # pyserial
         self.s = serial.Serial(port, baud, timeout=0.2)
         t0 = time.time()                   # opening the port resets the ESP32: wait for the self-test
@@ -135,7 +140,21 @@ class Board:
                 break
         else:
             print("  (no READY seen; continuing)")
-        self.cmd("reset")
+        # Safety (2026-12-08): this tool used to send `reset` by itself, which erased a board's stored
+        # sensor days and a running treatment episode. Now it looks first and erases only with --reset.
+        status = " ".join(self.cmd("status"))
+        days = re.search(r"history=(\d+) days", status)
+        holds_data = (days is None or int(days.group(1)) > 0) or "treatment=ON" in status
+        if reset:
+            for ln in self.cmd("reset yes"):
+                print("  board>", ln)
+        elif holds_data:
+            self.s.close()
+            sys.exit("STOPPED: the board holds stored days or a running treatment episode (or its status could not "
+                     "be read). A replay needs an empty history. Nothing was sent.\n"
+                     "  To ERASE the board's stored days, today's partial sums and its treatment state, and then replay,\n"
+                     "  run again with --reset. To replay without erasing anything, type `demo` on the board instead.")
+        print("  note: typed days are DRY on the board (relays stay off) unless `dry off` was sent to it.")
 
     def readline(self):
         return self.s.readline().decode(errors="replace").strip()
@@ -195,6 +214,9 @@ def main():
     ap.add_argument("--fork", default=DEFAULT_FORK)
     ap.add_argument("--verbose", action="store_true", help="--sim: print every day")
     ap.add_argument("--bulletins", action="store_true", help="--sim: print the harbor bulletin timeline")
+    ap.add_argument("--reset", action="store_true",
+                    help="board: ERASE its stored days, today's partial sums and treatment state first (sends `reset yes`). "
+                         "Without this flag the replay refuses to run on a board that holds data")
     a = ap.parse_args()
     if not a.sim and not a.port:
         ap.error("give --port COMx (board) or --sim (no board)")
@@ -211,7 +233,7 @@ def main():
     print(f"station {a.station}: streaming {len(rows)} days {rows.date.iloc[0]:%Y-%m-%d}..{rows.date.iloc[-1]:%Y-%m-%d}"
           f" ({i0 - feed0} warm-up), clim={a.clim}, threshold {model.thr}")
 
-    board = None if a.sim else Board(a.port)
+    board = None if a.sim else Board(a.port, reset=a.reset)
     hist, X, BX, BP = deque(maxlen=HIST_MAX), [], [], []
     for _, r in rows.iterrows():
         push(hist, to_rec(r, send_clim))

@@ -5,10 +5,32 @@ holder that keeps the tubes in the same spot in every tank. All sizes in **mm** 
 Pictures: `preview.png` (the parts) and `layout.png` (the bought parts drawn inside, to scale).
 Ready-to-print beds for each printer are in `plates/` (see "Printing a full bed at a time").
 
+**Plan changed on 2026-12-08 (logbook L-113, L-115 to L-117). Read this before printing anything else.**
+On the bench the peroxide dose now goes straight into the tank from the dosing pump's thin tube: no
+circulation pump, no water hoses, no flow switch. One tank is automatic (an air valve and its own
+dosing pump); the other tanks are treated by hand. For the bench run that means:
+
+- `case_air` + `lid_air`: **still right** (the automatic tank's valve). Sent to print 2026-12-07.
+- `case_peroxide`, `lid_peroxide`, `case_combo`: **do not print.** They are built around a
+  circulation pump the bench no longer uses, and the pump picked for the later demonstration
+  (L-112) is a different, submersible type.
+- `holder_peroxide`, `holder_combo`, `intake_screen`: **do not print.** Their clips are for the
+  water hoses.
+- `holder_air`: waits for the tank box (not bought; the rim is a guess).
+- `plates/`: out of date for the same reasons.
+
+Not drawn yet: a stand for one dosing pump and its bottle, and a tank holder with an airline clip
+and a clip for the thin dosing tube. Both wait for two sizes: the tank box rim and the peroxide
+bottle. The rest of this sheet describes the 2026-12-07 design.
+
 **Status (2026-12-07): designed and dry-run on the computer only. Nothing is printed, and none of
 the bought parts has arrived or been measured.** Every size of a bought part comes from a seller's
 page (each one was checked against its page a second time on 2026-12-07). Print one of each and test
 the fit before printing the rest.
+
+**Sent to print, 2026-12-07:** one `case_air` + `lid_air`, emailed to the friend with the printers.
+They are the only parts needed under every plan, and they depend on no part that is still to be
+chosen (only on the valve model). Nothing has come back yet.
 
 | File | What it is | Size | Filament | Print time |
 |---|---|---|---|---|
@@ -46,6 +68,13 @@ That is about **1.7 kg of filament and 58 hours of printing** at the slicer sett
 `case_combo` is for a tank that gets its own dosing set (a demo or a field unit); the run above does
 not need it.
 
+**On hold (2026-12-07, evening).** The table above is the plan with a 12 V valve on all seven air
+lines. Only one valve is approved to buy so far. Under the partly manual proposal (device brief,
+section 9, items 4 and 5; not settled) the run needs **one** `case_air` + `lid_air`, not seven: about
+0.8 kg and 28 hours in all. The tank layout is also being discussed, which could change how many of
+each holder are needed (`holder_combo` fits any tank). Until both are settled, print only the fit
+test (steps 1 and 2 below, or `plate_1`).
+
 **Print in this order:**
 
 1. One `case_air` + `lid_air` (139 g, about 5 hours), once one valve and its two barb fittings are in hand.
@@ -81,6 +110,9 @@ two). `plates/ender3v3.png` and `plates/a1.png` show what is on each bed.
 | `plate_4.stl` | 1 pod lid, 3 holders (air), 1 holder (peroxide), 1 holder (all clips), and the 3 optional holders (air) | 302 g | 9.5 h |
 | `plate_5.stl` | the dosing tray, the tray lid, 1 pod lid, 2 holders (peroxide) | 373 g | 12.3 h |
 
+- **These layouts assume seven air pods.** Six of the seven valves are on hold (see the note under
+  "What the 14-tank run needs"). `plate_1` is needed under either plan. Do not print the other
+  plates until the plan is settled; they will be laid out again if the list changes.
 - Load **one** plate file per print. It comes in as a single object: do not split it, turn it or
   auto-arrange it. The slicer may centre it on the bed, which is fine.
 - **`plate_1` is the fit test** (steps 1 and 2 of the order above in one pass). Print it first and

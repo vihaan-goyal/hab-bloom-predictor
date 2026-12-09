@@ -2,14 +2,30 @@
 
 > **Mirror of the Google Doc** "Westhill algae lab: full procedure (version 2, 14 tanks)" (Drive id
 > `18_j4tXnfQK87h6yIQizDZurGGT3vy0c-Om96Zie3RCc`) as it stood on 2026-12-07 after the
-> dinoflagellate-mix update (logbook L-056) and the removal of blinding (L-060). The Google Doc is the copy people read; if the two
-> differ, the doc is newer. The rules are in `BENCH_PREREG.md` (amendments 1 to 4; amendment 4 is a
-> draft and not in force). The older plan this file used to hold (36 tanks, *Akashiwo*, brine
-> shrimp, cell counts) is in git history before 2026-12-06.
+> dinoflagellate-mix update (logbook L-056) and the removal of blinding (L-060), with the pump test and
+> stirring rule of 2026-12-08 (L-123, L-124). The Google Doc is the copy people read.
+>
+> **Updated 2026-12-09, in this file first (logbook L-128, L-129): the home setting.** 4 L tanks in place of
+> 6 L, sampled water replaced with seawater, the calibration and acetone wording, what a home workspace
+> needs, and the rewritten section 13. **The Google Doc has not been changed yet**, so for these changes
+> this file is newer than the doc. For anything else, if the two differ, the doc is newer.
+>
+> The rules are in `BENCH_PREREG.md` (amendments 1 to 6; amendments 4 and 6 are drafts and not in
+> force). The older plan this file used to hold (36 tanks, *Akashiwo*, brine shrimp, cell counts) is in
+> git history before 2026-12-06.
 
 <!-- doc tab: Start here: big picture -->
 
 "An Autonomous Forecast-Triggered System for Early Algal Bloom Disruption."
+
+Updated 2026-12-09. There's a really good chance the school lab won't be available, so home is now the likely place. I'm still trying for school. This version is written so it works in either place. What changed:
+
+  - Every tank holds 4 L, not 6 L. Every setting is per liter, so each tank number is two thirds of what it was: 2.4 L/min of air per aerated tank, a 3.2 mL peroxide dose, and 56 L of seawater for the 14 tanks.
+  - Water taken out of a tank for a sample is replaced with the same volume of fresh seawater at salinity 27.5, in every tank, and logged. Evaporation is still topped up with distilled water.
+  - The sensor calibration needs a spectrophotometer that reads from 630 to 750 nm. The school colorimeter stops at 635 nm, and I haven't found one to borrow yet.
+  - A change of location and acetone at home both need Mrs. Brown's written answer. Neither is cleared yet, and nothing is collected before she answers.
+  - Section 12 lists what a home workspace needs, and section 13 shows the old and new numbers side by side.
+  - The rule changes are written as draft amendment 6, which isn't in force until Ms. Fernandez reviews it and Mrs. Brown answers.
 
 This replaces the version from Dec 4. Ms. Fernandez and I reworked the tank experiment on Dec 6, and this document describes the new plan from start to finish. Section 2 is a glossary, so if a word in a step doesn't make sense, it should be there. Section 15 is a list of things I haven't decided yet, which is probably the best place to start nitpicking.
 
@@ -86,7 +102,7 @@ Prices are what the websites showed on Dec 6, before shipping. I haven't checked
 
 ### The order of the experiments
 
-1.  Sensor calibration (one or two afternoons). I make my homemade chlorophyll sensor match up with the spectrophotometer, This is the only job the spectrophotometer has. The tanks can't run without it, because the bloom line is in real units.
+1.  Sensor calibration (one or two afternoons). I make my homemade chlorophyll sensor match up with the spectrophotometer, This is the only job the spectrophotometer has, and I still have to find one to borrow (P5). The tanks can't run without it, because the bloom line is in real units.
 2.  Aeration screen (4 days). Small flasks, to see which algae bubbling slows down.
 3.  Peroxide screen (3 to 4 days, right after). Small flasks, to find a dose that kills the small algae and leaves the bigger ones alone.
 4.  Peroxide half-life test (1 day, run alongside the peroxide screen). How fast peroxide disappears in our seawater.
@@ -170,11 +186,11 @@ The screens are short tests that choose the settings for the tank run. The tank 
 | Variable | Kept at | How | Why it matters |
 | Light | 16 hours on, 8 hours off, same lights for everything | Grow lights on outlet timers. Every vessel in an experiment sits under the same bank of lights, and positions are randomized | Algae grow faster with more light. If one group sat in the brightest spot, the light could look like a treatment effect |
 | Temperature | Normal room temperature, one room for everything | Thermometer in every vessel every day. Treated and untreated tanks share the same benches on the same days | Temperature changes how fast algae grow. The dinoflagellates are sold as growing best at about 22 °C, so a classroom suits them. It's warmer than the Sound in winter, and I report that as a limit |
-| Salinity | 27.5 on the refractometer | All water mixed to 27.5 in big batches and checked again before filling. Evaporation is topped up with distilled water so the salt doesn't concentrate | 27.5 is the middle winter value for the western Sound in CT DEEP's measurements. Water that's too salty or too fresh stresses some algae more than others |
+| Salinity | 27.5 on the refractometer | All water mixed to 27.5 in big batches and checked again before filling. Water taken out for a sample is replaced with the same volume of fresh seawater at 27.5. Evaporation is topped up with distilled water so the salt doesn't concentrate | 27.5 is the middle winter value for the western Sound in CT DEEP's measurements. Water that's too salty or too fresh stresses some algae more than others |
 | Nutrients | Same recipe per liter | Measured by micropipette from labeled stock bottles (P2) | Nutrients are what cause the bloom. A small difference between tanks would drown out the treatment |
 | Starting algae | Same amount in every vessel that holds the same algae | One mixed batch is measured and then split into every vessel on the same day. All 10 dinoflagellate tanks are filled from one batch | A tank that starts with more algae ends with more algae. With a mix, one batch also means every tank starts with the same balance of species |
 | Container | Same size and shape within an experiment | All 1 L flasks for aeration, all 250 mL flasks for peroxide, one box model for the tanks | Shape changes how much light gets in and how the bubbles mix the water |
-| Water volume | 500 mL, 200 mL or 6 L depending on the experiment | Graduated cylinder for flasks. Tanks are marked at the 6 L line | The dose depends on the volume |
+| Water volume | 500 mL, 200 mL or 4 L depending on the experiment | Graduated cylinder for flasks. Tanks are marked at the 4 L line | The dose depends on the volume |
 | Time of day | Same time every day | Readings at the same hour, in the same tank order. | Algae glow differently over the day |
 
 ---
@@ -208,8 +224,8 @@ If we end up with spare tanks, they become extra untreated tanks, added three at
 1.  The Connecticut Science Fair's Scientific Review Committee (SRC) has to approve the project. On Nov 30 the fair told me it had been sent to the SRC for review. Nothing experimental gets started until they approve it.
 2.  The exact species in the dinoflagellate mix are on the fair forms before I order it. And if I use collected water as a fallback, Mrs. Brown has to say yes in writing first. Nothing gets collected until she does.
 3.  The forms are signed, including Form 3 (the risk assessment), and they match this version of the plan.
-4.  We agree on a Designated Supervisor who is there whenever peroxide, bleach or acetone is used.
-5.  The room, benches and access are confirmed (section 12).
+4.  We agree on a Designated Supervisor who is there whenever peroxide, bleach or acetone is used. At home that would be a parent, if the fair allows it.
+5.  The place is settled, home or school, and the benches and access are confirmed (section 12). A change of location needs Mrs. Brown's written answer first. So does a hazardous chemical at home, which here means acetone. I don't have either answer yet.
 
 ### Protective gear
 
@@ -220,15 +236,15 @@ Goggles and nitrile gloves for every step that touches cultures, collected water
 |  |  |  |  |
 | :-: | :-: | :-: | :-: |
 | Chemical | Amount | Hazard | How I handle it |
-| Hydrogen peroxide, 3% | One drugstore bottle | Irritates eyes and skin | Diluted to 0.1% before use. Stored capped and away from light on a normal chemical shelf |
-| Household bleach | About 3 gallons in all, most of it at the final tank cleanup. The school has bleach | Irritates eyes, skin and lungs. Must never be mixed with acids or ammonia | Only used to kill cultures before disposal, in a ventilated room |
-| Acetone, 90% | Under 500 mL total, a few mL per sample. The school has acetone | Flammable, and the fumes shouldn't be breathed | For the calibration, for the chromatography extracts, and as the solvent the chromatography paper stands in. Fume hood or ventilated area, no flames, supervisor present. Kept in the flammables cabinet. Used acetone goes in the school's chemical waste and never down the drain |
-| Aquarium sea salt | About 4 kg | Low. Keep the dust out of eyes | Normal handling |
-| Sodium nitrate, sodium phosphate, sodium metasilicate | A few grams of each | Sodium nitrate is an oxidizer, so it stays away from anything flammable. Sodium metasilicate is strongly alkaline and can burn skin and eyes. I'll read each SDS before opening them | Gloves and goggles while making the stock solutions. Stocks are kept in labeled plastic bottles in the fridge |
+| Hydrogen peroxide, 3% | One drugstore bottle | Irritates eyes and skin | Diluted to 0.1% before use. Stored capped and away from light on a normal chemical shelf (at home, a shelf away from food) |
+| Household bleach | About 2 gallons in all, most of it at the final tank cleanup. The school has bleach | Irritates eyes, skin and lungs. Must never be mixed with acids or ammonia | Only used to kill cultures before disposal, in a ventilated room |
+| Acetone, 90% | Under 500 mL total, a few mL per sample. The school has acetone | Flammable, and the fumes shouldn't be breathed | For the calibration, for the chromatography extracts, and as the solvent the chromatography paper stands in. Fume hood or ventilated area, no flames, supervisor present. At school it's kept in the flammables cabinet. At home it's only allowed if Mrs. Brown confirms the forms allow it, and she hasn't yet. If she does, it's a small capped bottle, kept away from heat, flames and food, and opened only in the ventilated spot with an adult there. Used acetone goes in the school's chemical waste and never down the drain |
+| Aquarium sea salt | About 3 kg | Low. Keep the dust out of eyes | Normal handling |
+| Sodium nitrate, sodium phosphate, sodium metasilicate | A few grams of each | Sodium nitrate is an oxidizer, so it stays away from anything flammable. Sodium metasilicate is strongly alkaline and can burn skin and eyes. I'll read each SDS before opening them | Gloves and goggles while making the stock solutions. Stocks are kept in labeled plastic bottles in the fridge (at home, inside a closed box marked as not food) |
 
 ### Electrical
 
-Lights, air pumps, the dosing pump, the device and a laptop all plug into GFCI outlets. Together they draw under about 400 W. Cords and air lines are run where nobody trips on them, and nothing electrical sits where a leaking tank could drip on it.
+Lights, air pumps, the dosing pump, the device and a laptop all plug into GFCI outlets, or into portable GFCI adapters where the outlets aren't GFCI. That's likely at home. Together they draw under about 400 W. Cords and air lines are run where nobody trips on them, and nothing electrical sits where a leaking tank could drip on it. At home the tanks sit in a spill tray, so a leak stays off the floor.
 
 ### Living things
 
@@ -240,7 +256,7 @@ An adult comes with me. I collect from the shore or a dock, not from a boat, and
 
 ### If something goes wrong
 
-  - Splash in the eyes: eyewash for 15 minutes and tell the supervisor.
+  - Splash in the eyes: rinse at the eyewash for 15 minutes (at home, under the running tap) and tell the supervisor.
   - Spilled culture: wipe it up with paper towels, spray the spot with diluted bleach, and bag the towels.
   - Spilled acetone: no flames, open the windows, wipe up, and the towels go in chemical waste.
   - Broken glass: broom and dustpan into the broken glass box. No picking it up by hand.
@@ -248,7 +264,7 @@ An adult comes with me. I collect from the shore or a dock, not from a boat, and
 
 ## 6. Equipment and supplies
 
-The priced list is in my supply spreadsheet. This table is what each experiment needs and where I'm hoping to get it. As of Dec 5 the school has acetone, bleach, nitrile gloves, transfer pipettes, and peroxide test kits and strips, so I don't have to buy those.
+The priced list is in my supply spreadsheet. Updated Dec 9: where this table says Borrow or School, the item is the school's. If the work is at home, each of those comes home on loan or gets replaced. No loan is arranged yet. This table is what each experiment needs and where I'm hoping to get it. As of Dec 5 the school has acetone, bleach, nitrile gloves, transfer pipettes, and peroxide test kits and strips, so I don't have to buy those.
 
 |  |  |  |  |
 | :-: | :-: | :-: | :-: |
@@ -265,10 +281,10 @@ The priced list is in my supply spreadsheet. This table is what each experiment 
 | 100 mL volumetric flask | 1 | Checking salinity by weight if there's no refractometer | Borrow |
 | Balance that reads to 0.01 g | 1 | Making stock solutions, and salinity by weight | Borrow |
 | Refractometer | 1 | Salinity | Buy or borrow. If we can't get one, I check salinity by weight (P1) |
-| Spectrophotometer and glass cuvettes | Two sessions | Sensor calibration, once on *Nannochloropsis* and once on the dinoflagellate mix | Borrow |
-| Refrigerator space | One shelf | Stock solutions and acetone extracts | School |
+| Spectrophotometer or spectrometer that reads from 630 to 750 nm, and glass cuvettes. Not found yet: the school colorimeter stops at 635 nm | Two sessions | Sensor calibration, once on *Nannochloropsis* and once on the dinoflagellate mix | Borrow |
+| Refrigerator space | One shelf | Stock solutions and acetone extracts. At home the stock bottles go in a closed box marked as not food. Where acetone extracts would be kept cold at home isn't decided | School |
 | Grow lights and outlet timers | Enough to cover the benches evenly | Light | Buy |
-| Air pump (about 45 L/min), tubing, valves, air stones | 1 pump | Aeration. The most it has to run at once is 7 tanks, about 25 L/min | Buy |
+| Air pump (about 45 L/min), tubing, valves, air stones | 1 pump | Aeration. The most it has to run at once is 7 tanks, about 17 L/min | Buy |
 | Peristaltic dosing pump | 1 | Peroxide tanks | Buy |
 | Low-range peroxide test kit and peroxide test strips | 1 kit and 1 tube of strips | Peroxide readings | School has both. I still have to check their ranges and how many tests are left |
 | pH meter, thermometer | 1 each | Daily checks | Have or borrow |
@@ -277,7 +293,7 @@ The priced list is in my supply spreadsheet. This table is what each experiment 
 | Hot plate or water bath | 1 | Making the heat-killed sample for the regrowth test | Borrow |
 | Vacuum filter flask, funnel and pump | 1 set | Filtering the algae out of the chromatography samples | Borrow. Ms. Dodita, a chemistry teacher, has a Buchner funnel and vacuum setup in her room (Dec 7). I still have to check the funnel's size so the filters fit |
 | Chromatography paper and jars with lids | Enough for about 28 runs | Paper chromatography for the poster | Borrow or buy |
-| Sea salt and distilled water | About 4 kg of salt and about 40 gallons of water | All the seawater | Buy |
+| Sea salt and distilled water | About 3 kg of salt and about 30 gallons of water | All the seawater | Buy |
 | Marine Dinoflagellate Mixture (Carolina item 151372) | 3 bottles | The main culture | Buy, about $20 a bottle. Not ordered until the species are on the forms |
 | The device (ESP32 board, sensor, relays) and a laptop | 1 | Tank run | Have |
 
@@ -300,7 +316,7 @@ The tanks are meant to copy real western Long Island Sound water, based on CT DE
 5.  Add the diluted f/2 (P2): 0.1 mL for each liter, which is 2.0 mL for 20 L. This is the warm-up nitrate, and it brings a small amount of trace metals and vitamins with it. My f/2 is one bottle with the nitrate, metals and vitamins mixed together, so at the normal dose it would add about 100 times my whole bloom pulse. That is why I use it at one thousandth strength. [Ms. Fernandez still has to check this.] Every vessel gets the same metals and vitamins. Diatoms need them and DEEP doesn't measure them, and adding them everywhere keeps nitrogen, phosphorus and silicon as the only nutrients I control.
 6.  Label the bucket with the date, the salinity and "warm-up."
 
-The whole project needs about 130 liters, which I'll make 20 liters at a time.
+The whole project needs about 100 liters, which I'll make 20 liters at a time.
 
 Checking salinity. A refractometer is the easy way: one drop, read 27.5. If we can't get one, I check by weight:
 
@@ -322,15 +338,15 @@ Each stock is made once, kept in the fridge and labeled with its name, date and 
 | Phosphate | 0.138 g sodium phosphate monobasic monohydrate in 100 mL |   |
 | Silicate | 2.02 g sodium metasilicate nonahydrate in 100 mL | Plastic bottle only, because silicate slowly etches glass |
 
-Doses for one 6 L tank:
+Doses for one 4 L tank:
 
 |  |  |  |  |  |
 | :-: | :-: | :-: | :-: | :-: |
 |   | Nitrate stock | Phosphate stock | Silicate stock | What it copies |
-| Warm-up (day 0, every tank) | 0.6 mL of diluted f/2 | 0.65 mL | 0.19 mL | The low nutrient levels in the Sound right after the spring bloom |
-| Bloom pulse (day 21, every tank) | 0.61 mL | 0.61 mL | 2.99 mL | What a real spring bloom uses up: the winter level minus the level after the bloom |
+| Warm-up (day 0, every tank) | 0.4 mL of diluted f/2 | 0.43 mL | 0.13 mL | The low nutrient levels in the Sound right after the spring bloom |
+| Bloom pulse (day 21, every tank) | 0.41 mL | 0.40 mL | 1.99 mL | What a real spring bloom uses up: the winter level minus the level after the bloom |
 
-Where these come from: in DEEP's data, nitrate and silicate build up over the winter, and then the spring diatom bloom uses up about 90% of them by March and April. The bloom pulse is that difference, about 7.1 µM of nitrogen, 1.0 µM of phosphorus and 35 µM of silicon. I worked the recipe out per 10 L, and a 6 L tank gets 0.6 of each amount. The warm-up nitrate comes from the diluted f/2, which gives about 0.9 µM of nitrogen against a target of 0.7.
+Where these come from: in DEEP's data, nitrate and silicate build up over the winter, and then the spring diatom bloom uses up about 90% of them by March and April. The bloom pulse is that difference, about 7.1 µM of nitrogen, 1.0 µM of phosphorus and 35 µM of silicon. I worked the recipe out per 10 L, and a 4 L tank gets 0.4 of each amount. The warm-up nitrate comes from the diluted f/2, which gives about 0.9 µM of nitrogen against a target of 0.7.
 
 Three things to watch.
 
@@ -368,9 +384,9 @@ The sensing head doesn't stay in a tank. The forecast uses one reading per tank 
 
 ### P5. Calibrate the sensor against the spectrophotometer
 
-The sensor gives counts, not real chlorophyll units. In the old plan that only mattered for the graphs. Now it matters for the experiment itself, because the bloom line is 10 µg/L and the device has to know when a tank crosses it. So the calibration has to be finished before day 0. Pulling the chlorophyll out with acetone and measuring it on a spectrophotometer is the standard way to get real units.
+The sensor gives counts, not real chlorophyll units. In the old plan that only mattered for the graphs. Now it matters for the experiment itself, because the bloom line is 10 µg/L and the device has to know when a tank crosses it. So the calibration has to be finished before day 0. Pulling the chlorophyll out with acetone and measuring it on a spectrophotometer is the standard way to get real units. Updated Dec 9: the school colorimeter only goes up to 635 nm, and step 7 needs readings from 630 to 750 nm (nm is nanometers, the unit for the color of light), so it can't do this. I need to borrow a spectrophotometer or spectrometer that covers 630 to 750 nm, and I haven't found one yet. One that would work on paper is the PASCO Wireless Spectrometer (PS-2600). PASCO's website lists it as covering 380 to 950 nm. It comes with plastic cuvettes, so I'd still need glass ones (step 6).
 
-1.  Grow the culture until it's clearly green.
+1.  Grow the culture until it's clearly green. A dense culture matters here, because a faint extract reads too low on the spectrophotometer to trust.
 2.  Make a dilution series in seawater: 100%, 50%, 25%, 12.5%, 6% and 0% (the blank).
 3.  Read each dilution 3 times with the sensor (P4).
 4.  Filter a measured volume (for example 50 mL) of the 100% and 50% samples through glass fiber filters.
@@ -386,7 +402,7 @@ I do this twice: once on *Nannochloropsis* and once on the dinoflagellate mix. D
 
 I'm not measuring the sensor's lower limit as a separate test. The regrowth tubes use the stronger mix, 5 mL in 45 mL, so they can be read.
 
-The acetone steps happen in the fume hood or a ventilated area, with no flames and the supervisor there.
+The acetone steps happen in a fume hood or a ventilated area, with no flames and the supervisor there. Updated Dec 9: the old plan said acetone never comes home. I have a space at home where I can control it, so the acetone steps can be done there, but only if Mrs. Brown confirms the forms allow it. She hasn't answered, so this isn't cleared. If it's cleared, the rules at home are: a ventilated space away from any flame, an adult there the whole time, only a few mL out at once, and every container capped unless I'm pouring from it. If it isn't cleared, the acetone steps move to a lab for an afternoon. Which lab isn't arranged yet.
 
 ### P6. Looking under the microscope (no counting)
 
@@ -435,8 +451,8 @@ A week can't prove every cell is dead. A handful of survivors could take longer 
 
 |  |  |  |
 | :-: | :-: | :-: |
-| Dose | Per 200 mL flask | Per 6 L tank |
-| 0.8 mg/L | 160 µL | 4.8 mL |
+| Dose | Per 200 mL flask | Per 4 L tank |
+| 0.8 mg/L | 160 µL | 3.2 mL |
 | 1.6 mg/L | 320 µL | not used in tanks unless the screen points to it |
 | 3.2 mg/L | 640 µL | never (above the tank limit) |
 
@@ -481,7 +497,7 @@ I keep a bound lab notebook in pen, dated every day, with what was done, what I 
 1.  Add household bleach to every flask, tube and tank, about 1 part bleach to 10 parts water, and wait 30 minutes.
 2.  Pour it down the sink with a lot of running water.
 3.  Anything that held the dinoflagellate mix is always bleached first. If I use the collected-water fallback, that includes the strainers, the collecting bucket and any leftover collected water.
-4.  Used acetone goes in the school's chemical waste container.
+4.  Used acetone goes in the school's chemical waste container. If the work is at home, it waits in a capped, labeled jar until it can go there. How it gets there isn't arranged yet.
 5.  Rinse everything, let it dry and put it away.
 
 ### P16. How the results get worked out
@@ -538,19 +554,19 @@ Written before I collect anything: it has been warm lately, so I'm hoping for so
 
 This is a picture, not a measurement. It shows the pigments in each tank before and after treatment, side by side. The sensor is what measures whether the chlorophyll went down.
 
-1.  Take the same volume of water from the tank every time. The volume isn't set yet (section 15). My estimate is about 250 mL, and I'll test it on the trial jar first.
-2.  Filter the sample through a glass fiber filter with the vacuum pump. The algae stay on the filter. Pour the filtered water back into the same tank, so the tank stays at 6 L and nothing new is added. The flask and funnel are rinsed with distilled water between tanks, and they never touch acetone or bleach.
+1.  Take the same volume of water from the tank every time. The volume isn't set yet (section 15). My estimate is about 250 mL, and I'll test it on the trial jar first. In a 4 L tank, 250 mL is about 6% of the water, so I want the smallest sample that still works.
+2.  Filter the sample through a glass fiber filter with the vacuum pump. The algae stay on the filter. Pour the filtered water back into the same tank, so the tank stays at 4 L and nothing new is added. The flask and funnel are rinsed with distilled water between tanks, and they never touch acetone or bleach.
 3.  Fold the filter in half with tweezers, algae side in, and put it in a labeled tube.
-4.  In the fume hood, with the supervisor there and no flames, add a small measured amount of acetone to the tube. Cap it, wrap it in foil and leave it in the fridge overnight.
+4.  In the fume hood or the cleared acetone spot (P5), with the supervisor there and no flames, add a small measured amount of acetone to the tube. Cap it, wrap it in foil and leave it in the fridge overnight.
 5.  Keep the "before" extract cold and dark until the "after" extract from the same tank is ready.
 6.  Put the same number of drops of each extract on a pencil line near the bottom of one strip of chromatography paper, letting each drop dry before the next.
-7.  In the fume hood, stand the paper in a covered jar with a little acetone in the bottom, below the pencil line.
+7.  In the fume hood or the cleared acetone spot (P5), stand the paper in a covered jar with a little acetone in the bottom, below the pencil line.
 8.  When the solvent has climbed most of the way up, take the paper out, mark how far the solvent got, and photograph it right away. The green fades in light within minutes.
 9.  Label the photo with the tank code, the date and which spot is which.
 
 Each tank gives two samples. A treated tank gives one when its forecast fires, before the treatment goes on, and one when its first episode ends. An untreated tank gives its two on the same days as the first and the last treated tank of the same algae. That's 28 extractions in all.
 
-The school has what I need for this: Ms. Dodita, a chemistry teacher, has a Buchner funnel and vacuum setup in her room, and she says it isn't perfect but it works. I still need to find out the funnel's size so that I buy glass fiber filters that fit it (section 15).
+The school has what I need for this: Ms. Dodita, a chemistry teacher, has a Buchner funnel and vacuum setup in her room, and she says it isn't perfect but it works. I still need to find out the funnel's size so that I buy glass fiber filters that fit it (section 15). Whether that setup can come home on loan isn't arranged yet. If acetone isn't cleared for home, I still have to decide whether the chromatography moves to a lab or is left out. It's a picture for the poster, not a measurement.
 
 A darker band means more pigment, but only roughly. How dark it looks depends on how much I spotted and how long it sat in the light, so I don't turn the bands into numbers.
 
@@ -691,12 +707,15 @@ This matters for a specific reason. The device only gives the next dose if 0.5 m
 This happens before the tank run, and the run doesn't start until it passes.
 
 1.  Run the pump for 30 seconds into a 10 mL graduated cylinder, 3 times. The rate is the average volume divided by 30 seconds.
-2.  Seconds per dose = 4.8 mL ÷ rate. Save that number in the device.
-3.  Do a dry test with no water. Check that the device primes, doses and flushes in the right order, stops when there's no water flow, and shows "REFILL" when the bottle is low.
-4.  Dose one 6 L tank of plain seawater. Read peroxide at the outlet and at the far corner at 1, 5 and 15 minutes.
-5.  It passes if the far corner reads 0.8 mg/L (give or take 0.2) by 15 minutes, and the outlet is under 5 mg/L at 5 minutes.
+2.  Seconds per dose = 3.2 mL ÷ rate. Save that number in the device.
+3.  Do a dry test with no water. Check that the device runs the pump for the saved number of seconds and then stops.
+4.  Dose one 4 L tank of plain seawater. The pump's thin tube drips the dose straight into the tank. Right after the dose, stir the tank ten slow times with a clean rod.
+5.  Read peroxide where the dose went in and at the far corner at 1, 5 and 15 minutes.
+6.  It passes if the far corner reads 0.8 mg/L (give or take 0.2) by 15 minutes, and the spot where the dose went in is under 5 mg/L at 5 minutes.
 
-The point of step 4 is to make sure the dose spreads through the whole tank and doesn't sit as a strong patch near the outlet.
+The point of steps 4 to 6 is to make sure the dose spreads through the whole tank and doesn't sit as a strong patch where it went in.
+
+The stirring rule for the tank run (decided 2026-12-08): every peroxide tank gets ten slow stirs with a clean rod right after each dose. Every other tank, including the untreated ones, gets the same ten stirs at the same time of day, so stirring can't be the reason tanks differ. Rinse the rod with distilled water between tanks.
 
 ---
 
@@ -721,7 +740,7 @@ This is the main experiment. If the device starts treating before the bloom arri
 | 1 | *Thalassiosira* | The day the forecast fires | Air |
 | 14 |   |   | Total |
 
-14 tanks plus 2 spare boxes. Each tank is a clear plastic storage box holding 6 L of P1 seawater, with its lid set on loosely. Every tank gets the same nutrients on the same days.
+14 tanks plus 2 spare boxes. Each tank is a clear plastic storage box holding 4 L of P1 seawater, with its lid set on loosely. Every tank gets the same nutrients on the same days.
 
 Another way to see the 9 treated dinoflagellate tanks:
 
@@ -742,13 +761,13 @@ If we get more boxes and space, the extras become untreated tanks, three at a ti
 | :-: | :-: |
 | Number or choice | Why |
 | 14 tanks, one per group | The old plan had 36 tanks, which was more than the space, money and daily time allowed. Ms. Fernandez and I cut it to what we can run well. The cost is that each group is a single tank, so I look for a pattern across tanks and don't claim a pass or fail |
-| 6 L per tank | Sampling for 45 days takes out only about 10% of the water. A 0.8 mg/L dose is 4.8 mL, which the pump can deliver accurately. A full tank weighs about 15 lb |
+| 4 L per tank | Every setting is per liter, so the tank size is a practical choice, and 4 L is small and light enough for a home. Sampling for 45 days takes out about 15% of the water, and every sample is replaced with fresh seawater (see When samples are taken). A 0.8 mg/L dose is 3.2 mL. The pump test (section 10) checks that the pump can deliver that small a dose accurately. A full tank weighs about 10 lb, which is easy to move at home |
 | No pilot tanks | The bloom line is fixed at 10 µg/L, so I don't need pilots to set it. The trial jar in P2 does the pilots' other job, which is checking that the nutrients cause a bloom |
 | 10 µg/L bloom line | It's the line my forecast model was trained to predict, so the tanks test the model on its own terms |
 | 45 days | 21 days of warm-up, 19 days of bloom, 5 days of cool-down |
 | 21 days of warm-up | It lets the algae settle into steady, low growth before the nutrients go in, so each tank has a clear normal level. It also gives the model about two weeks of daily readings to work from |
-| Air at 3.6 L/min per tank | 0.6 L/min per liter × 6 L, the same rate as the screen. 7 tanks can get air, so the most the pump has to give is about 25 L/min |
-| Peroxide at 0.8 mg/L | 4.8 mL of the 0.1% solution per tank. At most one dose a day and at most 3 in an episode |
+| Air at 2.4 L/min per tank | 0.6 L/min per liter × 4 L, the same rate as the screen. 7 tanks can get air, so the most the pump has to give is about 17 L/min |
+| Peroxide at 0.8 mg/L | 3.2 mL of the 0.1% solution per tank. At most one dose a day and at most 3 in an episode |
 | 5 days of cool-down | To catch a bloom coming back after the treatment stops |
 
 ### How the device decides when to start
@@ -835,7 +854,7 @@ One thing I still have to settle about the forecast: the device should be able t
 2.  pH, temperature and oxygen in every tank.
 3.  Check the air lines and the dosing bottle, and look at the device log for alerts.
 4.  In the peroxide tanks, read the leftover peroxide before any dose.
-5.  Write everything in the notebook and the spreadsheet, including any time someone had to step in.
+5.  Write everything in the notebook and the spreadsheet, including any time someone had to step in and any water I put back after sampling.
 6.  Once a week, look at a drop from each dinoflagellate tank under the microscope for grazers and for changes in the mix.
 7.  Once a week, check the strength of the peroxide in the dosing bottle with the kit and refill it if needed. That's the one maintenance job I allow, and it gets logged.
 8.  Once a week, and on the days a treatment starts or ends, photograph each tank from the side and from above, to record the water color and anything settled on the bottom.
@@ -856,6 +875,8 @@ I haven't timed this yet. My guess is about an hour a day for 14 tanks, and more
 That comes to 28 chromatography samples and about 22 regrowth tubes for the tank run, plus the check tubes for each batch.
 
 The water from each chromatography sample is filtered and poured back into its tank (P18), so no tank loses water.
+
+Added Dec 9: any other water that comes out of a tank and isn't poured back (a regrowth sample, a peroxide kit test, a drop for the microscope) is replaced the same day with the same volume of fresh seawater at salinity 27.5. The rule is the same for every tank, including the untreated ones. Each top-up goes in the log with the tank and the mL, and I report the total for each tank. Evaporation is different and is still topped up with distilled water, because evaporation leaves the salt behind and a sample takes its salt with it. Each top-up thins the algae a tiny bit (10 mL into 4 L is a quarter of one percent), which is one reason it's logged. [Not decided: whether the top-up water carries the warm-up nutrients like the P1 batches, or is plain salt water.]
 
 ### What I report, and how I read it
 
@@ -906,13 +927,27 @@ These get filled in after the screens and before day 0, and they can't change af
 
 ## 12. Supervision, access and who does what
 
-The Designated Supervisor has to be there whenever peroxide, bleach or acetone is used. I'm hoping that can be you, and I'd like to talk about what that would involve.
+Updated Dec 9: there's a really good chance the school lab won't be available, so home is the likely place, and I'm still trying for school. In either place an adult supervisor has to be there whenever peroxide, bleach or acetone is used. On the fair forms that person is called the Designated Supervisor. At home it would be a parent, if the fair allows it. At school, I'm hoping that can be you, and I'd like to talk about what that would involve.
 
 My mom may be able to come into school to supervise on days when no teacher is in, like weekends and winter break. I still have to ask the science fair whether a parent is allowed to be the Designated Supervisor and whether she'd need to be on the forms. I'd like to set up a meeting with you, my mom and me to work this out.
 
 I do the daily readings, and Olivia shares them when she can. Whoever isn't reading the regrowth tubes holds the code key. Ms. Fernandez, my adult sponsor, reviews the plan and any changes to it.
 
-Things to settle about the room: which room and benches, whether the heat goes off at night or over break, a "live experiment, do not touch" sign or a lock, a sink nearby, GFCI outlets, and whether the device can use the school Wi-Fi or should run on a hotspot.
+Things to settle about the room at school: which room and benches, whether the heat goes off at night or over break, a "live experiment, do not touch" sign or a lock, a sink nearby, GFCI outlets, and whether the device can use the school Wi-Fi or should run on a hotspot.
+
+Added Dec 9, what a home workspace needs. It's the school list turned into home terms, plus what only a home needs.
+
+  - An adult supervisor, a parent, who is there whenever peroxide, bleach or acetone is used.
+  - A sturdy table or shelf that can hold about 125 lb of water, in a spot away from the kitchen and from anywhere food is kept or eaten.
+  - A spill tray under the tanks, so a leak stays off the floor and away from the outlets.
+  - GFCI outlets (the kind that cut the power if water gets in), or portable GFCI adapters on normal outlets.
+  - A sink nearby.
+  - The grow lights on an outlet timer, 16 hours on and 8 hours off.
+  - A room that stays at a steady temperature day and night, with the temperature written down every day.
+  - A do-not-touch sign, and a door that closes if there is one.
+  - Home Wi-Fi for the device, or a hotspot.
+
+Which room and which adult aren't arranged yet.
 
 ---
 
@@ -920,29 +955,31 @@ Things to settle about the room: which room and benches, whether the heat goes o
 
 ## 13. Scaling it: school or home
 
-With 14 tanks this is much easier to fit than the old plan. If we can't get daily access at school, especially over winter break, this is how it would look at home.
+Updated Dec 9. There's a really good chance the school lab won't be available, so home is the likely place, and I'm still trying for school. So there's one procedure that works in either place, with 4 L tanks in place of 6 L. The tank size won't change if the school lab comes through. The table shows what changed on Dec 9. The paragraphs under it say what still has to happen first and what would be different at school.
 
 |  |  |  |
 | :-: | :-: | :-: |
-|   | School plan | Home plan |
+|   | Before Dec 9 (6 L, at school) | Now (4 L, at home or at school) |
 | Water per tank | 6 L | 4 L |
 | Number of tanks | 14 plus 2 spares | The same |
 | Space | About 12 sq ft of bench | About the same, or sturdy shelves if each shelf gets the same light |
 | Total weight of water | About 185 lb | About 125 lb |
 | Seawater to mix | About 130 L | About 100 L |
 | Air per aerated tank | 3.6 L/min | 2.4 L/min (7 tanks is about 17 L/min) |
-| Peroxide dose per tank | 4.8 mL of 0.1% | 3.2 mL of 0.1% |
-| Warm-up nutrients per tank (diluted f/2, phosphate, silicate stock) | 0.6, 0.65, 0.19 mL | 0.4, 0.43, 0.13 mL |
-| Bloom pulse per tank (nitrate, phosphate, silicate stock) | 0.61, 0.61, 2.99 mL | 0.41, 0.40, 1.99 mL |
-| Water lost to sampling over 45 days | About 10% | About 15% |
-| Sensor calibration | At school | Still at school. It needs the fume hood and the spectrophotometer, and acetone never comes home |
-| Microscope checks | School microscope | A borrowed microscope at home |
-| Supervision | Designated Supervisor at school | A parent there for peroxide and bleach, if the fair allows it |
+| Peroxide dose per tank, in mL of the 0.1% solution | 4.8 | 3.2 |
+| Warm-up nutrients per tank, in mL (diluted f/2, phosphate, silicate stock) | 0.6, 0.65, 0.19 | 0.4, 0.43, 0.13 |
+| Bloom pulse per tank, in mL (nitrate, phosphate, silicate stock) | 0.61, 0.61, 2.99 | 0.41, 0.40, 1.99 |
+| Water lost to sampling over 45 days | About 10% | About 15%, and every sample is now replaced with the same volume of fresh seawater (section 11) |
+| Sensor calibration | At school | Wherever I can borrow a spectrophotometer that reads 630 to 750 nm (not found yet). At home only if Mrs. Brown confirms the forms allow acetone there, which isn't cleared yet. If not, the acetone steps take an afternoon in a lab (P5) |
+| Microscope checks | School microscope | The school microscope, either at school or at home on loan. The loan isn't arranged yet |
+| Supervision | Designated Supervisor at school | At home, a parent there for peroxide, bleach and acetone, if the fair allows it. At school, the Designated Supervisor |
 | Collected algae (fallback only) | If the fair allows it | Probably not allowed at home. If the fair treats collected algae as a higher biosafety level, they have to stay at school |
 
-Everything in the plan is set per liter (air per liter, mg per liter, nutrients per liter), which is why it scales by simple multiplication. The 4 L numbers are the 6 L numbers times two thirds.
+Everything in the plan is set per liter (air per liter, mg per liter, nutrients per liter), which is why it scales by simple multiplication. The 4 L numbers are the 6 L numbers times two thirds. I worked each one out again from its per-liter value, which is why the phosphate in the bloom pulse is 0.40 mL and not 0.41. No pass or fail rule depends on the size of a tank, because the doses, the bloom line and the limits are all per liter or in percent.
 
-Moving home would need two things before anything starts: a dated amendment changing the tank size to 4 L, and a check with the science fair on whether a new location needs new forms.
+Two things have to happen before anything starts. The first is a dated amendment that changes the tank size to 4 L and adds the water replacement. It's written as draft amendment 6 and still needs Ms. Fernandez's review. The second is Mrs. Brown's written answer on the new location and on acetone at home. A change of location needs her answer, and so does a hazardous chemical at home. Nothing is collected before she answers, and no acetone comes home.
+
+If the school lab comes through, the tanks stay at 4 L and every number in this document stays the same. What changes is where things happen. The acetone steps go back to the fume hood. The borrowed equipment stays in its own room. Used acetone goes straight into the school's chemical waste. The supervisor is a teacher. And I need to get in every day, including weekends and winter break (section 12).
 
 ---
 
@@ -950,12 +987,12 @@ Moving home would need two things before anything starts: a dated amendment chan
 
 ## 14. Timeline
 
-These dates assume the SRC approval comes soon and the dinoflagellate mix grows fast enough. If not, everything slides, and the tank start can't go later than about Dec 28.
+These dates assume the SRC approval comes soon and the dinoflagellate mix grows fast enough. If not, everything slides, and the tank start can't go later than about Dec 28. Updated Dec 9: the calibration dates also wait on borrowing a spectrophotometer and on Mrs. Brown's answer about acetone.
 
 |  |  |
 | :-: | :-: |
 | Dates | What |
-| Now | Get the exact species in the dinoflagellate mix from Carolina, put them on the forms, then order 3 bottles. Confirm the room, access and supervisor. Order supplies. The *Thalassiosira* culture is expected this week. |
+| Now | Get the exact species in the dinoflagellate mix from Carolina, put them on the forms, then order 3 bottles. Confirm the place (home or school), access and supervisor. Ask Mrs. Brown in writing about the change of location and about acetone at home. Look for a spectrophotometer to borrow. Order supplies. The *Thalassiosira* culture is expected this week. |
 | When the mix arrives | Start growing it up (P3). My estimate is 2 to 3 weeks before there's enough for the screens and the tanks. |
 | If I can | The fallbacks, to compare with the mix: collected water if Mrs. Brown says yes (P17), or a saltwater culture from David. |
 | After SRC approval | Start growing the experiment cultures. |
@@ -994,14 +1031,19 @@ The device also needs work before day 0. Right now its code keeps track of one t
 12. The heat-killed sample. I need to set the temperature and time for heating it, and check that it doesn't grow in the regrowth test.
 13. The peroxide kit's lowest reading. The half-life math ignores readings at or below the kit's lowest step. I've used 0.1 mg/L as a placeholder until I've checked the school's kit. I also need to count how many tests it has left.
 14. The salinity check. Refractometer if we can get one, by weight if not.
-15. School or home (section 13), and whether a parent can supervise.
-16. Forms. The research plan on file has to match this one: Westhill as the location, the new algae (including the three dinoflagellates by species), 14 tanks, and no brine shrimp. I'll ask the fair's registration chair how to update it.
+15. Home or school (section 13). As of Dec 9 home is the likely place, and I'm still trying for school. Still open: Mrs. Brown's written answer on the new location and on acetone at home, whether a parent can supervise, which room at home, and which of the school's equipment can come home on loan.
+16. Forms. The research plan on file has to match this one: the real location (home is likely, school is still being tried), the new algae (including the three dinoflagellates by species), 14 tanks, and no brine shrimp. I'll ask the fair's registration chair how to update it.
 17. Funding. The CSEF mini-grant isn't running this year, so the *Thalassiosira* culture and the supplies the school doesn't have still have to be paid for.
 18. The warm-up nitrate and the trace metals. My f/2 has the nitrate, trace metals and vitamins in one bottle (the seller confirmed it on Dec 7), so I can't add the metals and vitamins at the normal dose without adding far too much nitrate. The plan for now is f/2 at one thousandth strength in place of the warm-up nitrate. That leaves the vitamins low, and dinoflagellates often need vitamin B12. If the algae grow poorly in the screens, I raise the dose and count the extra nitrate. Ms. Fernandez still has to check this.
 19. How the treatments get switched on. The first plan was for the device to switch every treated tank through relays. The proposal now: the device still makes every decision, and it switches one air tank and the peroxide pump by itself. For the other air tanks I open or close a valve by hand when the device says to. I use the same pump for every peroxide tank and move its tube from tank to tank, so every dose goes in the same way. I am at the tanks for every reading anyway, so this adds no delay, and I log each action with the time and the tank. It means I can't say the device ran all the tanks alone. Ms. Fernandez still has to check this.
 20. The main tank culture. Carolina's own growing guide says not to grow its mixes, because one or two kinds take over. The idea now (Dec 7) is to put all three of my algae together in every tank: one dinoflagellate culture, *Nannochloropsis* and *Thalassiosira*. Ms. Fernandez said this would be close to natural conditions. She also said to grow each algae as its own batch and to start new batches a few days apart, so there is always a healthy replacement. Still open: which dinoflagellate (I'm calling Carolina about species and toxins before ordering), how much of each algae goes in, and a trial jar of the three together to see how fast it blooms and which one takes over. This isn't final. Until it is, the sections above still describe the Carolina mix.
 21. How the 14 tanks are split. If every tank holds the same culture, the 4 tanks set aside for other algae are free. One choice is to keep the grid of three start times by three treatments, with one tank each. The other is fewer groups with repeats: 4 untreated tanks, then air and peroxide each started at the forecast and at the bloom, 2 tanks each, and 2 spare. Repeats would let me tell a real difference from one odd tank, but they drop the 3-days-later arm and the combined treatment. Ms. Fernandez also suggested making two tanks freshwater, to see if the device works there too. That needs a freshwater algae, its own nutrients and its own sensor calibration. None of this is decided.
 22. Whether the bloom pulse is big enough, and how long a bloom takes. A rough check on Dec 7: the pulse adds about 7 µM of nitrogen, which by a general rule supports about 7 to 14 µg/L of chlorophyll. That may only just reach the 10 µg/L bloom line. Published growth rates also suggest *Nannochloropsis* grows slowly in dim light without added CO2, so a tank may take about 5 to 10 days to bloom. Both are estimates from other people's data, not from my algae. The trial jar measures both.
+23. The spectrophotometer for the calibration (added Dec 9). The school colorimeter stops at 635 nm. I need to borrow one that reads 630 to 750 nm and takes glass cuvettes. I haven't found one. Whether the school has a PASCO spectrometer isn't known.
+24. Acetone at home (added Dec 9). The calibration and the chromatography both use acetone. I have a space at home where I can control it, but it isn't cleared until Mrs. Brown confirms the forms allow it. Also open: where the capped extract tubes would be kept cold at home, how used acetone gets from home to the school's chemical waste, and whether the chromatography moves to a lab or is left out if acetone isn't cleared.
+25. The top-up water for samples (added Dec 9). Whether the seawater that replaces a sample carries the warm-up nutrients or is plain salt water at 27.5. Also how much water each kind of sample takes, mainly one peroxide kit test.
+26. Whether 4 L is deep enough (added Dec 9). The water is shallower than it was at 6 L. I have to check that the sensing head and the air stone sit fully under water at 4 L in the boxes I buy, and pick a narrower box if they don't.
+27. Amendment 6 (added Dec 9). The change to 4 L tanks, the likely move home and the water replacement are written as a draft amendment. It isn't in force until Ms. Fernandez reviews it and Mrs. Brown answers.
 
 ---
 
@@ -1047,30 +1089,30 @@ Rules that apply the whole time:
 
 1.  Get the exact species in the dinoflagellate mix from Carolina, and whether any make toxins (800-334-5551, ask for Living Technical Support). Put them on the forms before ordering.
 2.  Only for the fallback: email Mrs. Brown and ask, in writing, whether I can collect water from a local waterway and grow the algae in it under this project. Collect nothing until her written answer arrives.
-3.  Wait for the Scientific Review Committee (SRC) to approve the project. Start no experiment until they do. Keeping the *Nannochloropsis* stock alive at home is allowed. Measuring anything on it for the experiment is not.
-4.  Ask the fair's registration chair how to update the research plan on file so it matches this one: Westhill as the location, the new algae, 14 tanks, no brine shrimp.
+3.  Wait for the Scientific Review Committee (SRC) to approve the project. Start no experiment until they do. Keeping the *Nannochloropsis* stock alive at home is allowed. Measuring anything on it for the experiment is not. Running the experiment at home is a change of location. Ask Mrs. Brown in writing about that and about using acetone at home. Start nothing at home, and bring no acetone home, until she answers.
+4.  Ask the fair's registration chair how to update the research plan on file so it matches this one: the real location (home is likely, school is still being tried), the new algae, 14 tanks, no brine shrimp.
 5.  Get Form 3 (risk assessment) and the other forms signed. Check that every chemical in this tab is on Form 3.
-6.  Agree on a Designated Supervisor, who is there whenever peroxide, bleach or acetone is used.
-7.  Ask the fair whether my mom can supervise on weekends and over winter break, and whether she has to be on the forms.
+6.  Agree on a Designated Supervisor, who is there whenever peroxide, bleach or acetone is used. At home that would be a parent, if the fair allows it.
+7.  Ask the fair whether my mom can supervise at home, or at school on weekends and over winter break, and whether she has to be on the forms.
 
 ### The room
 
-1.  Confirm which room and which benches. I need about 12 square feet of bench for the tanks, plus a bench for flasks and a spot for the microscope.
+1.  Confirm the place, home or school, and which room and benches. At home, pick a spot away from the kitchen and from food, on a table or shelf that can hold about 125 lb of water, and put a spill tray under the tanks. I need about 12 square feet of bench for the tanks, plus a bench for flasks and a spot for the microscope.
 2.  Check there is a sink nearby and that the outlets are GFCI. If they aren't, use the portable GFCI adapters.
-3.  Ask whether the heat goes off at night or over break. Everything runs at normal room temperature, and I write down what it was every day.
+3.  At school, ask whether the heat goes off at night or over break. At home, pick a room that stays at a steady temperature. Everything runs at normal room temperature, and I write down what it was every day.
 4.  Find out whether the device can use the school Wi-Fi. If not, plan on a phone hotspot.
 5.  Get a "live experiment, do not touch" sign up, or a lock.
-6.  Confirm I can get in every single day from the first screen to tank day 45, including weekends and winter break. If I can't, switch to the home plan in the "13. School or home" tab before anything starts.
+6.  At school, confirm I can get in every single day from the first screen to tank day 45, including weekends and winter break. If I can't, the work happens at home. Settle that, using the "13. School or home" tab before anything starts.
 
 ### Supplies
 
-1.  Borrow from the school: 27 one-liter flasks of the same type, 42 flasks of 250 mL of the same type, about 45 tubes of 50 mL, a microscope, micropipettes (10 to 100 µL and 100 to 1000 µL) with tips, graduated cylinders (10, 100 and 1000 mL), a 100 mL volumetric flask, a balance that reads to 0.01 g, a hot plate or water bath, the Buchner funnel and vacuum setup in Ms. Dodita's room, the spectrophotometer with glass cuvettes, acetone, bleach, gloves, goggles, transfer pipettes, and the peroxide test kit and strips.
+1.  Borrow from the school (if the work is at home, each item comes home on loan or is replaced, and no loan is arranged yet): 27 one-liter flasks of the same type, 42 flasks of 250 mL of the same type, about 45 tubes of 50 mL, a microscope, micropipettes (10 to 100 µL and 100 to 1000 µL) with tips, graduated cylinders (10, 100 and 1000 mL), a 100 mL volumetric flask, a balance that reads to 0.01 g, a hot plate or water bath, the Buchner funnel and vacuum setup in Ms. Dodita's room, glass cuvettes, acetone (which only comes home if Mrs. Brown's answer allows it), bleach, gloves, goggles, transfer pipettes, and the peroxide test kit and strips. The spectrophotometer isn't on this list any more. The school colorimeter stops at 635 nm, so one that reads 630 to 750 nm has to be borrowed from somewhere else, and I haven't found one yet.
 2.  Check the school's peroxide kit. Write down the range it reads and count how many tests are left. Do the same for the strips.
-3.  Buy what's still marked "Not bought" in the supply sheet: 16 clear storage boxes of the same model, sea salt, distilled water, grow lights and timers, the air pump with tubing, 6 gang valves, 26 air stones and check valves, the two dosing pumps, the dosing parts, 3% hydrogen peroxide, chromatography paper, sodium nitrate and sodium phosphate, 2 buckets with lids, and 3 bottles of the dinoflagellate mix once the species are on the forms. The nylon mesh strainers are only needed for the fallback.
+3.  Buy what's still marked "Not bought" in the supply sheet: 16 clear storage boxes of the same model, sea salt, distilled water, grow lights and timers, the air pump with tubing, 6 gang valves, 26 air stones and check valves, the two dosing pumps, the dosing parts, 3% hydrogen peroxide, chromatography paper, sodium nitrate and sodium phosphate, 2 buckets with lids, and 3 bottles of the dinoflagellate mix once the species are on the forms. The nylon mesh strainers are only needed for the fallback. For home, add a spill tray and portable GFCI adapters.
 4.  Line up an oxygen meter. Ask CT DEEP first, then the school, then a rental.
 5.  Ask Ms. Fernandez for a few glass fiber filters before buying a whole box.
 6.  Wash every flask, tube and box with hot water, rinse three times with tap water and once with distilled water, and let them air dry upside down. No soap residue, because soap kills algae.
-7.  Mark each storage box with a line at 6 L. To find the line, pour in 6 L of water measured with the 1000 mL cylinder, mark the level with tape and a permanent marker, and empty it.
+7.  Mark each storage box with a line at 4 L. To find the line, pour in 4 L of water measured with the 1000 mL cylinder, mark the level with tape and a permanent marker, and empty it.
 
 ### Lights and power
 
@@ -1086,9 +1128,9 @@ Rules that apply the whole time:
 2.  Nitrate stock: weigh 0.59 g of sodium nitrate, dissolve it in distilled water, and bring the volume to 100 mL.
 3.  Phosphate stock: weigh 0.138 g of sodium phosphate monobasic monohydrate, dissolve it, and bring the volume to 100 mL.
 4.  Silicate stock: weigh 2.02 g of sodium metasilicate nonahydrate, dissolve it, and bring the volume to 100 mL. This one goes in a plastic bottle, never glass.
-5.  Label each bottle with the name, the date and the recipe. Keep all four in the fridge. The fourth is the diluted f/2: 1 mL of f/2 in 99 mL of distilled water.
+5.  Label each bottle with the name, the date and the recipe. Keep all four in the fridge (at home, inside a closed box marked as not food). The fourth is the diluted f/2: 1 mL of f/2 in 99 mL of distilled water.
 
-### Seawater (made 20 liters at a time, about 130 liters in all)
+### Seawater (made 20 liters at a time, about 100 liters in all)
 
 1.  Pour 20 L of distilled water into a clean bucket. Write down the volume.
 2.  Stir in sea salt a little at a time. It takes about 29 g per liter, so about 580 g for 20 L, but the salinity check decides, not the scale.
@@ -1133,16 +1175,16 @@ This is a fallback, and it's only done after Mrs. Brown says yes in writing. If 
 
 ## Stage 5. Calibrate the sensor
 
-Done twice: once on *Nannochloropsis* and once on the dinoflagellate mix. Also on *Thalassiosira* if there's time. It has to be finished before tank day 0, because the device needs it to know when a tank passes 10 µg/L.
+Done twice: once on *Nannochloropsis* and once on the dinoflagellate mix. Also on *Thalassiosira* if there's time. It needs a borrowed spectrophotometer that reads 630 to 750 nm (not found yet) and glass cuvettes. The acetone steps happen in a fume hood, or at home only if Mrs. Brown has confirmed the forms allow it. That isn't cleared yet. If it isn't cleared, those steps take an afternoon in a lab. It has to be finished before tank day 0, because the device needs it to know when a tank passes 10 µg/L.
 
-1.  Grow the culture until it is clearly green.
+1.  Grow the culture until it is clearly green. A dense culture matters here, because a faint extract reads too low on the spectrophotometer to trust.
 2.  Set the sensor's gain and write it down. It stays at this setting for every experiment after this.
 3.  Make six samples in clean seawater: 100% culture, 50%, 25%, 12.5%, 6%, and 0% (plain seawater, the blank).
 4.  Let the samples sit in the dark for 15 minutes.
 5.  Read each sample 3 times with the sensor. Write down all three readings and the average.
 6.  Subtract the blank's average from each of the others.
 7.  Filter exactly 50 mL of the 100% sample through a glass fiber filter. Do the same with the 50% sample. Write down the volume filtered.
-8.  Move to the fume hood, with the supervisor there and no flames. Fold each filter into a tube with 5 mL of 90% acetone. Cap it and wrap it in foil.
+8.  Move to the fume hood or the cleared acetone spot (P5), with the supervisor there and no flames. Fold each filter into a tube with 5 mL of 90% acetone. Cap it and wrap it in foil.
 9.  Leave the tubes in the fridge for 24 hours.
 11. The next day, let the filter bits settle and pour the clear liquid into a glass cuvette. Never a plastic one.
 12. Blank the spectrophotometer with plain 90% acetone.
@@ -1152,7 +1194,7 @@ Done twice: once on *Nannochloropsis* and once on the dinoflagellate mix. Also o
 16. Multiply by 5 (the mL of acetone) and divide by 0.05 (the liters filtered). That's micrograms of chlorophyll per liter of the sample.
 17. Each weaker sample is the 100% value times its dilution (0.25 for the 25% sample, and so on).
 18. Plot chlorophyll (µg/L) against the sensor reading for all the samples and fit a straight line. Write down the slope. That slope is what turns a reading into µg/L for this kind of algae.
-19. Put the used acetone in the school's chemical waste container.
+19. Put the used acetone in the school's chemical waste container. If the work is at home, it waits in a capped, labeled jar until it can go there. How it gets there isn't arranged yet.
 20. Enter the slope for each kind of algae into the device.
 
 ## Stage 6. Test the dosing pump
@@ -1162,13 +1204,14 @@ The tank run doesn't start until this passes.
 1.  Make fresh 0.1% peroxide: 1 mL of 3% peroxide plus 29 mL of distilled water. Label it with the date.
 2.  Run the pump for exactly 30 seconds into a 10 mL graduated cylinder. Write down the volume. Do it 3 times.
 3.  Average the three volumes and divide by 30. That's the rate in mL per second.
-4.  Divide 4.8 by the rate. That's how many seconds the pump runs for one dose. Save it in the device.
-5.  Do a dry test with no water in the lines. Check that the device primes, doses and flushes in that order, that it stops when there's no water flow, and that it shows "REFILL" when the bottle is low.
-6.  Fill one box to the 6 L line with plain seawater.
-7.  Have the device give it one dose.
-8.  Read the peroxide at the outlet and at the far corner of the box at 1, 5 and 15 minutes.
-9.  It passes if the far corner reads between 0.6 and 1.0 mg/L by 15 minutes and the outlet reads under 5 mg/L at 5 minutes. If it fails, change the mixing and repeat.
-10. Empty and rinse the box.
+4.  Divide 3.2 by the rate. That's how many seconds the pump runs for one dose. Save it in the device.
+5.  Do a dry test with no water in the lines. Check that the device runs the pump for the saved number of seconds and then stops.
+6.  Fill one box to the 4 L line with plain seawater.
+7.  Have the device give it one dose. The pump's thin tube drips the dose straight into the box.
+8.  Right after the dose, stir the box ten slow times with a clean rod.
+9.  Read the peroxide where the dose went in and at the far corner of the box at 1, 5 and 15 minutes.
+10. It passes if the far corner reads between 0.6 and 1.0 mg/L by 15 minutes and the spot where the dose went in reads under 5 mg/L at 5 minutes. If it fails, change the stirring and repeat.
+11. Empty and rinse the box.
 
 ## Stage 7. Aeration screen (4 days, 27 flasks)
 
@@ -1304,7 +1347,7 @@ This replaces the old pilot tanks. It checks that the nutrients I add on day 21 
 5.  Check the device: it has to keep a separate record for each of the 11 treated tanks, with that tank's arm and treatment, the calibration slope for its algae, and the dosing time from Stage 6. Do a full dry run with no algae.
 6.  Check that every air line, the dosing line and the sensing head reach every tank spot.
 7.  Make the tank codes and the random layout with the program. Label 14 boxes with the code, the algae and the group.
-8.  Make enough seawater for 14 tanks: 84 L, plus some spare.
+8.  Make enough seawater for 14 tanks: 56 L, plus some spare and a few liters for replacing sampled water.
 9.  Give each kind of algae its last transfer in f/20 a few days before day 0.
 10. Test on the trial jar how small a water sample still gives a chromatography band I can see, and fix the sample volume.
 
@@ -1324,7 +1367,7 @@ This replaces the old pilot tanks. It checks that the nutrients I add on day 21 
 
 1.  Set the 14 boxes out in the random layout.
 2.  Check the salinity of the seawater one more time.
-3.  Fill each box to the 6 L line.
+3.  Fill each box to the 4 L line.
 4.  Read each of the three cultures with the sensor.
 5.  Work out the volume of culture each tank needs so every tank of the same algae starts with the same amount [starting amount not decided yet, it has to read well under 10 µg/L]. Add it from one well-mixed jar per kind. All 10 dinoflagellate tanks are filled from the same jar.
 6.  Stir each tank gently with a clean rod. Rinse the rod between tanks.
@@ -1343,7 +1386,7 @@ Nothing is treated and no nutrients are added. The same routine happens every da
 2.  Read the blank: dip the sensing head in clean seawater, wait for it to settle, take 3 readings.
 3.  For each tank: stir gently with the clean rod, dip the sensing head to the same depth as always, wait for the number to settle, take 3 readings, and tell the device which tank it was. Rinse the head in clean seawater before the next tank.
 4.  Read pH, temperature and oxygen in each tank. Rinse each probe between tanks.
-5.  Check the water level. If a tank has lost more than 5%, top it up to the mark with distilled water and write it down.
+5.  Check the water level. If a tank has lost more than 5% to evaporation, top it up to the mark with distilled water and write it down. If any water was taken out for a sample today and not poured back, put back the same volume of fresh seawater at 27.5 and write down the tank and the mL. That goes for every tank, treated or not.
 6.  Look at the device log. If the forecast fires for any tank during the warm-up, that's a false alarm. Write it down. [Whether the device is allowed to act on a warm-up alarm is something I still have to settle.]
 7.  Write everything in the notebook and the spreadsheet.
 8.  Once a week: look at a drop from each dinoflagellate tank under the microscope for animals and for changes in the mix. Check the backup culture jars too.
@@ -1355,7 +1398,7 @@ Nothing is treated and no nutrients are added. The same routine happens every da
 2.  Take the first sensor reading from every tank.
 3.  Check each tank against the crash rule: if its day 21 reading is under 10% of its day 0 reading, it has crashed and is left out of the main result. It still gets the nutrients and still gets read.
 4.  The device works out each tank's warm-up mean: its average reading from day 14 to day 21.
-5.  Add the bloom pulse to all 14 tanks: 0.61 mL of nitrate stock, 0.61 mL of phosphate stock and 2.99 mL of silicate stock per tank, or those amounts times the factor from Stage 9.
+5.  Add the bloom pulse to all 14 tanks: 0.41 mL of nitrate stock, 0.40 mL of phosphate stock and 1.99 mL of silicate stock per tank, or those amounts times the factor from Stage 9.
 6.  Stir each tank gently.
 7.  Turn the device's control on for the 11 treated tanks.
 8.  Fill the dosing bottle with fresh 0.1% peroxide and check its strength with the kit.
@@ -1387,8 +1430,8 @@ Nothing is treated and no nutrients are added. The same routine happens every da
 
 ### What each treatment does once it starts
 
-1.  Air only: the air goes on at 3.6 L per minute for 24 hours. Set the flow with the upside-down cylinder method (a 1000 mL cylinder fills in about 17 seconds at this rate). At 24 hours the device checks the off rules. If they aren't met, it runs another 24 hours, up to 192 hours in all.
-2.  Peroxide only: one dose of 4.8 mL of 0.1% peroxide, which is 0.8 mg/L. After 24 hours the device checks the off rules. If they aren't met and the peroxide left is 0.5 mg/L or less, it doses again, up to 3 doses in all.
+1.  Air only: the air goes on at 2.4 L per minute for 24 hours. Set the flow with the upside-down cylinder method (a 1000 mL cylinder fills in 25 seconds at this rate). At 24 hours the device checks the off rules. If they aren't met, it runs another 24 hours, up to 192 hours in all.
+2.  Peroxide only: one dose of 3.2 mL of 0.1% peroxide, which is 0.8 mg/L. After 24 hours the device checks the off rules. If they aren't met and the peroxide left is 0.5 mg/L or less, it doses again, up to 3 doses in all.
 3.  Air and peroxide: the air goes on and stays on. The tank gets one peroxide dose at the start. At 24 hours and at 48 hours, if the off rules aren't met and the peroxide left is 0.5 mg/L or less, it gets another dose, up to 3 in all.
 
 ### When treatment stops
@@ -1405,10 +1448,10 @@ Nothing is treated and no nutrients are added. The same routine happens every da
 1.  Take the set volume of water from the tank [volume not decided yet, about 250 mL is my estimate, the same every time].
 2.  Filter it through a glass fiber filter with the vacuum pump, and pour the filtered water back into the same tank. Rinse the flask and funnel with distilled water before the next tank.
 3.  Fold the filter in half with tweezers, algae side in, and put it in a labeled tube.
-4.  In the fume hood, with the supervisor there, add a small measured amount of acetone to the tube. Cap it, wrap it in foil and leave it in the fridge overnight.
+4.  In the fume hood or the cleared acetone spot (P5), with the supervisor there, add a small measured amount of acetone to the tube. Cap it, wrap it in foil and leave it in the fridge overnight.
 5.  Keep the first extract cold and dark until the second one from the same tank is ready.
 6.  Spot the same number of drops of each extract side by side on one strip of chromatography paper.
-7.  In the fume hood, stand the paper in a covered jar with a little acetone below the spots.
+7.  In the fume hood or the cleared acetone spot (P5), stand the paper in a covered jar with a little acetone below the spots.
 8.  When the solvent has climbed most of the way up, take the paper out and photograph it right away, before the green fades.
 9.  Label the photo with the tank code and the date. It's a picture for the poster, not a measurement.
 
@@ -1418,7 +1461,7 @@ Nothing is treated and no nutrients are added. The same routine happens every da
 2.  pH below 7.6 or above the upper limit: treatment off. [Upper limit proposed: the untreated tank of the same algae's highest pH so far plus 0.2, never below 8.6 and never above 9.0.]
 3.  Peroxide left above 2.8 mg/L: no more doses in this episode. The device can't see this one, so I send the stop command myself.
 4.  An aerated tank more than 2 °C warmer than the untreated tanks: check the pump and the air line.
-5.  More than 5% of the water gone: top up with distilled water.
+5.  More than 5% of the water gone to evaporation: top up with distilled water. Water taken out for a sample is replaced with seawater, not distilled water (Stage 12).
 6.  A leak near an outlet: unplug at the wall first.
 7.  Every stop goes in the log. The tank stays in its group.
 
@@ -1440,7 +1483,7 @@ Nothing is treated and no nutrients are added. The same routine happens every da
 ## Stage 16. Cleanup
 
 1.  Turn off and unplug the air pump, the dosing pump and the device.
-2.  With the supervisor there and the room ventilated, add bleach to every tank: about 600 mL per 6 L tank. Wait 30 minutes.
+2.  With the supervisor there and the room ventilated, add bleach to every tank: about 400 mL per 4 L tank. Wait 30 minutes.
 3.  Pour each tank down the sink with a lot of running water.
 4.  Bleach the air stones, tubing, stirring rods, regrowth tubes and anything else that touched cultures.
 5.  Bleach the culture jars I don't need to keep.

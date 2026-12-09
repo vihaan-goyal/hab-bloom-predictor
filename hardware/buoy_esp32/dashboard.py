@@ -6,18 +6,22 @@ Owns the serial port, asks the board for a reading every few seconds, and serves
     python dashboard.py --port COM7          then open  http://localhost:8765
 
 Only one program can hold a serial port, so while this runs send commands through it:
-    the box on the page, or   curl -X POST --data "status" http://localhost:8765/cmd
+    the box on the page, or   curl -X POST -H "X-Buoy-Token: <token>" --data "status" http://localhost:8765/cmd
+    (the token is printed when the dashboard starts; a command without it is refused, so another web
+    page open in the browser cannot send `reset yes` or `dry off` to the board. Added 2026-12-08.)
 Close the Arduino Serial Monitor first. Opening the port restarts the board (about 8 s).
 
 Parses the firmware's lines (buoy_esp32.ino):
     S temp=.. cond_mScm=.. sal=.. ph=.. ph_v=.. fl=.. chl=..      one sample
     P <date> p=0.123456 ALERT|idle n=..                           one forecast
     MSG <title> | <text>                                          a harbor bulletin
-    ... state=ALERT relay=ON ...                                  from `status`
+    ... state=ALERT relay=ON relay2=off out=one ...               from `status`
+    loop ... outputs=LIVE|DRY|STOPPING|STOPPED                    from `status`: may the relays switch
 """
 import argparse
 import json
 import math
+import secrets
 import threading
 import time
 from collections import deque
@@ -28,7 +32,7 @@ import serial
 KEEP = 1800         # samples kept for the charts (an hour at one reading every 2 s)
 ADC_TOP = 3.05      # volts: at or above this the pH pin is at the top of its range
 
-state = {"connected": False, "error": "", "relay": "?", "alert": "?", "last_p": None,
+state = {"connected": False, "error": "", "relay": "?", "relay2": "?", "out": "?", "outputs": "?", "alert": "?", "last_p": None,
          "history": "?", "clock": "?", "selftest": "?", "started": time.time()}
 samples = deque(maxlen=KEEP)
 log = deque(maxlen=250)
@@ -37,6 +41,7 @@ outbox = deque()
 quiet = {"until": 0.0}   # the automatic `status` replies update the header but stay out of the log
 pending = {"read": 0.0}  # when the last `read` went out; 0 once its S line is back
 READ_TIMEOUT = 15.0      # seconds before an unanswered `read` is given up on
+TOKEN = secrets.token_urlsafe(12)   # new at every start; /cmd refuses a command that does not carry it
 
 
 def num(text):
@@ -61,13 +66,14 @@ def parse(line):
         if len(parts) >= 4:
             state["last_p"] = num(parts[2].split("=", 1)[-1])
             state["alert"] = parts[3]
-    for key, field in (("state=", "alert"), ("relay=", "relay"), ("history=", "history"),
+    for key, field in (("state=", "alert"), ("relay=", "relay"), ("relay2=", "relay2"), (" out=", "out"), (" outputs=", "outputs"),
+                       ("history=", "history"),
                        ("clock=", "clock"), ("selftest=", "selftest")):
         if key in line:
             state[field] = line.split(key, 1)[1].split()[0]
     if "SELFTEST PASS" in line:
         state["selftest"] = "PASS"
-    if time.time() < quiet["until"] and line.startswith(("site=", "clim ", "cal ", "sensors:", "wifi ")):
+    if time.time() < quiet["until"] and line.startswith(("site=", "clim ", "cal ", "sensors:", "wifi ", "RELAYS:", "minread=")):
         return
     log.append({"t": time.time(), "line": line[:400]})
 
@@ -151,7 +157,7 @@ async function tick(){let d;try{d=await (await fetch("/data")).json()}catch(e){p
  const s=d.state,last=d.samples.at(-1),age=last?(d.now-last.t):null;
  pill("conn",s.connected?(age!==null&&age<15?"board connected":"connected, waiting for a reading"):"board not connected",s.connected?"ok":"bad");
  pill("alert","forecast "+(s.alert||"?")+(s.last_p!==null?` (p ${s.last_p.toFixed(2)})`:""),s.alert==="ALERT"?"bad":"ok");
- pill("relay","relay "+s.relay,s.relay==="ON"?"warn":"ok");
+ pill("relay","relay "+s.relay+(s.out==="air"||s.out==="pulse"||s.out==="both"?" · relay 2 (pump) "+s.relay2+" · out "+s.out:"")+(s.outputs==="LIVE"||s.outputs==="?"?"":" · outputs "+s.outputs),s.outputs==="STOPPED"?"bad":s.relay==="ON"||s.relay2==="ON"?"warn":"ok");
  document.getElementById("meta").textContent=`self-test ${s.selftest} · stored days ${s.history} · clock ${s.clock}`+(s.error?` · ${s.error}`:"")+(age!==null?` · last reading ${age.toFixed(0)} s ago`:"");
  for(const [k,,,dp] of TILES){const v=last?last[k]:null,n=document.getElementById("n_"+k);
   document.getElementById("v_"+k).textContent=v===null||v===undefined?"–":v.toFixed(dp);
@@ -160,7 +166,7 @@ async function tick(){let d;try{d=await (await fetch("/data")).json()}catch(e){p
   spark("g_"+k,d.samples.map(a=>a[k]??null))}
  const L=document.getElementById("log"),stick=L.scrollTop+L.clientHeight>=L.scrollHeight-8;
  L.textContent=d.log.map(a=>new Date(a.t*1000).toLocaleTimeString()+"  "+a.line).join("\n");if(stick)L.scrollTop=L.scrollHeight}
-async function send(c){if(c)await fetch("/cmd",{method:"POST",body:c})}
+async function send(c){if(c)await fetch("/cmd",{method:"POST",body:c,headers:{"X-Buoy-Token":"__TOKEN__"}})}
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("c");send(i.value.trim());i.value=""});
 document.querySelectorAll("button[data-c]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.c)));
 tick();setInterval(tick,1000);
@@ -237,11 +243,15 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path.startswith("/detail"):
             self._send(200, DETAIL, "text/html; charset=utf-8")
         else:
-            self._send(200, PAGE, "text/html; charset=utf-8")
+            self._send(200, PAGE.replace("__TOKEN__", TOKEN), "text/html; charset=utf-8")
 
     def do_POST(self):
         cmd = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode(errors="replace").strip()
-        if self.path.startswith("/cmd") and cmd and "\n" not in cmd and len(cmd) < 200:
+        # The token is in the page this server hands out. A different web page cannot read it, and a
+        # request with this extra header is blocked by the browser unless the server allows it (it does not).
+        if not secrets.compare_digest(self.headers.get("X-Buoy-Token", ""), TOKEN):
+            self._send(403, "missing or wrong X-Buoy-Token (printed when the dashboard starts)", "text/plain")
+        elif self.path.startswith("/cmd") and cmd and "\n" not in cmd and len(cmd) < 200:
             outbox.append(cmd)
             self._send(200, "ok", "text/plain")
         else:
@@ -259,6 +269,7 @@ def main():
     a = ap.parse_args()
     threading.Thread(target=serial_loop, args=(a.port, a.poll), daemon=True).start()
     print(f"dashboard: http://localhost:{a.http}   (serial {a.port}, a reading every {a.poll:g} s)")
+    print(f"command token (for curl -H \"X-Buoy-Token: ...\"): {TOKEN}")
     ThreadingHTTPServer(("127.0.0.1", a.http), Handler).serve_forever()
 
 

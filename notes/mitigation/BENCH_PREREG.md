@@ -11,7 +11,7 @@ second, and the result is reported as it comes out.
 
 - **Code:** `src/lab/bench_analysis.py` computes every endpoint and decision below, exactly as
   written here. It was written and tested on made-up data before any real data exist
-  (`tests/test_bench_analysis.py`). Data sheets: `src/lab/templates/tank_log.csv` and `counts.csv`.
+  (`tests/test_bench_analysis.py`). Data sheets: `src/lab/templates/tank_log.csv` and `regrowth.csv`.
 - **Sources:** `EXECUTION_PLAN.md` (§2, §3, §6, §7, §14), `00_CONTROL_LOOP.md`, `01_BUBBLES.md`,
   `03_PEROXIDE_BAG.md`, `PROCEDURES.md`, `LAYER2_SIM_RESULTS.md`. Where they disagree, this file
   follows the newest dated decision and lists the disagreement under "Open questions for Vihaan".
@@ -733,3 +733,121 @@ lists of sections 8 and 10, existing text not changed).**
   µmol nitrogen is that the 7.1 µM N pulse supports roughly 7-14 µg/L, so it may only just reach 10 µg/L. A
   literature check the same day also put *Nannochloropsis* growth at about 0.2-0.4 per day in these conditions
   (see `LAB_SETUP_NOTES.md`). Both bear on whether the pulse is scaled (section 8); the planned trial jar decides it.
+
+### Amendment 5 (2026-12-08, Vihaan; before any tank or regrowth data exist): a smallest value for the regrowth detection limit
+
+**What changes.** Amendment 2 sets the regrowth detection limit at the blank tube's mean + 3 x the blank's
+spread. If the blank tube reads the same on every day, its spread is zero, the limit sits on the blank itself,
+and a tube that did not regrow has no defined growth ratio. Such tubes then dropped out of the S3 regrowth
+comparison, which removed exactly the tubes where the peroxide worked best. From now on, "3 x the blank's
+spread" is never taken as less than **1/3 count** (`MIN_DETECT_COUNTS` in `src/lab/bench_analysis.py`).
+
+**Why 1/3 count.** A logged reading is the mean of 3 whole-count readings, so 1/3 count is the smallest step a
+logged reading can take.
+
+**When it matters.** Only when the blank's spread is under 1/9 count. In every other case the limit is the
+Amendment 2 rule, unchanged.
+
+**How it was found.** A code review on 2026-12-08 (logbook L-118 and L-120). No tank or regrowth data existed
+on that date, so the choice could not have been made to favour a result. If the smallest value ever takes
+effect, the report must say so and name the batch it applied to (the analysis script does not print
+this yet; to add before the first regrowth batch).
+
+**What does not change.** The 25% regrowth cut, the day-7 decision, the day-14 slow-recovery check, the
+heat-killed and blank tubes, and every other rule in Amendments 1 to 4.
+
+### Amendment 6 (2026-12-09, Vihaan; DRAFT until Meghana Fernandez reviews it and Mrs. Brown answers; before any tank data exist): 4 L tanks, a likely move home, and sampled water replaced with seawater
+
+**Written before any experimental flask or tank has been inoculated and before any screen or tank data exist.**
+Source: Vihaan in chat on 2026-12-09 (logbook L-128, L-129). **Not in force** until (a) Meghana Fernandez has
+reviewed it, and (b) Mrs. Brown, the fair contact, has answered in writing on the change of location and on a
+hazardous chemical (acetone) at home. The standing rule stays: nothing is collected before her written answer.
+
+**What changes.**
+
+1. **Tank volume: 4 L, not 6 L.** Every tank of the 14-tank run holds 4 L of Sound-matched water. This
+   supersedes `LOOP_PREREG.md` section 1 (6 L, fixed 2026-11-29), which is left as written. 4 L is inside the
+   4-10 L range of B4.
+2. **Location: most likely at home.** Vihaan, 2026-12-09: there is "a really good chance" the school lab will not
+   be available, and school is still being tried. Who said so, and why: not recorded. One procedure
+   (`PROCEDURES.md`, updated the same day) is written to work in either place.
+3. **Sampled water is replaced.** Water taken out of a tank for a sample and not poured back is replaced the same
+   day with the same volume of fresh seawater at salinity 27.5. The rule is the same in every tank, untreated
+   tanks included, and every top-up is logged (tank, mL, date). Evaporation is still topped up with distilled
+   water (A9). Vihaan's idea, 2026-12-09. The chromatography filtrate is still poured back into its tank
+   (Amendment 4, section 10), so this covers the other samples: regrowth samples, peroxide kit tests and
+   microscope drops. Not decided: whether the top-up water carries the warm-up nutrients, as the seawater
+   batches do, or is plain salt water.
+
+**What follows from 4 L (arithmetic only; no rule changes).**
+
+| Setting | 6 L tank | 4 L tank |
+|---|---|---|
+| Air, 0.6 L/min per litre | 3.6 L/min | 0.6 × 4 = **2.4 L/min** per aerated tank (7 tanks: about 17 L/min) |
+| Peroxide dose, 0.8 mg/L | 4.8 mg = 4.8 mL of 0.1% | 0.8 × 4 = 3.2 mg = **3.2 mL of 0.1%**; seconds per dose = 3.2 mL ÷ the measured pump rate |
+| Diluted f/2 (warm-up nitrate), 0.1 mL per litre | 0.6 mL | 0.1 × 4 = 0.4 mL |
+| Warm-up phosphate stock, 1.08 mL per 10 L | 0.65 mL | 1.08 × 0.4 = 0.43 mL |
+| Warm-up silicate stock, 0.32 mL per 10 L | 0.19 mL | 0.32 × 0.4 = 0.13 mL |
+| Pulse nitrate stock, 1.02 mL per 10 L | 0.61 mL | 1.02 × 0.4 = 0.41 mL |
+| Pulse phosphate stock, 1.01 mL per 10 L | 0.61 mL | 1.01 × 0.4 = 0.40 mL |
+| Pulse silicate stock, 4.98 mL per 10 L | 2.99 mL | 4.98 × 0.4 = 1.99 mL |
+| Seawater for the 14 tanks | 84 L | 14 × 4 = 56 L, plus spare |
+| `volume_L` in the tank log | 6 | 4 |
+
+The per-10 L values are from `WATER_RECIPE.md`. The warm-up nutrients go into the seawater batch, so the warm-up
+rows are what a 4 L fill carries. If the bloom pulse is multiplied by the trial-jar factor (Amendment 4,
+section 8), the 4 L values are multiplied by the same factor.
+
+**Why.** The school lab is probably not available, and 14 tanks of 4 L are easier to keep at home: 56 L and about
+125 lb of water in place of 84 L and about 185 lb (the procedure's figures). Every setting is per litre, so the
+tank size was always a practical choice. `LOOP_PREREG.md` section 1 said the same when it chose 6 L over 10 L.
+
+**Checked: does any PASS / FAIL rule depend on the absolute volume? None found** (Claude, 2026-12-09, by reading
+this file, `LOOP_PREREG.md` and `PROCEDURES.md`).
+- The tank run has no PASS / FAIL under Amendment 4 (section 6; still a draft). Under the original B4 and B5 the
+  tank endpoints are days below `C_ok` and peak ÷ warm-up mean, which are counts of days and ratios, and B4
+  allows 4-10 L.
+- The screens (S1, S3, H5, half-life) are the only experiments that keep PASS / FAIL. They use 500 mL and 200 mL
+  flasks, which do not change.
+- Every dose, trigger and stop is a concentration, a rate per litre or a ratio: 0.6 L/min per litre, 0.8 mg/L,
+  the 0.5 mg/L re-dose check, the 2.8 mg/L stop, the 10 µg/L bloom line, p ≥ 0.45, DO 4 mg/L, the pH limits,
+  80% of the warm-up mean.
+- The two rules written as a percent of the volume scale with it: A7 "more than 10% of the volume lost" is now
+  400 mL (was 600 mL), and A9 "evaporation over 5% of the volume" is now 200 mL (was 300 mL).
+- The regrowth test (5 mL into 45 mL) and its limits (Amendments 2 and 5) do not use the tank volume.
+- The reported mg of H₂O₂ is dose × `volume_L`, read from the tank log by `bench_analysis.py`, so it follows the
+  logged 4.
+- The dosing pump test (`PROCEDURES.md` section 10; not a rule of this file) passes on concentrations: 0.8 ± 0.2
+  mg/L at the far corner by 15 minutes, and under 5 mg/L where the dose went in at 5 minutes. The marks are
+  unchanged. The test is run in a 4 L tank with the 3.2 mL dose.
+
+**Limits that come with a smaller tank, stated now.**
+- Sampling takes a larger share of the water: about 15% over 45 days against about 10% at 6 L (the procedure's
+  estimate, first made for the older sampling plan). Rule 3 restores the volume, but the top-up water has no
+  algae, so each top-up dilutes the tank by the fraction replaced (10 mL in 4 L is 0.25%). A tank that gives
+  more samples is diluted slightly more than one that gives fewer. The total replaced in each tank is reported.
+- A chromatography sample (volume not set; about 250 mL is the estimate) is about 6% of a 4 L tank, against
+  about 4% of 6 L. The filtrate goes back but the algae on the filter do not. Every tank gives the same two
+  samples.
+- 3.2 mL is a smaller dose for the pump to deliver. Whether the pump delivers it accurately is what the pump
+  test checks. That test has not been run.
+- The water is shallower. Whether the sensing head and the air stone sit fully under water at 4 L depends on the
+  box, which is not bought.
+- The Layer 2 simulation assumed 10 L tanks (already stated in `LOOP_PREREG.md` section 1).
+
+**What does not change.** Every per-litre dose and rate, every trigger, stop, threshold and mark, the 14 tanks
+and their arms, the 45-day schedule, the screens, the regrowth test, the exclusions, and Amendments 1 to 5.
+
+**Open, to settle before this amendment is in force.** Meghana Fernandez's review. Mrs. Brown's written answer on
+the change of location and on acetone at home (neither has been given). The calibration, which Amendment 4
+section 5 requires before day 0: the school colorimeter stops at 635 nm (L-128), so a spectrophotometer covering
+630-750 nm has to be borrowed (not found), and where the acetone steps are done (at home if cleared, otherwise a
+lab) is not settled. Whether the top-up water carries the warm-up nutrients. The research plan on file, which
+names Westhill as the location.
+
+**To do before day 0.** Log `volume_L` = 4. The tank log has no column for replaced water: use `notes` or add a
+column. Measure the pump rate and set the seconds per dose for 3.2 mL. Bring the files that still state the 6 L
+numbers in line: `WATER_RECIPE.md` (update note), `LAB_SETUP_NOTES.md`, `EXECUTION_PLAN.md`, `00_CONTROL_LOOP.md`,
+`MATERIALS_LIST.md`, `notes/SCIENTIFIC_METHOD.md`, the tank diagram (`src/viz/generate_procedure_diagrams.py`),
+the treatment-housing dry run (`hardware/treatment_housings/simulate.py`, `LITRES = 6.0`), and the made-up logs
+in the tests. `bench_analysis.py` and `tank_decisions.py` need no change for the volume.
