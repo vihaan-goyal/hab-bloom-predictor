@@ -21,6 +21,7 @@ from what Vihaan reports in chat, plus emails and project files. Code changes ar
 | ID | Species | Source | Arrived | Started | Vessel | Status |
 |---|---|---|---|---|---|---|
 | NAN-1 | *Nannochloropsis* sp. (per project notes; tube label not yet confirmed in chat) | Algae Research Supply culture kit | 2026-11-17 | 2026-12-05 (L-020) | two clear glass bottles, A and B, on a bookshelf at home; about 5 mL reserve in tube B | started 2026-12-05 from 18-day-old starter; in lag phase; lamp not yet started as of 2026-12-07 (L-086); under LED lamp at about 2,280 lux from 2026-12-07 (L-087); 12 h light, 6 AM to 6 PM, by timer (L-088); moved to a desk in his bedroom under the lamp, lids resting loosely (L-090) |
+| THA-1 | *Thalassiosira weissflogii* (bottle label reads 'Thalassiosira weissfloggii', 16 ounces; confirmed from photo, L-144) | Reef Legends order #6980 (2026-12-05), 16 oz, with 8 oz silicate water | 2026-12-09 (L-142) | 2026-12-09 (L-146) | three glass vessels at home (two short jars, one taller bottle), each labelled 100 mL medium + 0.05 mL silicate + 50 mL culture (L-148); remainder in the seller's bottle as reserve | arrived 2026-12-09 late evening, condition not recorded, no jars started as of L-142; brown (L-143); label says use day of arrival; no jars started as of L-144; three jars started 2026-12-09 late night (L-146) |
 
 ## Entries
 
@@ -1235,3 +1236,150 @@ Open points raised by the rewrite, none decided:
 4. Top-up seawater with or without the warm-up nutrients: not decided.
 5. Other files still state 6 L numbers: WATER_RECIPE.md, LAB_SETUP_NOTES.md, EXECUTION_PLAN.md, 00_CONTROL_LOOP.md, MATERIALS_LIST.md, SCIENTIFIC_METHOD.md, the `hardware/treatment_housings` scripts, and the tank diagram.
 Source: Claude subagent report in the Main HAB chat, 2026-12-09; pump rating from adafruit.com via web search.
+
+**L-133** `supplies` (two real-time clock modules found in his parts box; 2026-12-09, evening, exact time not recorded; nothing committed)
+While looking through his parts box at home, Vihaan found two real-time clock modules he had bought "a while back". The photos show a blue DS3231 clock board (printed "DS3231"; pins GND, VCC, SDA, SCL, SQW and 32K; a second 4-pin pad row; address pads A0 to A2) with a CR2032 coin cell in the holder. He said he has 2 of them. One was still in its anti-static bag. Purchase date, seller and price: not recorded.
+Not in use: the device firmware (`hardware/buoy_esp32`) has no clock support yet. A possible use, not decided: keep the date on the ESP32 across restarts when there is no Wi-Fi, so the date does not have to be typed in after each restart.
+Claude's note (Claude's, not checked on this board): this style of module has a battery-charging circuit meant for a rechargeable cell; powering it from 3.3 V, not 5 V, avoids charging the non-rechargeable CR2032.
+Source: Vihaan, chat 2026-12-09, with two photos of the board.
+
+**L-134** `supplies` (device parts for the bench run ordered, four orders; 2026-12-09; nothing has arrived yet; nothing committed)
+Vihaan placed four orders for the device parts. Order times: not recorded.
+1. Adafruit, order 3804986-9023350916: 3 x peristaltic dosing pump 12 V (product 1150) $74.85; 1 x 1N4001 diode 10-pack (product 755) $1.50; 1 x 1 m silicone pump tube (product 3659) $3.50. Subtotal $79.85, USPS Ground Advantage $7.11, tax $5.52, total $92.48.
+2. Electricsolenoidvalves.com, order 86496: 1 x 1/4 in 12 V DC plastic solenoid valve, Atlantic Valves RSC-2-12VDC, $18.25. Shipping $5.95, total $24.20. Marked "Shipped" the same day (USPS Ground Advantage).
+3. ProtoSupplies, order 24957: 1 x 2-channel 5 V relay module with opto-isolation (RLY-2) $2.49; 1 x DC power jack adapter, female, 5-pack $2.59. Subtotal $5.08, shipping $7.95, total $13.03.
+4. U.S. Plastic Corp., order 8073937: 1 x 1/8 in hose barb polypropylene check valve with Viton diaphragm (item 64046) $1.20. Shipping and handling $7.99, estimated tax $0.58, total $9.77.
+Totals: parts $104.38; paid $139.48 with shipping and tax.
+Not bought: male-to-female jumper wires (he said he already has them) and hookup wire. Still to buy at a hardware store: two 1/4 in male NPT x 3/16 in hose barb fittings and thread tape.
+Return policies (Claude read each store's policy the same day): returns need unused parts (Adafruit: unopened, 30 days from receipt), so the air valve should be tested before its leads are cut or wired.
+Source: the four order confirmation emails in Vihaan's Gmail, read by Claude on 2026-12-09 at his request; Vihaan placed the orders himself.
+
+**L-135** `approval` `decision` (Mrs. Brown's answer on home growing and home acetone, reported by Vihaan; 2026-12-09, evening, exact time not recorded; no written answer on file; nothing committed)
+Vihaan reported that Mrs. Brown, the fair contact he had been waiting on, said he may grow the algae at home and may use acetone at home. His words: "brown said i can grow at home and use the ctone." (read as acetone). The date she said it: not recorded. How she said it (in person, email, other): not recorded. Whether moving the experiment home needs new or amended forms: not recorded (he did not say whether she answered that). Conditions she set (supervision, storage, ventilation, disposal): not recorded.
+Claude searched his Gmail the same evening and found no email from her on this, so no written answer is on file yet.
+Follow-up noted by Claude: ask Mrs. Brown for the answer in writing, and ask whether the move home needs new or amended forms, because the project's standing rule is that nothing is collected before her written answer.
+Source: Vihaan, chat 2026-12-09; Gmail search by Claude the same evening (no matching email found).
+
+**L-136** `approval` `decision` (follow-up to L-135: Mrs. Brown's yes confirmed, no forms needed; 2026-12-09, evening, exact time not recorded; nothing committed)
+Vihaan confirmed that Mrs. Brown said yes to growing the algae at home and to using acetone at home, and that no more forms are needed for the move home.
+Decision (Vihaan): the approval is settled. No written confirmation will be chased. The follow-up noted in L-135 (ask her for the answer in writing, ask whether the move home needs new or amended forms) is dropped.
+Source: Vihaan, chat 2026-12-09.
+
+**L-137** `decision` (tank run stays at 14 tanks with Nannochloropsis as the main alga; 2026-12-09, evening, exact time not recorded; nothing committed)
+Vihaan decided the tank run keeps 14 tanks and that *Nannochloropsis* is the main target alga. It takes the place the dinoflagellate mix had in the written 14-tank plan. His words: "we can do 14 tanksm ,and have nanno has our main targe".
+Context: the written plan gave 10 of the 14 tanks to the dinoflagellate mix. As far as the project notes show, no dinoflagellate culture is in hand or on order. Claude had suggested 9 tanks earlier the same day; that suggestion is not adopted.
+Not decided yet: how the 14 tanks are split (how many *Thalassiosira* tanks, how many untreated). The procedure documents and draft Amendment 4 are not updated yet.
+Source: Vihaan, chat 2026-12-09.
+
+**L-138** `meeting` `decision` (text to Meghana about dropping the dinoflagellate mix; 2026-12-09, evening, exact time not recorded; her reply not received yet; nothing committed)
+Vihaan texted Meghana Fernandez about what he decided after talking with Ms. Grant today (see L-131). He reported "sent". The text was drafted by Claude in chat; whether he changed the wording before sending: not recorded. The draft said:
+1. Ms. Grant advised against mixing the algae in one tank, because the sensor reads only total chlorophyll and could not tell if a treatment knocked down one species while the other kept growing.
+2. The plan is one species per tank, 14 tanks, with *Nannochloropsis* as the main target and a couple of *Thalassiosira* tanks on the side.
+3. One big batch of algae that every tank is filled from.
+4. Most likely run at home in 4 L tanks, which Mrs. Brown okayed (L-135, L-136).
+It asked whether dropping the mix is okay with her.
+Her reply: not received yet. Her earlier advice was to keep the mix (L-124).
+Source: Vihaan, chat 2026-12-09 ("sent"); text drafted by Claude in chat.
+
+**L-139** `decision` (separate dinoflagellate aeration side test, cultures to be ordered from Carolina; 2026-12-09, evening, exact time not recorded; nothing ordered as of this entry; nothing committed)
+Vihaan decided to run a separate dinoflagellate aeration side test, outside the 14-tank run, and to order the cultures for it from Carolina Biological Supply: *Gymnodinium* sp. (item 153260) and *Amphidinium* sp. (item 153240), $10.55 each on carolina.com that day, both shown in stock, shipping by 2nd day or overnight (shipping cost: not recorded). His words: "bet lets do it. what to order". Nothing was ordered as of this entry.
+This reverses the leaning in L-104 and L-105 (not ordering from Carolina because of the 7 to 10 day doubling figure given on the phone). The reason Claude gave in chat: that figure ruled out seeding 14 tanks in a 19-day window, but a small flask test run later does not need that speed; 30 mL growing in the background for several weeks is enough for six small flasks.
+Planned design as discussed (advice from Claude, accepted by "lets do it"; details may still change): grow the tubes up in f/2 without silicate at room temperature under a lamp on a 12 h timer, no bubbling during grow-up; then six identical flasks of about 250 mL from one batch, three bubbled with air and three not, for 7 to 10 days; report the aerated flasks as a percent of the unaerated ones from the raw sensor reading. *Gymnodinium* is the main target, *Amphidinium* the backup; test both if both grow.
+Literature Claude read that evening (two papers, both on *Amphidinium carterae*):
+- Jiang et al. 2021, Frontiers in Marine Science 8, doi 10.3389/fmars.2021.690764: highest measured growth rate 0.33 per day (model maximum 0.5 per day) in 500 mL flasks with 400 mL culture, f/2 without silicate in artificial seawater, salinity 30.5, 22 C, 110 umol/m2/s, 12:12 light, on a shaker at 190 rpm, 20-day batch.
+- Molina-Miras et al. 2022, Toxins 14(9) 594: maximum 0.495 per day in a 33 L paddlewheel raceway at 21 C with pH held at 8.5; its introduction calls these algae "highly shear-sensitive".
+Claude had first said *Amphidinium* doubles about once a day; that was from memory and was corrected: the papers give about 1.4 to 2.1 days per doubling at best (Claude's conversion from the growth rates). Nothing read covers *Gymnodinium*.
+Not recorded: how the flasks will be read (the sensing head may not fit in a 250 mL flask; pouring each into one cup was suggested, not decided); whether he already has an air pump for this; shipping cost; when the order will be placed.
+Source: Vihaan, chat 2026-12-09; Carolina prices read by Claude on carolina.com in the browser the same evening; the two papers read by Claude the same evening.
+
+**L-140** `supplies` (Carolina decline wording, follow-up draft, carts filled, salt; 2026-12-09, evening, exact times not recorded; nothing ordered, draft not sent as of this entry; nothing committed)
+1. Fills a gap in L-105, which said it was not recorded whether Vihaan sent his decline to Carolina and with what wording. Claude read his Gmail sent mail on 2026-12-09: he did send it, on 2026-12-08 at about 4:07 PM Eastern, as a reply on the Carolina support ticket thread. Full wording: "Hi Adrian, Thank you for the call. Unfortunately, with the algae doubling every 7 to 10 days, it would take too long to grow enough for my project's time frame. I appreciate all your help! Thank you, Vihaan". The sent version said days, not weeks.
+2. After deciding on the side test (L-139), Vihaan asked whether he needs the actual strain and not just the genus, then asked Claude to follow up on that email saying he was mistaken (his words: "fllow up on this email sayin woh im mistaken"). Claude created a Gmail draft reply on the same thread, addressed to Carolina's living technical support. The draft says he was mistaken in his last email, that the plan changed to a smaller flask test later in the project so the 7 to 10 day doubling time works, that he would like to order Gymnodinium (153260) and Amphidinium (153240), and asks whether there is a species or strain name for either culture or a way to order a named one (because on the phone, L-104 answer 2, he had noted "we can order spceifc strains!"). Draft only; not sent as of this entry.
+3. Carts filled by Claude in Vihaan's Chrome that evening at his request. Nothing checked out and nothing ordered as of this entry.
+- Carolina Biological: Amphidinium, Living (153240) x1 and Gymnodinium, Living (153260) x1, $10.55 each, subtotal $21.10, shipping Second Day Air, shipping cost not shown.
+- Chewy: SunGrow refractometer for saltwater aquariums $14.95 (one-time purchase, not Autoship; the page states salt percentage and specific gravity with automatic temperature compensation, range not stated), SunGrow air stones 10-count $4.16, SunGrow airline tubing connectors 40-count $7.99; subtotal $27.10, shown as shipping free. An Aqueon air pump and Penn-Plax airline tubing were added by Claude and then removed after the supply sheet showed two 12 V diaphragm pumps with tubing and a 12 V 2 A adapter already marked Bought.
+4. Vihaan reported he has enough salt for the side test (his words: "i have enough salt"). How much salt, and whether that also covers the tank water: not recorded.
+Not recorded: whether the draft was sent; Carolina's answer; when either cart will be checked out.
+Source: Vihaan, chat 2026-12-09; his Gmail (sent mail and the ticket thread) read by Claude the same evening; carolina.com and chewy.com cart pages read by Claude in the browser the same evening; the Google Sheet "Westhill Algae Lab - Supply List".
+
+**L-141** `supplies` (Chewy order placed, Carolina follow-up sent, Carolina cart still open; 2026-12-09, late evening; nothing has arrived; nothing committed)
+1. Vihaan placed the Chewy order himself. His words: "i ordered the chewy stuff as well". Order 5264637156, placed 2026-12-09 at 10:39 PM Eastern. Items: SunGrow refractometer for saltwater aquariums x1 $14.95; SunGrow air stones, 10 count x1 $4.16; SunGrow airline tubing connectors, 40 count x1 $7.99. Subtotal $27.10, delivery free (a $6.95 shipping charge waived), estimated tax $1.72, order total $28.82. Estimated to arrive in 1 to 3 days. Nothing has arrived yet.
+What they are for: air stones for the tanks and the three aerated flasks of the dinoflagellate side test (L-139); tees from the connector pack to split one air pump three ways; the refractometer for checking salinity (the supply sheet had a $42.68 refractometer as Not bought, with weighing as the fallback).
+2. Vihaan sent the follow-up email to Carolina Biological's living technical support that was drafted in L-140. His word: "sent". Sent 2026-12-09 at 10:46 PM Eastern on the same support ticket thread, beginning "Hi Adrian, I was mistaken in my last email. I've changed my plan to a smaller flask test later in the project, so the 7 to 10 day doubling time works after all. I'd like to order Gymnodinium (". The rest is as drafted in L-140: it asks whether there is a species or strain name for either culture or a way to order a named one. No reply as of this entry.
+3. The Carolina cart (Amphidinium 153240 and Gymnodinium 153260, $21.10 before shipping) is not checked out as of this entry. Plan stated in chat by Claude: order when Adrian answers, or by Friday 2026-12-11 either way.
+Not recorded: Carolina's answer; when the Carolina order will be placed.
+Source: Vihaan, chat 2026-12-09; the Chewy order confirmation email and his sent mail, read by Claude the same night.
+
+**L-142** `supplies` (Thalassiosira culture arrived; 2026-12-09, late evening, exact time not recorded; no jar started as of this entry; nothing committed)
+Vihaan reported that the *Thalassiosira* culture arrived at his home. His words: "the thalassiosita jut came". Per the supply sheet and L-043 (where he reported buying it), this is *Thalassiosira weissflogii*, 16 oz, from Reef Legends, bought together with a silicate solution and f/2 medium. The species name is the seller's listing, not read off the bottle.
+Not recorded: time of delivery, carrier, how long it was in transit or outside, the bottle label text, the culture's colour or condition, whether it has been opened, whether the silicate and f/2 came in the same box.
+Seller information (read by Claude on the Reef Legends product pages the same night, not from the bottle): the seller grows this strain at 1.022 specific gravity; the seller doses 5 mL of Florida Aqua Farms f/2 and 2 mL of its silicate water per gallon of culture water; the silicate page says the silicate is 18%, is required for *Thalassiosira weissflogii*, must be used with f/2, and should not be premixed with f/2; the product page gives no arrival or storage instructions.
+Plan (procedure Stage 3, step 2; not done yet): open it the same day, look at a drop under a microscope and write down what is seen, start one main jar and two backup jars. No jar started as of this entry.
+Source: Vihaan, chat 2026-12-09; Reef Legends product pages (Thalassiosira weissfloggii for culturing; Silicate fertilizer) read by Claude in the browser the same night; `notes/mitigation/PROCEDURES.md` Stage 3.
+
+**L-143** `stock` (Thalassiosira colour reported, with Claude's advice on the fluorometer; 2026-12-09, late evening, exact time not recorded; fills one "not recorded" gap of L-142; nothing committed)
+Vihaan reported the colour of the *Thalassiosira* culture (THA-1) on arrival: brown. His words: "the thalssiosira is brown. would that mess wih the fluroometer?"
+Claude's answer in chat (advice, not a measurement):
+- Brown is the normal colour of a diatom culture. The seller's page has a customer review describing a healthy culture as "a nice golden brown".
+- The sensing head does not read colour. It reads the red glow chlorophyll gives off under its blue LED, and in his in-water check (L-062) green food dye gave no response. Diatoms contain chlorophyll a, so the head should respond. This is textbook knowledge and has not been tested on this head.
+- What does differ between algae is how many counts one microgram of chlorophyll gives, so *Thalassiosira* needs its own calibration slope. The laptop decision tool already requires a slope per alga, and the procedure's second calibration (written for the dinoflagellate mix) would now be done on *Thalassiosira*.
+- Diatoms settle, so the culture or tank must be swirled before a reading.
+- Suggested check, not done: read plain salt water, then a small poured-off sample of the culture, and see that the counts rise.
+Not recorded: any sensor reading of THA-1; whether the bottle has been opened; the bottle label text.
+Source: Vihaan, chat 2026-12-09; `hardware/DEVICE_BRIEF.md` (sensing head row; laptop tool needs a calibration slope per alga); Reef Legends product page read by Claude the same night.
+
+**L-144** `supplies` `stock` (Reef Legends package photos read; correction to Claude's advice in L-142; 2026-12-09, late evening, exact time not recorded; fills gaps listed in L-142 and L-143; nothing committed)
+Vihaan sent seven photos of what arrived from Reef Legends (THA-1). What the photos show, read by Claude:
+- Culture bottle, front label: "reeflegends / Thalassiosira weissfloggii / rlutah.com 16 ounces". The liquid looks dark olive-brown and opaque through the bottle. Cap on; whether it has been opened is not recorded.
+- Culture bottle, side labels, verbatim: "Thalassiosira weissflogii is a large diatom phytoplankton. We recommend growing at 1.020-1.022 salinity or around 30ppt. Use day of arrival for best culture rates. If there is an issue after receiving please reach out to us within 3 days after starting your culture. We aim to harvest and ship healthy phytoplanktons that will thrive for you." and "Our single strain bottles are phytoplankton are bottled and shipped same day. They are packed at peak concentrations and will bloom and flourish faster. Feed 2 ml of fritz F/2 per 1 gallon of culture. Silicate water (water glass) is required to cutlure Thalassiosira. We recommend using our 18% water glass and 2ml per 1 gallon of culture volume."
+- Silicate bottle (white plastic), label pieced together from three photos: "reeflegends / Silicate water for diatom strains 18% / Dose 2ml per 1 gallon of culture volume. White precipitation will occur, at end of week if silicate is at bottom of culture reduce use. / 8 ounces net weight", with a hazard diamond reading health 2, fire 0, reactivity 0.
+- Packing slip: Reef Legends order #6980, dated December 5, 2026. Two items: "Thalassiosira weissfloggii for culturing, 16 ounce" (1 of 1) and "Silicate fertilizer 8 ounce, Silicate water only" (1 of 1). No f/2 is on the slip.
+What this changes in the record:
+- The species name is now read off the bottle (spelled "weissfloggii" there), closing the "bottle label text" gap in L-142 and L-143.
+- L-043 and the supply sheet list an f/2 bottle from Reef Legends; this order did not contain one. His 2026-12-05 email asking for the order listed f/2 (50 mL) from Algae Research Supply instead. Whether that f/2 bottle was ordered or has arrived: not recorded. The f/2 known to be on hand is the kit's 15 mL vial (L-017 planned about 1.9 mL of it used).
+Correction to Claude's advice earlier the same evening (recorded in L-142): Claude said starting the jars could wait until the next day and gave an f/2 dose of 0.66 mL per 500 mL based on the seller's web page (5 mL per gallon of Florida Aqua Farms f/2). The bottle label says to use it the day it arrives and gives 2 mL per gallon for Fritz f/2. Neither brand is the one he has. Claude's revised advice (advice, not done): start it the same night if possible; dose his Algae Research Supply f/2 at that seller's rate of 1 mL per litre (their email of 2026-12-07), so 0.5 mL per 500 mL; silicate 2 mL per gallon, so about 0.26 mL per 500 mL, added after the f/2 and stirred in, not premixed with it.
+Not recorded: whether any jar has been started; salinity of the salt water he will use (the refractometer has not arrived); which f/2 he has in hand besides the kit vial; whether the culture bottle has been opened.
+Source: Vihaan, seven photos in chat 2026-12-09; his sent email of 2026-12-05 and the Algae Research Supply reply of 2026-12-07, read by Claude.
+
+**L-145** `stock` (Medium jar checked before use for THA-1; plan for the night given, not reported done; 2026-12-09, late evening, exact time not recorded; follows L-144; nothing committed)
+Vihaan checked the jar of medium he mixed on 2026-12-05 (L-017: planned as one salt bag and about 1.9 mL of the kit's f/2 in 500 mL of distilled water; stored lid on, cool and dark, L-021) before using it for the *Thalassiosira* (THA-1). Claude's check was: "it should be clear, with no film and no smell". His answer: "1. it is". He also confirmed the f/2 he has is the one that came with the *Nannochloropsis* kit, and described the jar as "f/2 juic thing. dist watter, f./2, salt".
+Plan given by Claude for the same night (advice, not yet reported done): add about 5 drops (0.25 mL) of the Reef Legends silicate to the jar and stir; pour about 150 mL into each of three clean jars; add about 40 mL of culture to each; lids loose, under the lamp; keep the rest of the culture in its bottle as a reserve.
+Claude noted that this medium is at the kit label's f/2 strength (about 4 mL per litre), four times the seller's emailed 1 mL per litre, and that no source has been found saying *Thalassiosira* is fine at that strength.
+Not recorded: how much medium is left in the jar; whether the jars have been started.
+Source: Vihaan, chat 2026-12-09.
+
+**L-146** `stock` (Three Thalassiosira jars started, THA-1; 2026-12-09, late night, exact time not recorded; follows L-145; changes the plan written in L-145; nothing committed)
+Vihaan reported starting the *Thalassiosira* (THA-1) in three jars. His words: "okay i put culuture the silciate and distilled wateer in 3 jars". Claude asked whether "distilled water" meant the medium jar or plain distilled water. His answer: "sorry yeah i meant th juice". That is the medium mixed 2026-12-05 (L-017: one salt bag and about 1.9 mL of the kit's f/2 in 500 mL of distilled water; checked clear in L-145).
+Amounts Claude gave him per jar (the plan; what he actually measured is not recorded):
+- 100 mL of the medium.
+- 0.05 mL of the Reef Legends 18% silicate water, added to each small jar and not to the big medium jar. This was his suggestion, so the rest of the medium stays silicate-free. His words: "if i add the silicate tho, i sont be able to use for anything else".
+- 50 mL of culture. It went in as two additions: he had put in 25 mL per jar ("i already put 25 ml worth"), then Claude advised raising it to 50 mL, and he asked for the spoon measure. Claude's answer: 3 tablespoons plus 1 teaspoon for 50 mL, or 1 tablespoon plus 2 teaspoons for each 25 mL.
+He measured with kitchen spoons and said he has "an actual syringe thign with marking" for the silicate.
+This changes the plan written in L-145 (silicate into the big jar; 150 mL medium and 40 mL culture per jar).
+Not recorded: the amounts actually measured; the syringe size and whether the silicate was measured directly or by dilution; the order things went in; the jar types and where they sit; whether lids are loose and the lamp is on them; how much culture is left in the seller's bottle and how much medium is left in the big jar; the time.
+Source: Vihaan, chat 2026-12-09.
+
+**L-147** `stock` `decision` (Silicate amount confirmed for THA-1; tank layout left open until the dinoflagellates are known; 2026-12-09, late night, exact time not recorded; follows L-146; fills two gaps left in L-146; nothing committed)
+Silicate: Vihaan answered the question left open in L-146. His words: "silcate i measure exactly .05 ml, syringe is a 1 ml syringe". So each of the three *Thalassiosira* jars (THA-1) got 0.05 mL of the Reef Legends 18% silicate water, measured directly with a 1 mL syringe. The syringe's smallest marking: not recorded.
+Tank layout: Claude had proposed 12 *Nannochloropsis* tanks plus 2 *Thalassiosira* tanks (L-137 context) and asked for a yes or no. His answer: "tank layout will be changed with the additions of the dinoflaggleats (if happens)". So the layout is not approved and stays open until it is known whether the dinoflagellates (Carolina *Gymnodinium* and *Amphidinium*, L-139, not ordered yet) will be available. If they are, he intends them to go into the tank layout. L-139 recorded the dinoflagellates as a separate flask side test outside the 14-tank run; this entry records that he may put them in the tanks instead or as well. How many tanks they would take: not recorded.
+Source: Vihaan, chat 2026-12-09.
+
+**L-148** `stock` `setup` (Photo of the three Thalassiosira vessels under the lamp, THA-1; 2026-12-09, late night, exact time not recorded; follows L-147; fills gaps left in L-146; nothing committed)
+Vihaan sent a photo of the three *Thalassiosira* vessels (THA-1) set up under the lamp. What the photo shows, read by Claude:
+- Three glass vessels in a row on a white surface, each holding a clear golden-brown liquid with no visible cloudiness or sediment: two short wide jars with metal lids (one gold lid, one black lid) and one taller glass bottle with a black cap. The left jar looks slightly more amber than the other two; this may be the lighting.
+- A yellow sticky note on the table in front of each vessel, all three reading the same: "100 mL "juice" / .05 mL silicate / 50 mL Thalass." and the date "12/9/26". This is his own record of the amounts per vessel, matching the plan in L-146.
+- The LED spotlight lamp is switched on and aimed down at the vessels from close above. Two or three empty capped glass bottles stand behind them. The *Nannochloropsis* bottles (NAN-1) are not visible in the photo.
+Not recorded: lamp distance and the light level at the vessels; whether the lids are loose or screwed down; whether the lamp is back on the 6 AM to 6 PM timer (the photo was taken at night with the lamp on); where the seller's bottle with the remaining culture is; the time.
+Source: Vihaan, photo in chat 2026-12-09.
+
+**L-149** `stock` `setup` (Four follow-up steps for the Thalassiosira vessels reported done, THA-1; 2026-12-09, late night, exact time not recorded; follows L-148; fills gaps left in L-148; nothing committed)
+After the photo in L-148, Claude listed four things to do for the three *Thalassiosira* vessels (THA-1):
+1. Lids resting on, not screwed down, including the tall bottle's cap.
+2. Check the light at the vessels with the phone light app and aim for 2,000 to 3,000 lux, backing the lamp off if much higher.
+3. Put the lamp back on the 6 AM to 6 PM timer.
+4. Write A, B and C on the vessels themselves.
+Claude also asked him to check that the *Nannochloropsis* bottles (NAN-1) are still in the lamp's beam.
+Vihaan's reply: "ogeh done". He did not itemise the four, so which steps were done and how is as reported in that one line.
+Not recorded: the lux reading at the vessels; which vessel got which letter; where NAN-1 sits now; where the seller's bottle with the remaining culture is; the time.
+Plan from here: swirl each vessel once a day and report how they look on 2026-12-10.
+Source: Vihaan, chat 2026-12-09.

@@ -262,6 +262,33 @@ Fluorometer gain (`AUTO_GAIN`, added 2026-10-24; compiled, not yet run on the bo
   should be about 23.1. If it is not, put the measured ratio in `GAIN_X` in the sketch. Send `gain auto`
   when done.
 
+### Clock module: DS3231 (added 2026-12-09)
+
+A DS3231 module with a CR2032 coin cell keeps the date through a power cut, so `date` does not have to
+be typed after every restart when there is no Wi-Fi. `USE_DS3231` is 1 by default and needs no library.
+If no module answers, the boot log says so and everything works as before.
+
+| DS3231 pin | ESP32 pin |
+|---|---|
+| VCC | **3V3** (not 5 V, not VIN) |
+| GND | GND |
+| SDA | GPIO 21 (shared with the TSL2591) |
+| SCL | GPIO 22 (shared with the TSL2591) |
+| SQW, 32K | not connected |
+
+- **First use:** boot, then send `date yyyy-mm-dd hh:mm` once. The reply says "saved to the DS3231 clock
+  module". From then on every boot prints `clock set from the DS3231 clock module: <date> <time>`.
+- **`rtc`** prints the module's time and how many seconds the board's clock differs from it.
+  `status` shows `rtc: DS3231 clock module found; it keeps the date through a power cut`.
+- **When it is not trusted:** a new module, or one whose coin cell went flat, has its "oscillator
+  stopped" flag set. The board then prints `ds3231: clock module found, but its time was never set, or
+  its coin cell went flat` and uses the last saved time with the usual warning, until `date` is sent.
+- **What sets it:** only `date`. Time from Wi-Fi (NTP) sets the board's clock but is not copied to the
+  module. The module holds UTC; the board converts to local time, so daylight saving needs nothing.
+- **Why 3V3:** the module's pull-up resistors go to its VCC, and ESP32 pins are not 5 V tolerant. This
+  style of board also has a charging circuit meant for a rechargeable cell.
+- **Not run on a board yet** (compiled only, 2026-12-09).
+
 ### Two relay outputs: air valve and dosing pump (added 2026-12-08)
 
 **Compiled (2026-12-08, with the safety pass below); not run on a board yet.** Checked on the PC only
@@ -645,4 +672,8 @@ flags (`USE_TSL2591`) 426,418 bytes flash (32%), 26,376 bytes RAM; no sensors (`
 (28%), 24,840 bytes RAM; Wi-Fi + DS18B20 + EZO-EC + pH + LCD + TSL2591 **1,203,392 bytes (91%)**, 56,152 bytes
 RAM. The full build leaves about 107 KB of the default 1.3 MB program space. The last two builds were made
 from a copy of the sketch with only the flag lines changed.
+With the DS3231 clock (2026-12-09, esp32 core 3.3.12, arduino-cli): the file's own flags (`USE_TSL2591`,
+`USE_DS3231`) 429,314 bytes flash (32%), 26,376 bytes RAM, so the clock costs about 2.9 KB; `USE_DS3231 0`
+426,478 bytes; no sensors (`USE_TSL2591 0`) 377,670 bytes, the same as before the clock was added;
+DS18B20 + clock without the TSL2591 427,190 bytes. The Wi-Fi + all-sensors build was not rebuilt.
 The model tables take about 37 KB of flash.

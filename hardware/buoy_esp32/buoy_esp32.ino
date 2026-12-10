@@ -48,7 +48,9 @@
           (`blank`, `chlk`) is missing, or if the clock is not trustworthy (send `date` first).
       tank on|off   `tank` alone shows it.     take   (tank mode only)
       read     one sample line, not stored (use it to check the head before `take`)
-      date <yyyy-mm-dd> <hh:mm>   set the clock (no Wi-Fi)
+      date <yyyy-mm-dd> <hh:mm>   set the clock (no Wi-Fi). With a DS3231 clock module (USE_DS3231 1, I2C
+               0x68, VCC on 3V3) the date is also saved to the module, and every boot reads it back, so a
+               power cut no longer needs `date`.     rtc   shows the module's time next to the board's
       blank    fluorometer: plain seawater = zero chl      chlk <k>   ug/L per count (sonde-equivalent)
       gain auto      TSL2591 gain chosen each sample from the LED-off light (AUTO_GAIN 1, the default)
       gain l|m|h|x   lock one gain (saved). fl is always in gain-x counts; `gain` alone shows the gain
@@ -133,13 +135,17 @@ enum Notify { N_SILENT = 0, N_SERIAL = 1, N_PUSH = 2 };   // bulletins: restore 
 #ifndef USE_LCD
 #define USE_LCD 0       // 16x2 character LCD with an I2C backpack (PCF8574), on SDA/SCL. No library
 #endif
+#ifndef USE_DS3231
+#define USE_DS3231 1    // DS3231 clock module with a coin cell, I2C 0x68, on SDA/SCL: keeps the date through a
+#endif                  // power cut. Wire only, no library. A missing module is reported; the board works without it
 #define SENSOR_MODE (USE_DS18B20 || USE_TSL2591 || USE_EZO_EC || USE_PH)
+#define RTC_ON (USE_DS3231 && SENSOR_MODE)   // the clock is only used when the board samples
 
 #if USE_DS18B20
 #include <OneWire.h>
 #include <DallasTemperature.h>
 #endif
-#if USE_TSL2591 || USE_EZO_EC || USE_LCD
+#if USE_TSL2591 || USE_EZO_EC || USE_LCD || RTC_ON
 #include <Wire.h>
 #endif
 #if USE_TSL2591
@@ -198,6 +204,8 @@ bool dryTyped = true;            // typed days and `demo` leave the relays off u
 uint16_t minReadings = MIN_READINGS;   // chl readings a day needs to be stored: `minread <n>` (NVS "minread")
 int dayReadings = -1;            // readings behind the day being scored; -1 = a typed or demo day
 bool clockRestored = false;      // the clock came from the last saved time after a restart: it may be late
+bool rtcFound = false;           // a DS3231 clock module answered at 0x68 (USE_DS3231)
+bool rtcTimeOk = false;          // and its time is trusted: set by `date`, oscillator never stopped since
 // ---- tank mode added 2026-12-08: a head carried between bench tanks; one `take` is the day's value
 bool tankMode = false;           // `tank on|off` (NVS "tank"); off = the buoy samples by itself, as before
 const int TAKE_READS = 5;        // quick reads that one `take` averages (a few seconds in all)
@@ -767,6 +775,87 @@ int32_t localDate() {
   return (t.tm_year + 1900) * 10000 + (t.tm_mon + 1) * 100 + t.tm_mday;
 }
 
+#if RTC_ON
+/* DS3231 clock module (added 2026-12-09). A coin cell keeps it running while the board has no power, so
+   the date survives a power cut and does not have to be typed again (no Wi-Fi on the bench).
+   - It holds UTC, in 24-hour form. Only `date` sets it; at boot the board's clock is set FROM it.
+   - Its time is trusted only if the module's "oscillator stopped" flag is clear. That flag is set on a new
+     module and whenever the coin cell went flat, and `date` clears it. An untrusted module is ignored and
+     the board falls back to the last saved time, with the same warning as before.
+   - Power it from 3V3, not 5 V (SDA/SCL pull-ups must not go to 5 V on an ESP32).                      */
+const uint8_t RTC_ADDR = 0x68;
+static uint8_t bcd2bin(uint8_t v) { return (uint8_t)((v >> 4) * 10 + (v & 0x0F)); }
+static uint8_t bin2bcd(int v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }
+static bool bcdOk(uint8_t v) { return (v & 0x0F) <= 9 && (v >> 4) <= 9; }
+
+static bool rtcReg(uint8_t reg, uint8_t *out, uint8_t n) {
+  Wire.beginTransmission(RTC_ADDR);
+  Wire.write(reg);
+  if (Wire.endTransmission() != 0) return false;
+  if (Wire.requestFrom((int)RTC_ADDR, (int)n) != n) return false;
+  for (uint8_t i = 0; i < n; i++) out[i] = (uint8_t)Wire.read();
+  return true;
+}
+
+static bool rtcPut(uint8_t reg, uint8_t v) {
+  Wire.beginTransmission(RTC_ADDR);
+  Wire.write(reg);
+  Wire.write(v);
+  return Wire.endTransmission() == 0;
+}
+
+static int64_t daysFromCivil(int y, int m, int d) {   // days since 1970-01-01 (proleptic Gregorian)
+  y -= m <= 2;
+  const int era = (y >= 0 ? y : y - 399) / 400;
+  const int yoe = y - era * 400;
+  const int doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
+  const int doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+  return (int64_t)era * 146097 + doe - 719468;
+}
+
+// false = no answer, the oscillator stopped at some point (new module, flat cell), or a time that makes no sense
+bool rtcRead(time_t &out, const char *&why) {
+  uint8_t st = 0, r[7] = {0};
+  if (!rtcReg(0x0F, &st, 1) || !rtcReg(0x00, r, 7)) { why = "it did not answer on I2C"; return false; }
+  if (st & 0x80) { why = "its time was never set, or its coin cell went flat"; return false; }
+  const uint8_t sec = r[0] & 0x7F, mnt = r[1] & 0x7F, day = r[4] & 0x3F, mon = r[5] & 0x1F, yr = r[6];
+  const uint8_t hr = (r[2] & 0x40) ? (r[2] & 0x1F) : (r[2] & 0x3F);
+  if (!bcdOk(sec) || !bcdOk(mnt) || !bcdOk(hr) || !bcdOk(day) || !bcdOk(mon) || !bcdOk(yr)) { why = "its time makes no sense"; return false; }
+  int hh = bcd2bin(hr);
+  if (r[2] & 0x40) hh = hh % 12 + ((r[2] & 0x20) ? 12 : 0);   // 12-hour form (we always write 24-hour)
+  const int ss = bcd2bin(sec), mi = bcd2bin(mnt), dd = bcd2bin(day), mo = bcd2bin(mon), yy = 2000 + bcd2bin(yr);
+  if (ss > 59 || mi > 59 || hh > 23 || dd < 1 || dd > 31 || mo < 1 || mo > 12 || yy < 2024) { why = "its time makes no sense"; return false; }
+  out = (time_t)(daysFromCivil(yy, mo, dd) * 86400LL + hh * 3600L + mi * 60L + ss);
+  return true;
+}
+
+// Sets the module to epoch e (UTC), clears the "oscillator stopped" flag, and reads it back to be sure.
+bool rtcWrite(time_t e) {
+  struct tm t;
+  gmtime_r(&e, &t);
+  if (t.tm_year + 1900 < 2024 || t.tm_year + 1900 > 2099) return false;
+  Wire.beginTransmission(RTC_ADDR);
+  Wire.write((uint8_t)0x00);
+  Wire.write(bin2bcd(t.tm_sec > 59 ? 59 : t.tm_sec));
+  Wire.write(bin2bcd(t.tm_min));
+  Wire.write(bin2bcd(t.tm_hour));               // bit 6 clear = 24-hour form
+  Wire.write((uint8_t)(t.tm_wday + 1));
+  Wire.write(bin2bcd(t.tm_mday));
+  Wire.write(bin2bcd(t.tm_mon + 1));
+  Wire.write(bin2bcd((t.tm_year + 1900) % 100));
+  if (Wire.endTransmission() != 0) return false;
+  uint8_t ctl = 0, st = 0;
+  if (!rtcReg(0x0E, &ctl, 1) || !rtcReg(0x0F, &st, 1)) return false;
+  if ((ctl & 0x80) && !rtcPut(0x0E, ctl & 0x7F)) return false;   // keep the oscillator running on the coin cell
+  if (!rtcPut(0x0F, st & 0x7F)) return false;                    // clear "oscillator stopped": the time is good from here
+  time_t back = 0;
+  const char *why = "";
+  if (!rtcRead(back, why)) return false;
+  const long diff = (long)(back - e);
+  return diff >= -2 && diff <= 2;
+}
+#endif
+
 void setClock(int32_t d, int hh, int mm) {
   struct tm t = {};
   t.tm_year = d / 10000 - 1900; t.tm_mon = d / 100 % 100 - 1; t.tm_mday = d % 100;
@@ -776,6 +865,10 @@ void setClock(int32_t d, int hh, int mm) {
   settimeofday(&tv, NULL);
   prefs.putLong64("clock", (int64_t)e);
   clockRestored = false;
+#if RTC_ON
+  rtcTimeOk = rtcWrite(e);       // false: no module, or it did not take the time
+  if (rtcTimeOk) rtcFound = true;
+#endif
 }
 
 void restoreState();             // defined with the demo code below
@@ -1207,6 +1300,10 @@ void printStatus() {
   Serial.printf(" chl_readings=%u/%u rejected=%u  clock=%s\n", acc.nChl, minReadings, acc.nBad, clockOk() ? "set" : "NOT SET");
   if (clockRestored) Serial.println("  WARNING: the clock was restored from the last saved time after a restart, so it is late by "
                                     "however long the board was off. Send `date yyyy-mm-dd hh:mm`.");
+#if RTC_ON
+  Serial.printf("rtc: DS3231 clock module %s\n", !rtcFound ? "not found (the date must be typed after a power cut)"
+                : rtcTimeOk ? "found; it keeps the date through a power cut" : "found but NOT SET: send `date yyyy-mm-dd hh:mm` once");
+#endif
   printTank();
 #endif
 #if USE_WIFI
@@ -1227,7 +1324,7 @@ void printHelp() {
   Serial.println("        polarity low|high   pin level that means relay ON (saved)     relaytest   clicks each relay 1 s");
   Serial.println("        minread <1-96>   chl readings a day needs (default 48 = training; bench tanks 1)");
 #if SENSOR_MODE
-  Serial.println("sensor: read  date <yyyy-mm-dd> <hh:mm>  blank  chlk <k>  gain [auto|l|m|h|x]  cal686  cal918  cal  calclear");
+  Serial.println("sensor: read  date <yyyy-mm-dd> <hh:mm>  rtc  blank  chlk <k>  gain [auto|l|m|h|x]  cal686  cal918  cal  calclear");
   Serial.println("tank:   tank on|off   bench tanks: no automatic readings, no midnight close (saved; default off = buoy)");
   Serial.printf("        take   tank mode: read now (%d quick reads), store the mean as TODAY's value, step the loop. Once a day, no redo\n", TAKE_READS);
 #endif
@@ -1538,6 +1635,27 @@ void handleLine(char *line) {
     if (!d || !timeOk) { Serial.println("ERR date <yyyy-mm-dd> <hh:mm>; the clock was not changed"); return; }
     setClock(d, hh, mm);
     Serial.print("clock set to "); printDate(localDate()); Serial.printf(" %02d:%02d\n", hh, mm);
+#if RTC_ON
+    Serial.println(rtcTimeOk ? "  saved to the DS3231 clock module: the date now survives a power cut"
+                   : rtcFound ? "  WARNING: the DS3231 clock module did not take the time (check its wires and coin cell). "
+                                "The date must be typed again after a power cut."
+                   : "  no DS3231 clock module answered, so the date must be typed again after a power cut");
+#endif
+    return;
+  }
+  if (!strcmp(a, "rtc")) {
+#if RTC_ON
+    time_t rt = 0;
+    const char *why = "";
+    if (rtcRead(rt, why)) {
+      struct tm t;
+      localtime_r(&rt, &t);
+      Serial.printf("rtc: the DS3231 says %04d-%02d-%02d %02d:%02d:%02d (local); the board's clock differs by %ld s\n",
+                    t.tm_year + 1900, t.tm_mon + 1, t.tm_mday, t.tm_hour, t.tm_min, t.tm_sec, (long)(time(NULL) - rt));
+    } else Serial.printf("rtc: no usable time from the DS3231: %s. Send `date yyyy-mm-dd hh:mm` to set it.\n", why);
+#else
+    Serial.println("rtc: USE_DS3231 is 0");
+#endif
     return;
   }
   if (!strcmp(a, "blank")) {
@@ -1623,6 +1741,9 @@ void setup() {
   if (outMode != 'A' && outMode != 'P' && outMode != 'B') outMode = 'O';
   hist_clear(&hist);
   clearAcc(0);
+#if USE_TSL2591 || USE_EZO_EC || USE_LCD || RTC_ON
+  Wire.begin(PIN_SDA, PIN_SCL);    // before the clock is restored: the DS3231 is read first
+#endif
 #if SENSOR_MODE
   if (prefs.getBytesLength("hist") == sizeof(hist)) prefs.getBytes("hist", &hist, sizeof(hist));
   if (hist.n < 0 || hist.n > HIST_MAX) hist_clear(&hist);
@@ -1630,6 +1751,23 @@ void setup() {
   tankMode = prefs.getBool("tank", false);         // default off: the buoy behaviour
   takeDate = prefs.getInt("takeday", 0);
   if (tankMode) clearAcc(0);                       // tank mode keeps no partial sums
+#if RTC_ON
+  {
+    time_t rt = 0;
+    const char *why = "";
+    Wire.beginTransmission(RTC_ADDR);
+    rtcFound = Wire.endTransmission() == 0;
+    if (rtcFound && rtcRead(rt, why)) {
+      struct timeval tv; tv.tv_sec = rt; tv.tv_usec = 0; settimeofday(&tv, NULL);
+      rtcTimeOk = true;
+      struct tm t;
+      localtime_r(&rt, &t);
+      Serial.print("clock set from the DS3231 clock module: "); printDate(localDate()); Serial.printf(" %02d:%02d\n", t.tm_hour, t.tm_min);
+    } else if (rtcFound) Serial.printf("ds3231: clock module found, but %s. Send `date yyyy-mm-dd hh:mm` once; after that it keeps the date through a power cut.\n", why);
+    else Serial.println("ds3231: no clock module at 0x68 (VCC to 3V3, GND, SDA 21, SCL 22). The board works without it, "
+                        "but the date must be typed after a power cut.");
+  }
+#endif
   int64_t saved = prefs.getLong64("clock", 0);
   if (saved > 1600000000 && !clockOk()) {
     struct timeval tv; tv.tv_sec = (time_t)saved; tv.tv_usec = 0; settimeofday(&tv, NULL);
@@ -1643,9 +1781,6 @@ void setup() {
 #endif
 #if USE_DS18B20
   ds.begin();
-#endif
-#if USE_TSL2591 || USE_EZO_EC || USE_LCD
-  Wire.begin(PIN_SDA, PIN_SCL);
 #endif
 #if USE_LCD
   if (lcdBegin()) Serial.printf("lcd: found at 0x%02X\n", lcdAddr);

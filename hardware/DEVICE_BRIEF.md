@@ -54,6 +54,22 @@ Google Doc "Device Parts List (order 2026-12-08)" (id `16dlDXVo5FRkFiQj4jvxUv6eF
 which splits the dosing set into nine items (estimates from `notes/mitigation/MATERIALS_LIST.md`;
 only the Adafruit pump price was checked that day) and lists things to check before buying.
 
+**Ordered 2026-12-09** (order confirmation emails read that day; this replaces "nothing is ordered"
+above). The bench run doses straight into the tank, so the circulation pump, flow switch, float switch,
+tee, jug and the 8-channel relay board were not bought.
+
+| Seller | What | Parts | Paid (shipping and tax in) |
+|---|---|---|---|
+| Adafruit | 3 dosing pumps (1150), 1 spare pump tube (3659), 1N4001 diodes 10-pack (755) | $79.85 | $92.48 |
+| Electric Solenoid Valves | 1 air valve RSC-2-12VDC (5.5 W coil on the product page, so about 0.46 A at 12 V) | $18.25 | $24.20 |
+| ProtoSupplies | 1 two-channel relay RLY-2, 1 barrel jack to screw terminals (5-pack) | $5.08 | $13.03 |
+| US Plastic | 1 check valve 64046 (1/8 in barbs) | $1.20 | $9.77 |
+| | **Total** | **$104.38** | **$139.48** |
+
+The air valve was marked shipped the same day. Nothing has arrived. Still to buy at a hardware store:
+two 1/4 in male NPT x 3/16 in hose barbs and thread tape. Returns need unused parts (Adafruit:
+unopened), so test that the valve passes 2.4 L/min of air before its leads are cut or wired.
+
 The live list is the Google Sheet "Westhill Algae Lab - Supply List"
 (id `1tb2EYjCVKs7Y4btQuE4JYmLMr_37Sv5ddqhl0Lv93mI`). Shipping time, not build time, is the slow step.
 
@@ -321,6 +337,29 @@ plain words and the event rows to add (`FORECAST`, `START`, `ON`, `PULSE`, `SKIP
    printed was done, and the same `--chlk`, `--inputs` and `--sal` every day. A new calibration
    slope in the middle of the run would change what it says about earlier days.
 7. Is `take` with no redo acceptable, or should a redo exist, and what should it do?
+
+## 6c. Clock module, DS3231 (2026-12-09)
+
+Vihaan found two DS3231 clock modules in his parts box (L-133; blue board, CR2032 coin cell). The
+firmware now uses one, so the date no longer has to be typed after a power cut on the bench (no Wi-Fi).
+
+- **Flag:** `USE_DS3231`, default 1. No library (Wire only), I2C address 0x68, on the same SDA 21 /
+  SCL 22 wires as the light sensor. A missing module is reported at boot and the board works as before.
+- **Wiring:** VCC to the ESP32's **3V3** pin (not 5 V or VIN), GND to GND, SDA to GPIO 21, SCL to
+  GPIO 22. The 32K and SQW pins stay empty. At 5 V the module's pull-ups would put 5 V on the ESP32's
+  data pins, and its charging circuit would try to charge the CR2032 (Claude's note on this style of
+  board; not checked on his).
+- **How it works:** `date yyyy-mm-dd hh:mm` sets the board's clock and saves it to the module. Every
+  boot reads the module first and sets the board's clock from it. The module's time is trusted only
+  if its "oscillator stopped" flag is clear; a new module or a flat coin cell sets that flag, and the
+  board then says so and falls back to the old behaviour (last saved time, with the warning) until
+  `date` is sent once.
+- **Commands:** `rtc` prints the module's time next to the board's. `status` has an `rtc:` line.
+- **Not done:** Wi-Fi time (NTP) is not copied to the module; only `date` sets it. The module holds
+  UTC, so daylight saving needs nothing.
+- **State:** compiled for the ESP32 on 2026-12-09. **Not run on a board, and no module is wired.**
+  First check when it is wired: boot (expect "found, but its time was never set"), send `date`, then
+  `rtc`, unplug USB for a minute, plug in again and confirm the boot line "clock set from the DS3231".
 
 ## 7. Calibration, in one paragraph
 
