@@ -810,7 +810,7 @@ it does not cause blooms.
 
 ## Where the evidence lives
 
-Parent repo: README.md Findings, notes/KEY_NUMBERS.md, notes/BENCHMARKS.md (incl.
+Parent repo: notes/LIS_FINDINGS_ARCHIVE.md Findings (the README before 2026-12-10), notes/KEY_NUMBERS.md, notes/BENCHMARKS.md (incl.
 operational-products table), src/models/decision_value.py + figures/model/fig_decision_value.png,
 src/models/lr_geometry.py + figures/model/fig_lr_geometry.png + data/lr_geometry_*.csv (Phase 9 geometry),
 src/models/experiments/cliff_satellite_check.py + figures/model/fig_cliff_satellite.png,
@@ -1198,3 +1198,9 @@ changed.
   - Cultures: Carolina *Gymnodinium* sp. (153260, main) and *Amphidinium* sp. (153240, backup); the supplier does not identify them below genus (L-102). A question about a species or strain name was sent to the supplier (L-141). Not ordered yet.
   - Limits to state: no forecast and no device are involved; the species is unknown, so published numbers for *Amphidinium carterae* (0.33 to 0.5 per day, Jiang et al. 2021 and Molina-Miras et al. 2022) may not apply; one of those papers shook its flasks at 190 rpm for 20 days and the cells still grew, so air may show nothing in *Amphidinium*; the supplier gave a doubling time of 7 to 10 days (L-104); how the flasks will be read with the tank sensing head is not decided.
   - Results: none.
+
+**2026-12-10 (no experiment has started; no bench data exist).** Details and sources are in `LOGBOOK.md` L-147 to L-156.
+- *Stock cultures.* The three *Thalassiosira* jars were swirled; the cells had settled and mixed back evenly (L-150, L-151). The two *Nannochloropsis* bottles looked greener each day and were fed for the first time (L-153). No counts or sensor readings were taken.
+- *Light for the dinoflagellate side test.* Target at the flask is about 110 µmol/m²/s, which is about 6,400 lux for a 3000K LED (factor 0.0171 µmol/m²/s per lux). The stock lamp gave about 2,280 lux (L-087). Two clamp lamps and bright white 1600-lumen LED bulbs were bought (L-155, L-156). Not recorded: the bulbs' colour temperature. Not measured yet: lux at the flask with the new lamps.
+- *Tank layout.* Still open. Vihaan's answer (L-147) is that it will change if the dinoflagellates are added.
+- *Documents.* The repository README was rewritten for outside readers, a `hardware/README.md` was added, and the Narragansett repository's README was rewritten. The old README is kept as `notes/LIS_FINDINGS_ARCHIVE.md`. No result changed.

@@ -8,7 +8,7 @@
 > 34 features (now 35), the aeration framework (pending rerun), and "sends email alerts"
 > (no email code exists). It also predates the entire current thesis: the precision
 > ceiling, the 13 rejected attempts, the sampling-cadence mechanism, and the POD/FAR/CSI
-> vocabulary. A rewrite, not an edit. Use README.md `## Findings` as the current framing.
+> vocabulary. A rewrite, not an edit. Use the `## Findings` section of `notes/LIS_FINDINGS_ARCHIVE.md` (the README before 2026-12-10) as the current framing.
 
 # Spatiotemporal Prediction of Harmful Algal Blooms in Long Island Sound
 # Using Machine Learning and NASA MODIS Satellite Data
