@@ -1,4 +1,5 @@
 - [x] P1 | Dinoflagellate transfer: 10 mL of each tube into 200 mL fresh medium in boiled jars, keep the rest in the tubes as backup | due 2026-12-18
+- [ ] P1 | Move the dinoflagellate jars (AMP-1, GYM-1) to about 6,400 lux; read the meter at each jar and check the spot is not warm | due 2026-12-21
 - [ ] P2 | Dinoflagellate jars (AMP-1, GYM-1): look for colour after a week and tell Claude | due 2026-12-25
 - [ ] P1 | Find a spectrophotometer that reads 630-750 nm for the calibration
 - [ ] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
