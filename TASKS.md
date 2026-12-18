@@ -15,5 +15,7 @@
 - [ ] P2 | When parts arrive: test the air valve passes 2.4 L/min and measure the pump tube against the check valve
 - [x] P2 | Decide: weaker peroxide stock (0.01%) so the pump runs about 19 s, not 2 s
 - [ ] P2 | Buy 2 unopened bottles of plain 3% hydrogen peroxide (check the expiry date)
-- [ ] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
+- [x] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
+- [ ] P2 | Power bank test: run the board from the power bank for 24 hours and see if it is still on
+- [ ] P2 | Wire the temperature probe and the pH board to the ESP32
 - [ ] P2 | Tank layout: on hold until the dinoflagellates show whether they grow fast enough
