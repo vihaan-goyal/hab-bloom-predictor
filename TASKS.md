@@ -10,7 +10,7 @@
 - [ ] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
 - [ ] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
-- [ ] P2 | Wire the DS3231 clock module, upload the firmware, set the date, check it keeps time unplugged
+- [x] P2 | Wire the DS3231 clock module, upload the firmware, set the date, check it keeps time unplugged
 - [ ] P2 | When parts arrive: test the air valve passes 2.4 L/min and measure the pump tube against the check valve
 - [ ] P2 | Decide: weaker peroxide stock (0.01%) so the pump runs about 19 s, not 2 s
 - [ ] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
