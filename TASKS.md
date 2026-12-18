@@ -2,7 +2,7 @@
 - [ ] P2 | Dinoflagellate jars (AMP-1, GYM-1): look for colour after a week and tell Claude | due 2026-12-25
 - [ ] P1 | Find a spectrophotometer that reads 630-750 nm for the calibration
 - [ ] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
-- [ ] P1 | Look at the school's old spectrophotometer: does it turn on, model, wavelength range, cuvettes
+- [ ] P1 | School spectrophotometer (teacher finds it Monday): check it turns on, model, wavelength range 630-750 nm, cuvettes | due 2026-12-21
 - [ ] P2 | Tell Claude when the US Plastic barb fittings arrive, then air-test the valve | due 2026-12-27
 - [ ] P2 | Tell Claude when the 12 V 2 A adapter and the US Plastic check valve arrive
 - [ ] P2 | Buy a roll of white PTFE thread tape
