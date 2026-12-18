@@ -18,5 +18,6 @@
 - [x] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
 - [ ] P2 | Power bank test: run the board from the power bank for 24 hours and see if it is still on
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
-- [ ] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
+- [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
+- [ ] P2 | Redo the pH calibration with the two buffers before the tanks start
 - [ ] P2 | Tank layout: on hold until the dinoflagellates show whether they grow fast enough
