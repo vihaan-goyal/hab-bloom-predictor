@@ -1,0 +1,14 @@
+- [ ] P1 | Dinoflagellate transfer: 10 mL of each tube into 200 mL fresh medium in boiled jars, keep the rest in the tubes as backup | due 2026-12-18
+- [ ] P1 | Find a spectrophotometer that reads 630-750 nm for the calibration
+- [ ] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
+- [ ] P1 | Look at the school's old spectrophotometer: does it turn on, model, wavelength range, cuvettes
+- [ ] P2 | Tell Claude when the US Plastic barb fittings arrive, then air-test the valve | due 2026-12-27
+- [ ] P2 | Tell Claude when the 12 V 2 A adapter and the US Plastic check valve arrive
+- [ ] P2 | Buy a roll of white PTFE thread tape
+- [ ] P2 | Measure the new tub's rim width and outside lip height
+- [ ] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
+- [ ] P2 | Wire the DS3231 clock module, upload the firmware, set the date, check it keeps time unplugged
+- [ ] P2 | When parts arrive: test the air valve passes 2.4 L/min and measure the pump tube against the check valve
+- [ ] P2 | Decide: weaker peroxide stock (0.01%) so the pump runs about 19 s, not 2 s
+- [ ] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
+- [ ] P2 | Tank layout: on hold until the dinoflagellates show whether they grow fast enough
