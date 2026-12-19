@@ -16,7 +16,8 @@
 - [x] P2 | Decide: weaker peroxide stock (0.01%) so the pump runs about 19 s, not 2 s
 - [ ] P2 | Buy 2 unopened bottles of plain 3% hydrogen peroxide (check the expiry date)
 - [x] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
-- [ ] P2 | Power bank test: run the board from the power bank for 24 hours and see if it is still on
+- [x] P2 | Power bank test: run the board from the power bank for 24 hours and see if it is still on
+- [ ] P2 | Buy the battery pack: a 4 x AA holder with a switch and 4 rechargeable NiMH AA cells
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
 - [ ] P2 | Redo the pH calibration with the two buffers before the tanks start
