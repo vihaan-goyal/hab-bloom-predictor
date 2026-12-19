@@ -20,7 +20,8 @@
 - [x] P2 | Power bank test: run the board from the power bank for 24 hours and see if it is still on
 - [x] P2 | Check out the Adafruit cart: 4 x AA holder with a switch, 5 V step-down converter, push buttons
 - [ ] P2 | Tell Claude when the Adafruit order (battery holder, converter, buttons; ordered 12-19) arrives
-- [ ] P2 | Get 8 rechargeable NiMH AA cells and a charger (asking a friend first)
+- [x] P2 | Get 8 rechargeable NiMH AA cells
+- [ ] P2 | Get a charger for NiMH AA cells, then charge all 8 fully before use (check the black cell with the torn wrap for bare metal first)
 - [ ] P2 | Pick a small bottle with a cap for the dosing stock
 - [ ] P2 | Decide the air pump for the automatic tank (none is bought for it; it needs 2.4 L/min)
 - [ ] P2 | Upload the firmware with the new sleep setting, send sleep on, and check the board sleeps and wakes
