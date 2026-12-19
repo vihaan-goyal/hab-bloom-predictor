@@ -20,5 +20,5 @@
 - [ ] P2 | Buy the battery pack: a 4 x AA holder with a switch and 4 rechargeable NiMH AA cells
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
-- [ ] P2 | Redo the pH calibration with the two buffers before the tanks start
+- [ ] P2 | Redo the pH calibration with the two buffers before the tanks start, with the board running on the battery pack and not on USB
 - [ ] P2 | Tank layout: on hold until the dinoflagellates show whether they grow fast enough
