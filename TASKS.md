@@ -17,7 +17,10 @@
 - [ ] P2 | Buy 2 unopened bottles of plain 3% hydrogen peroxide (check the expiry date)
 - [x] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
 - [x] P2 | Power bank test: run the board from the power bank for 24 hours and see if it is still on
-- [ ] P2 | Buy the battery pack: a 4 x AA holder with a switch, 8 rechargeable NiMH AA cells and a charger
+- [ ] P2 | Check out the Adafruit cart: 4 x AA holder with a switch, 5 V step-down converter, push buttons
+- [ ] P2 | Get 8 rechargeable NiMH AA cells and a charger (asking a friend first)
+- [ ] P2 | Pick a small bottle with a cap for the dosing stock
+- [ ] P2 | Decide the air pump for the automatic tank (none is bought for it; it needs 2.4 L/min)
 - [ ] P2 | Upload the firmware with the new sleep setting, send sleep on, and check the board sleeps and wakes
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
