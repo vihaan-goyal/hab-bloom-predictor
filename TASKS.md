@@ -32,7 +32,7 @@
 - [ ] P2 | Pick a small bottle with a cap for the dosing stock
 - [ ] P2 | Decide the air pump for the automatic tank (none is bought for it; it needs 2.4 L/min)
 - [ ] P2 | Sleep test: send sleep on again (it is off for bench work), then check the board sleeps and wakes for a reading by itself
-- [ ] P2 | After the sleep test: upload the firmware with the 4 pm dose and button code, send status, and do not set day0 yet
+- [x] P2 | Upload the firmware with the 4 pm dose and button code and send status (day0 is not set yet)
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
 - [ ] P2 | Redo the pH calibration with the two buffers before the tanks start, with the board running on the battery pack and not on USB
