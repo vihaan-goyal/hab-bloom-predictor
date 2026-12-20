@@ -7,7 +7,10 @@
 - [ ] P1 | Waiting on a reply about the UConn spectrophotometer (texted again 12-18)
 - [ ] P1 | School spectrophotometer (teacher finds it Monday): check it turns on, model, wavelength range 630-750 nm, cuvettes | due 2026-12-21
 - [ ] P2 | Tell Claude when the US Plastic barb fittings arrive, then air-test the valve | due 2026-12-27
-- [ ] P2 | Tell Claude when the 12 V 2 A adapter and the US Plastic check valve arrive
+- [x] P2 | Tell Claude when the 12 V 2 A adapter arrives
+- [ ] P2 | Tell Claude when the US Plastic check valve arrives
+- [ ] P2 | Meter the 12 V adapter through the barrel jack screw adapter before connecting it to anything (about 12 V, centre positive)
+- [ ] P2 | Dry-fit the printed floor in the shroud and the air valve in the printed cradle and pod
 - [ ] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
 - [x] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
