@@ -12,7 +12,9 @@
 - [x] P2 | Meter the 12 V adapter through the barrel jack screw adapter before connecting it to anything (about 12 V, centre positive)
 - [x] P2 | Dry-fit the printed floor in the shroud
 - [ ] P2 | Dry-fit the air valve in the printed cradle and the cradle in the pod
-- [ ] P2 | 12 V stage 1 (the device chat's diagram): meter relay 1's NO screw during relaytest and report the reading
+- [x] P2 | 12 V stage 1 (the device chat's diagram): meter relay 1's NO screw during relaytest and report the reading
+- [x] P2 | Wire the air valve to relay 1 and check it opens and closes on relaytest
+- [ ] P2 | Dosing pump has solder tabs and no wires: say whether you own two alligator clip leads
 - [ ] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
 - [x] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
@@ -29,7 +31,7 @@
 - [ ] P2 | Get a charger for NiMH AA cells, then charge all 8 fully before use (check the black cell with the torn wrap for bare metal first)
 - [ ] P2 | Pick a small bottle with a cap for the dosing stock
 - [ ] P2 | Decide the air pump for the automatic tank (none is bought for it; it needs 2.4 L/min)
-- [ ] P2 | Upload the firmware with the new sleep setting, send sleep on, and check the board sleeps and wakes
+- [ ] P2 | Sleep test: send sleep on again (it is off for bench work), then check the board sleeps and wakes for a reading by itself
 - [ ] P2 | After the sleep test: upload the firmware with the 4 pm dose and button code, send status, and do not set day0 yet
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
