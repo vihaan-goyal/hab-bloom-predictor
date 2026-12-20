@@ -16,8 +16,10 @@
 - [x] P2 | 12 V stage 1 (the device chat's diagram): meter relay 1's NO screw during relaytest and report the reading
 - [x] P2 | Wire the air valve to relay 1 and check it opens and closes on relaytest
 - [x] P2 | Test the dosing pump on relay 2 (wired with twisted wire on its tabs for now)
-- [ ] P2 | Upload the next firmware when the device chat says (adds the benchrun command)
-- [ ] P2 | Measure the dosing pump's mL per second: benchrun pump 30 into a cup on the kitchen scale, three times
+- [x] P2 | Upload the next firmware when the device chat says (adds the benchrun command)
+- [x] P2 | First dosing pump rate with measuring spoons: about 69 mL in 60 s, so about 28 s for 32 mL (rough)
+- [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
+- [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [ ] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: get a firm connection on the dosing pump's tabs (clip leads, crimp connectors or a borrowed soldering iron)
 - [ ] P2 | Buy a roll of white PTFE thread tape
