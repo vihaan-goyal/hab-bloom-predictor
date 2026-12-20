@@ -15,7 +15,10 @@
 - [ ] P2 | Dry-fit the cradle in the pod
 - [x] P2 | 12 V stage 1 (the device chat's diagram): meter relay 1's NO screw during relaytest and report the reading
 - [x] P2 | Wire the air valve to relay 1 and check it opens and closes on relaytest
-- [ ] P2 | Test the dosing pump on relay 2 (wired with twisted wire on its tabs for now)
+- [x] P2 | Test the dosing pump on relay 2 (wired with twisted wire on its tabs for now)
+- [ ] P2 | Upload the next firmware when the device chat says (adds the benchrun command)
+- [ ] P2 | Measure the dosing pump's mL per second: benchrun pump 30 into a cup on the kitchen scale, three times
+- [ ] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: get a firm connection on the dosing pump's tabs (clip leads, crimp connectors or a borrowed soldering iron)
 - [ ] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
