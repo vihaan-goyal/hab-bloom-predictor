@@ -9,8 +9,10 @@
 - [ ] P2 | Tell Claude when the US Plastic barb fittings arrive, then air-test the valve | due 2026-12-27
 - [x] P2 | Tell Claude when the 12 V 2 A adapter arrives
 - [ ] P2 | Tell Claude when the US Plastic check valve arrives
-- [ ] P2 | Meter the 12 V adapter through the barrel jack screw adapter before connecting it to anything (about 12 V, centre positive)
-- [ ] P2 | Dry-fit the printed floor in the shroud and the air valve in the printed cradle and pod
+- [x] P2 | Meter the 12 V adapter through the barrel jack screw adapter before connecting it to anything (about 12 V, centre positive)
+- [x] P2 | Dry-fit the printed floor in the shroud
+- [ ] P2 | Dry-fit the air valve in the printed cradle and the cradle in the pod
+- [ ] P2 | 12 V stage 1 (the device chat's diagram): meter relay 1's NO screw during relaytest and report the reading
 - [ ] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
 - [x] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
