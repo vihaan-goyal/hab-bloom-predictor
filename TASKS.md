@@ -22,7 +22,8 @@
 - [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [x] P2 | Plug the pH probe back into its BNC connector
-- [ ] P2 | Before the run: get a firm connection on the dosing pump's tabs (clip leads, crimp connectors or a borrowed soldering iron)
+- [ ] P2 | Before the run: solder two wires onto the dosing pump's tabs at home
+- [ ] P2 | Buy distilled water for the pH buffers, the probe rinse and the peroxide dilutions (check what is left of the first gallon)
 - [ ] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
 - [x] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
