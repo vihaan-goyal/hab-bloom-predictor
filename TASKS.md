@@ -20,7 +20,7 @@
 - [x] P2 | First dosing pump rate with measuring spoons: about 69 mL in 60 s, so about 28 s for 32 mL (rough)
 - [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
-- [ ] P2 | Plug the pH probe back into its BNC connector
+- [x] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: get a firm connection on the dosing pump's tabs (clip leads, crimp connectors or a borrowed soldering iron)
 - [ ] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
@@ -35,7 +35,8 @@
 - [x] P2 | Check out the Adafruit cart: 4 x AA holder with a switch, 5 V step-down converter, push buttons
 - [ ] P2 | Tell Claude when the Adafruit order (battery holder, converter, buttons; ordered 12-19) arrives
 - [x] P2 | Get 8 rechargeable NiMH AA cells
-- [ ] P2 | Get a charger for NiMH AA cells, then charge all 8 fully before use (check the black cell with the torn wrap for bare metal first)
+- [x] P2 | Get a charger for the AA cells
+- [ ] P2 | Check the charger is marked Ni-MH, then charge all 8 cells fully before first use (check the black cell with the torn wrap for bare metal first)
 - [ ] P2 | Pick a small bottle with a cap for the dosing stock
 - [ ] P2 | Decide the air pump for the automatic tank (none is bought for it; it needs 2.4 L/min)
 - [x] P2 | Sleep test: send sleep on again (it is off for bench work), then check the board sleeps and wakes for a reading by itself
