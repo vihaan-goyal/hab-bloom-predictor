@@ -5,10 +5,10 @@
 - [ ] P1 | Find a spectrophotometer that reads 630-750 nm for the calibration
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
 - [ ] P1 | Waiting on a reply about the UConn spectrophotometer (texted again 12-18)
-- [ ] P1 | School spectrophotometer (teacher finds it Monday): check it turns on, model, wavelength range 630-750 nm, cuvettes | due 2026-12-21
-- [ ] P2 | Tell Claude when the US Plastic barb fittings arrive, then air-test the valve | due 2026-12-27
+- [ ] P1 | School spectrophotometer (teacher checks it Tuesday): does it turn on, model, wavelength range 630-750 nm, cuvettes | due 2026-12-22
+- [x] P2 | Tell Claude when the US Plastic barb fittings arrive
 - [x] P2 | Tell Claude when the 12 V 2 A adapter arrives
-- [ ] P2 | Tell Claude when the US Plastic check valve arrives
+- [x] P2 | Tell Claude when the US Plastic check valve arrives
 - [x] P2 | Meter the 12 V adapter through the barrel jack screw adapter before connecting it to anything (about 12 V, centre positive)
 - [x] P2 | Dry-fit the printed floor in the shroud
 - [x] P2 | Dry-fit the air valve in the printed cradle
@@ -18,7 +18,8 @@
 - [x] P2 | Test the dosing pump on relay 2 (wired with twisted wire on its tabs for now)
 - [x] P2 | Upload the next firmware when the device chat says (adds the benchrun command)
 - [x] P2 | First dosing pump rate with measuring spoons: about 69 mL in 60 s, so about 28 s for 32 mL (rough)
-- [ ] P1 | Before winter break: ask at school for the items to borrow (graduated cylinders, peroxide test kit and strips, gloves, goggles, pipettes; full list in chat) | due 2026-12-21
+- [x] P1 | Before winter break: ask at school for the items to borrow (graduated cylinders, peroxide test kit and strips, gloves, goggles, pipettes; full list in chat) | due 2026-12-21
+- [ ] P1 | Pick up the borrowed school items and tell Claude what came (and the ranges on the peroxide kit and strips) | due 2026-12-22
 - [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [x] P2 | Plug the pH probe back into its BNC connector
@@ -29,7 +30,7 @@
 - [x] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
 - [ ] P2 | Buy clear plastic wrap to cover the tanks
 - [x] P2 | Wire the DS3231 clock module, upload the firmware, set the date, check it keeps time unplugged
-- [ ] P2 | When parts arrive: test the air valve passes 2.4 L/min and measure the pump tube against the check valve
+- [ ] P2 | Parts are in: test the air valve passes 2.4 L/min with the barbs on, and measure the pump tube against the check valve
 - [x] P2 | Decide: weaker peroxide stock (0.01%) so the pump runs about 19 s, not 2 s
 - [ ] P2 | Buy 2 unopened bottles of plain 3% hydrogen peroxide (check the expiry date)
 - [x] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
