@@ -41,6 +41,7 @@
 - [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions) and 2 five-gallon buckets with lids, with the peroxide and plastic wrap
 - [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
 - [ ] P2 | Tell Claude when the order arrives (salt, tape and valves about Dec 24; air pump about Jan 3)
+- [ ] P2 | When the air pump arrives: push the airline onto one of its outlets to check the fit, then do the flow test with all 7 air lines running (the device chat sends the steps)
 - [x] P2 | Two free fit checks before ordering: dosing tube onto the small check valve's barb; airline onto a new barb and the barb two turns into the air valve by hand
 - [x] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
