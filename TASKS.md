@@ -2,18 +2,18 @@
 - [x] P1 | Move the dinoflagellate jars (AMP-1, GYM-1) to about 6,400 lux | due 2026-12-21
 - [x] P2 | Read the light meter at each dinoflagellate jar and at the Nanno bottle in the new spot, check it is not warm, tell Claude
 - [ ] P2 | Dinoflagellate jars (AMP-1, GYM-1): look for colour after a week and tell Claude | due 2026-12-25
-- [x] P1 | Spectrophotometer found Dec 22: a Vernier SpectroVis Plus on loan (reads 380 to 950 nm), with glass cuvettes from the same teacher
+- [x] P1 | Spectrophotometer loan offered Dec 22: a Vernier SpectroVis Plus (reads 380 to 950 nm); it turned out not to use the glass cuvettes the acetone needs
 - [x] P1 | Reply to the spectrophotometer contact: what the calibration needs, and ask about wavelengths, cuvettes, acetone and a day
 - [ ] P1 | When the lab contact answers: tell Claude the day, whether it reads 630 to 750 nm, the cuvettes, and whether day 1 can be done there
 - [x] P1 | Reply to the teacher offering to lend a spectrophotometer: when and where to get it, its model, and whether it has glass or quartz cuvettes | due 2026-12-22
-- [ ] P1 | Tell Claude when the Vernier spectrophotometer and its glass cuvettes will be handed over, and for how long
+- [ ] P1 | Get the email to the chemistry teacher sent, asking to take the school spectrophotometer and its cuvettes home over break, and tell Claude the answer
 - [ ] P2 | When the silicate seller answers: tell Claude which compound it is and what the 18 percent means, so the tank dose can be worked out (if no answer in a few days, buy sodium metasilicate powder)
 - [ ] P1 | Still to find for the calibration: glass fiber filters and a way to filter 50 mL, about 10 acetone-safe tubes with caps, and the 90 percent acetone
 - [x] P1 | Cultures today: check salinity, small feed (about 25 mL per Nanno bottle, one 100 mL batch with silicate split over the three Thalassiosira jars), start one new Nanno bottle (50 mL into 200 mL)
 - [ ] P2 | Before the calibration visit: find a square container just over 7 cm inside, measure the mL that fill it halfway up the sensor, and take one reading in a poured-off bit of dense culture
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
 - [ ] P1 | Waiting on a reply about the UConn spectrophotometer (texted again 12-18)
-- [x] P1 | School spectrophotometer checked Dec 22: UNICO 1200 series, reads 325 to 1000 nm, round cuvettes, may not leave school over break (backup)
+- [x] P1 | School spectrophotometer checked Dec 22: UNICO 1200 series, reads 325 to 1000 nm, round cuvettes, may not leave school over break (now the first choice)
 - [x] P2 | Tell Claude when the US Plastic barb fittings arrive
 - [x] P2 | Tell Claude when the 12 V 2 A adapter arrives
 - [x] P2 | Tell Claude when the US Plastic check valve arrives
