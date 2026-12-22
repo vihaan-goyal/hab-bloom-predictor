@@ -7,7 +7,8 @@
 - [ ] P1 | When the lab contact answers: tell Claude the day, whether it reads 630 to 750 nm, the cuvettes, and whether day 1 can be done there
 - [x] P1 | Reply to the teacher offering to lend a spectrophotometer: when and where to get it, its model, and whether it has glass or quartz cuvettes | due 2026-12-22
 - [x] P1 | School spectrophotometer came home Dec 22 with glass cuvettes and its manual (UNICO 1200 series, reads 325 to 1000 nm); acetone and nitrate salts came with it
-- [ ] P1 | Send Claude photos of the labels on the chemicals and the acetone from the chemistry teacher, and of a cuvette next to a ruler (inside width)
+- [ ] P1 | Send Claude a photo of a cuvette next to a ruler (inside width) and say how many cuvettes came
+- [ ] P1 | Buy a phosphate salt online (monopotassium phosphate, or sodium phosphate monobasic) since the school has none; needed before the algae go in
 - [ ] P2 | When the silicate seller answers: tell Claude which compound it is and what the 18 percent means, so the tank dose can be worked out (if no answer in a few days, buy sodium metasilicate powder)
 - [ ] P1 | Place the online cart for the calibration with a parent and tell Claude: nylon filter discs (25 mm, 0.45 micron), 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes
 - [x] P1 | Cultures today: check salinity, small feed (about 25 mL per Nanno bottle, one 100 mL batch with silicate split over the three Thalassiosira jars), start one new Nanno bottle (50 mL into 200 mL)
