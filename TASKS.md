@@ -9,7 +9,7 @@
 - [x] P1 | School spectrophotometer came home Dec 22 with glass cuvettes and its manual (UNICO 1200 series, reads 325 to 1000 nm); acetone and nitrate salts came with it
 - [x] P1 | Spectrophotometer tested at home Dec 22: 12 round glass tubes, inside width 1 cm; tubes 1, 4, 5, 9 and 11 picked for the calibration
 - [x] P2 | Decided Dec 22: the tanks use the silicate water already at home (4.82 g topped up to 100 mL as the stock); its exact strength is unknown, so no powder is bought
-- [ ] P2 | Get a scale that reads to 0.01 g (ask the chemistry teacher, or buy a pocket scale) for weighing the nitrate, phosphate and silicate stocks
+- [ ] P2 | Waiting on the chemistry teacher's reply about borrowing a balance (asked Dec 22); if no yes by Dec 26, order a 0.01 g pocket scale | due 2026-12-26
 - [ ] P3 | If the silicate seller answers, tell Claude which compound it is and what the 18 percent means
 - [x] P1 | Calibration order placed Dec 22: nylon filter discs, 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes and monopotassium phosphate
 - [ ] P1 | Tell Claude as the calibration order arrives (syringes Dec 23; filters and tubes Dec 24; filter holders Dec 27; phosphate Dec 28)
