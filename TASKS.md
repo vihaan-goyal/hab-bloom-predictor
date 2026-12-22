@@ -25,7 +25,8 @@
 - [ ] P1 | Pick up the borrowed school items and tell Claude what came (and the ranges on the peroxide kit and strips) | due 2026-12-22
 - [ ] P1 | To start before January, also ask at school: sodium phosphate and sodium metasilicate weighed out, 90 percent acetone, glass cuvettes, glass fiber filters and a way to filter, a few capped tubes | due 2026-12-22
 - [ ] P1 | Lux check: one clamp lamp over empty tubs, read the light meter at each tub, then pick the tank lights
-- [ ] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
+- [x] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
+- [ ] P2 | Upload the firmware with the pause command once the device chat has it ready, and try a pause and resume
 - [ ] P2 | Decide whether the pump timing and the final device check can finish during the warm-up (by day 14) or must be done before day 0
 - [ ] P2 | Before day 0: leak-check the sensing head and leave it reading in water for a day
 - [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
