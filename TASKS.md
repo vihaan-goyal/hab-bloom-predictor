@@ -33,7 +33,8 @@
 - [ ] P1 | Lux check: one clamp lamp over empty tubs, read the light meter at each tub, then pick the tank lights
 - [x] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
 - [ ] P2 | Upload the firmware with the pause command once the device chat has it ready, and try a pause and resume
-- [ ] P2 | Decide whether the pump timing and the final device check can finish during the warm-up (by day 14) or must be done before day 0
+- [x] P2 | Decided Dec 22: the treatment side of the device (pump timing, air flow, soldering) is finished during the warm-up, by day 14
+- [ ] P1 | Set up the tanks during winter break: tubs in place, salt water mixed and filled, lights hung and lux-checked
 - [ ] P2 | Before day 0: leak-check the sensing head and leave it reading in water for a day
 - [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
