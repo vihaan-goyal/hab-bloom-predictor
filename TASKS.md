@@ -20,6 +20,8 @@
 - [x] P2 | First dosing pump rate with measuring spoons: about 69 mL in 60 s, so about 28 s for 32 mL (rough)
 - [x] P1 | Before winter break: ask at school for the items to borrow (graduated cylinders, peroxide test kit and strips, gloves, goggles, pipettes; full list in chat) | due 2026-12-21
 - [ ] P1 | Pick up the borrowed school items and tell Claude what came (and the ranges on the peroxide kit and strips) | due 2026-12-22
+- [ ] P1 | To start before January, also ask at school: sodium phosphate and sodium metasilicate weighed out, 90 percent acetone, glass cuvettes, glass fiber filters and a way to filter, a few capped tubes | due 2026-12-22
+- [ ] P1 | Lux check: one clamp lamp over empty tubs, read the light meter at each tub, then pick the tank lights
 - [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [x] P2 | Plug the pH probe back into its BNC connector
