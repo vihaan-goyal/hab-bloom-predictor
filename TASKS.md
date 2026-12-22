@@ -7,7 +7,7 @@
 - [ ] P1 | When the lab contact answers: tell Claude the day, whether it reads 630 to 750 nm, the cuvettes, and whether day 1 can be done there
 - [x] P1 | Reply to the teacher offering to lend a spectrophotometer: when and where to get it, its model, and whether it has glass or quartz cuvettes | due 2026-12-22
 - [x] P1 | School spectrophotometer came home Dec 22 with glass cuvettes and its manual (UNICO 1200 series, reads 325 to 1000 nm); acetone and nitrate salts came with it
-- [ ] P1 | Send Claude a photo of a cuvette next to a ruler (inside width) and say how many cuvettes came
+- [x] P1 | Spectrophotometer tested at home Dec 22: 12 round glass tubes, inside width 1 cm; tubes 1, 4, 5, 9 and 11 picked for the calibration
 - [ ] P1 | Add the monopotassium phosphate (1 lb bag, 0-52-34, arrives Dec 27) to the online cart, place the order with a parent and tell Claude
 - [x] P2 | Decided Dec 22: the tanks use the silicate water already at home (4.82 g topped up to 100 mL as the stock); its exact strength is unknown, so no powder is bought
 - [ ] P2 | Get a scale that reads to 0.01 g (ask the chemistry teacher, or buy a pocket scale) for weighing the nitrate, phosphate and silicate stocks
