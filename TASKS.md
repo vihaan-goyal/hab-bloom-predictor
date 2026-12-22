@@ -8,11 +8,11 @@
 - [x] P1 | Reply to the teacher offering to lend a spectrophotometer: when and where to get it, its model, and whether it has glass or quartz cuvettes | due 2026-12-22
 - [x] P1 | School spectrophotometer came home Dec 22 with glass cuvettes and its manual (UNICO 1200 series, reads 325 to 1000 nm); acetone and nitrate salts came with it
 - [x] P1 | Spectrophotometer tested at home Dec 22: 12 round glass tubes, inside width 1 cm; tubes 1, 4, 5, 9 and 11 picked for the calibration
-- [ ] P1 | Add the monopotassium phosphate (1 lb bag, 0-52-34, arrives Dec 27) to the online cart, place the order with a parent and tell Claude
 - [x] P2 | Decided Dec 22: the tanks use the silicate water already at home (4.82 g topped up to 100 mL as the stock); its exact strength is unknown, so no powder is bought
 - [ ] P2 | Get a scale that reads to 0.01 g (ask the chemistry teacher, or buy a pocket scale) for weighing the nitrate, phosphate and silicate stocks
 - [ ] P3 | If the silicate seller answers, tell Claude which compound it is and what the 18 percent means
-- [ ] P1 | Place the online cart for the calibration with a parent and tell Claude: nylon filter discs (25 mm, 0.45 micron), 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes
+- [x] P1 | Calibration order placed Dec 22: nylon filter discs, 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes and monopotassium phosphate
+- [ ] P1 | Tell Claude as the calibration order arrives (syringes Dec 23; filters and tubes Dec 24; filter holders Dec 27; phosphate Dec 28)
 - [x] P1 | Cultures today: check salinity, small feed (about 25 mL per Nanno bottle, one 100 mL batch with silicate split over the three Thalassiosira jars), start one new Nanno bottle (50 mL into 200 mL)
 - [ ] P2 | Before the calibration visit: find a square container just over 7 cm inside, measure the mL that fill it halfway up the sensor, and take one reading in a poured-off bit of dense culture
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
