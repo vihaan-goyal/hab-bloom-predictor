@@ -8,7 +8,7 @@
 - [x] P1 | Reply to the teacher offering to lend a spectrophotometer: when and where to get it, its model, and whether it has glass or quartz cuvettes | due 2026-12-22
 - [ ] P1 | Get the email to the chemistry teacher sent, asking to take the school spectrophotometer and its cuvettes home over break, and tell Claude the answer
 - [ ] P2 | When the silicate seller answers: tell Claude which compound it is and what the 18 percent means, so the tank dose can be worked out (if no answer in a few days, buy sodium metasilicate powder)
-- [ ] P1 | Still to find for the calibration: glass fiber filters and a way to filter 50 mL, about 10 acetone-safe tubes with caps, and the 90 percent acetone
+- [ ] P1 | Place the online cart for the calibration with a parent and tell Claude: nylon filter discs (25 mm, 0.45 micron), 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes
 - [x] P1 | Cultures today: check salinity, small feed (about 25 mL per Nanno bottle, one 100 mL batch with silicate split over the three Thalassiosira jars), start one new Nanno bottle (50 mL into 200 mL)
 - [ ] P2 | Before the calibration visit: find a square container just over 7 cm inside, measure the mL that fill it halfway up the sensor, and take one reading in a poured-off bit of dense culture
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
@@ -40,7 +40,7 @@
 - [x] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: solder two wires onto the dosing pump's tabs and solder the valve lead joins, then cover them with electrical tape or heat-shrink
 - [ ] P2 | For the float case drawing: ruler photo of both breadboards, pH probe diameter, tank box inside width, and a leak check of the head's lid seam (tissue inside, held under water)
-- [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions) and 2 five-gallon buckets with lids, with the peroxide and plastic wrap
+- [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions), 2 five-gallon buckets with lids, a can of 100 percent acetone from the hardware store, with the peroxide and plastic wrap
 - [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
 - [ ] P2 | Tell Claude when the order arrives (salt, tape and valves about Dec 24; air pump about Jan 3)
 - [ ] P2 | When the air pump arrives: push the airline onto one of its outlets to check the fit, then do the flow test with all 7 air lines running (the device chat sends the steps)
