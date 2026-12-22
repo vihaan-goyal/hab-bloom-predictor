@@ -3,7 +3,8 @@
 - [x] P2 | Read the light meter at each dinoflagellate jar and at the Nanno bottle in the new spot, check it is not warm, tell Claude
 - [ ] P2 | Dinoflagellate jars (AMP-1, GYM-1): look for colour after a week and tell Claude | due 2026-12-25
 - [ ] P1 | Find a spectrophotometer that reads 630-750 nm for the calibration
-- [ ] P1 | Reply to the spectrophotometer contact: what the calibration needs, and ask about wavelengths, cuvettes, acetone and a day
+- [x] P1 | Reply to the spectrophotometer contact: what the calibration needs, and ask about wavelengths, cuvettes, acetone and a day
+- [ ] P1 | When the lab contact answers: tell Claude the day, whether it reads 630 to 750 nm, the cuvettes, and whether day 1 can be done there
 - [x] P1 | Reply to the teacher offering to lend a spectrophotometer: when and where to get it, its model, and whether it has glass or quartz cuvettes | due 2026-12-22
 - [ ] P1 | When the teacher answers: tell Claude the spectrophotometer's model and cuvette type, and when it will be handed over
 - [ ] P2 | When the silicate seller answers: tell Claude which compound it is and what the 18 percent means, so the tank dose can be worked out (if no answer in a few days, buy sodium metasilicate powder)
