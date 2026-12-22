@@ -45,7 +45,7 @@
 - [x] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: solder two wires onto the dosing pump's tabs and solder the valve lead joins, then cover them with electrical tape or heat-shrink
 - [ ] P2 | For the float case drawing: ruler photo of both breadboards, pH probe diameter, tank box inside width, and a leak check of the head's lid seam (tissue inside, held under water)
-- [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions) and 2 five-gallon buckets with lids, with the peroxide and plastic wrap
+- [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions), with the peroxide and plastic wrap (a new five-gallon bucket is already at home)
 - [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
 - [ ] P2 | Tell Claude when the order arrives (salt, tape and valves about Dec 24; air pump about Jan 3)
 - [ ] P2 | When the air pump arrives: push the airline onto one of its outlets to check the fit, then do the flow test with all 7 air lines running (the device chat sends the steps)
