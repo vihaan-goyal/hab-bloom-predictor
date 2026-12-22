@@ -19,7 +19,7 @@
 - [x] P2 | Meter the 12 V adapter through the barrel jack screw adapter before connecting it to anything (about 12 V, centre positive)
 - [x] P2 | Dry-fit the printed floor in the shroud
 - [x] P2 | Dry-fit the air valve in the printed cradle
-- [ ] P2 | Dry-fit the cradle in the pod
+- [x] P2 | Dry-fit the cradle in the pod
 - [x] P2 | 12 V stage 1 (the device chat's diagram): meter relay 1's NO screw during relaytest and report the reading
 - [x] P2 | Wire the air valve to relay 1 and check it opens and closes on relaytest
 - [x] P2 | Test the dosing pump on relay 2 (wired with twisted wire on its tabs for now)
@@ -27,7 +27,7 @@
 - [x] P2 | First dosing pump rate with measuring spoons: about 69 mL in 60 s, so about 28 s for 32 mL (rough)
 - [x] P1 | Before winter break: ask at school for the items to borrow (graduated cylinders, peroxide test kit and strips, gloves, goggles, pipettes; full list in chat) | due 2026-12-21
 - [ ] P1 | Pick up the borrowed school items and tell Claude what came (and the ranges on the peroxide kit and strips) | due 2026-12-22
-- [ ] P1 | To start before January, also ask at school: sodium nitrate, sodium phosphate and sodium metasilicate weighed out, 90 percent acetone, glass cuvettes, glass fiber filters and a way to filter, a few capped tubes | due 2026-12-22
+- [x] P1 | Asked the chemistry teacher by email Dec 21 for sodium nitrate, sodium phosphate and acetone (the school has no metasilicate, filters or cuvettes)
 - [ ] P1 | Lux check: one clamp lamp over empty tubs, read the light meter at each tub, then pick the tank lights
 - [x] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
 - [ ] P2 | Upload the firmware with the pause command once the device chat has it ready, and try a pause and resume
@@ -38,10 +38,11 @@
 - [x] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: solder two wires onto the dosing pump's tabs and solder the valve lead joins, then cover them with electrical tape or heat-shrink
 - [ ] P2 | For the float case drawing: ruler photo of both breadboards, pH probe diameter, tank box inside width, and a leak check of the head's lid seam (tissue inside, held under water)
-- [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions) and 2 five-gallon buckets with lids, with the peroxide, thread tape and plastic wrap
-- [ ] P1 | One online order: sea salt, big air pump (45 L/min, 6 outlets), 2 gang valves, airline check valves, 50 ft airline, grow light bars, outlet timers
-- [ ] P2 | Two free fit checks before ordering: dosing tube onto the small check valve's barb; airline onto a new barb and the barb two turns into the air valve by hand
-- [ ] P2 | Buy a roll of white PTFE thread tape
+- [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions) and 2 five-gallon buckets with lids, with the peroxide and plastic wrap
+- [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
+- [ ] P2 | Tell Claude when the order arrives (salt, tape and valves about Dec 24; air pump about Jan 3)
+- [x] P2 | Two free fit checks before ordering: dosing tube onto the small check valve's barb; airline onto a new barb and the barb two turns into the air valve by hand
+- [x] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
 - [x] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
 - [ ] P2 | Buy clear plastic wrap to cover the tanks
@@ -57,7 +58,7 @@
 - [x] P2 | Get a charger for the AA cells
 - [ ] P2 | Check the charger is marked Ni-MH, then charge all 8 cells fully before first use (check the black cell with the torn wrap for bare metal first)
 - [ ] P2 | Pick a small bottle with a cap for the dosing stock
-- [ ] P2 | Decide the air pump for the automatic tank (none is bought for it; it needs 2.4 L/min)
+- [x] P2 | Air pump for the automatic tank: it uses the big pump, on its own outlet through the air valve
 - [x] P2 | Sleep test: send sleep on again (it is off for bench work), then check the board sleeps and wakes for a reading by itself
 - [x] P2 | Upload the firmware with the 4 pm dose and button code and send status (day0 is not set yet)
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
