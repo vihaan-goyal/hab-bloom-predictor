@@ -58,4 +58,5 @@
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
 - [ ] P2 | Redo the pH calibration with the two buffers before the tanks start, with the board running on the battery pack and not on USB
-- [ ] P2 | Tank layout: on hold until the dinoflagellates show whether they grow fast enough
+- [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
+- [ ] P3 | After the Dec 25 look: decide if the dinoflagellates stay in the flask side test or take the two Thalassiosira tanks | due 2026-12-25
