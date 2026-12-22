@@ -3,6 +3,7 @@
 - [x] P2 | Read the light meter at each dinoflagellate jar and at the Nanno bottle in the new spot, check it is not warm, tell Claude
 - [ ] P2 | Dinoflagellate jars (AMP-1, GYM-1): look for colour after a week and tell Claude | due 2026-12-25
 - [ ] P1 | Find a spectrophotometer that reads 630-750 nm for the calibration
+- [ ] P1 | Reply to the spectrophotometer contact: what the calibration needs, and ask about wavelengths, cuvettes, acetone and a day
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
 - [ ] P1 | Waiting on a reply about the UConn spectrophotometer (texted again 12-18)
 - [ ] P1 | School spectrophotometer (teacher checks it Tuesday): does it turn on, model, wavelength range 630-750 nm, cuvettes | due 2026-12-22
