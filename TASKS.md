@@ -6,6 +6,8 @@
 - [ ] P1 | Reply to the spectrophotometer contact: what the calibration needs, and ask about wavelengths, cuvettes, acetone and a day
 - [x] P1 | Reply to the teacher offering to lend a spectrophotometer: when and where to get it, its model, and whether it has glass or quartz cuvettes | due 2026-12-22
 - [ ] P1 | When the teacher answers: tell Claude the spectrophotometer's model and cuvette type, and when it will be handed over
+- [ ] P2 | When the silicate seller answers: tell Claude which compound it is and what the 18 percent means, so the tank dose can be worked out (if no answer in a few days, buy sodium metasilicate powder)
+- [ ] P1 | Still to find for the calibration: 2 glass or quartz cuvettes, glass fiber filters and a way to filter 50 mL, about 10 acetone-safe tubes with caps
 - [x] P1 | Cultures today: check salinity, small feed (about 25 mL per Nanno bottle, one 100 mL batch with silicate split over the three Thalassiosira jars), start one new Nanno bottle (50 mL into 200 mL)
 - [ ] P2 | Before the calibration visit: find a square container just over 7 cm inside, measure the mL that fill it halfway up the sensor, and take one reading in a poured-off bit of dense culture
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
