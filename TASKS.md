@@ -34,7 +34,9 @@
 - [ ] P1 | Pick up the borrowed school items and tell Claude what came (and the ranges on the peroxide kit and strips) | due 2026-12-22
 - [ ] P2 | Ask at pickup whether the school has a peroxide test kit and strips; if not, buy strips (0.5 to 25 mg/L) and a low-range kit (steps below 1 mg/L) before day 21 | due 2026-12-22
 - [x] P1 | Asked the chemistry teacher by email Dec 21 for sodium nitrate, sodium phosphate and acetone (the school has no metasilicate, filters or cuvettes)
-- [ ] P1 | Lux check: one clamp lamp over empty tubs, read the light meter at each tub, then pick the tank lights
+- [x] P1 | Lux check done Dec 22: one lamp lights two tanks brightly enough, so 7 lamps for the 14 tanks
+- [ ] P1 | Buy 7 clamp lamps and 7 bulbs for the tanks (same bulbs as the cultures: 1600 lumen, bright white, 3000K) and a power strip for the timer
+- [ ] P2 | Work out how the tank lamps hang over the tables, then tell Claude the lux reading in each tub and the lamp height
 - [x] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
 - [ ] P2 | Upload the firmware with the pause command once the device chat has it ready, and try a pause and resume
 - [x] P2 | Decided Dec 22: the treatment side of the device (pump timing, air flow, soldering) is finished during the warm-up, by day 14
