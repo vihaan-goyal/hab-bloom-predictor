@@ -9,7 +9,7 @@
 - [x] P1 | School spectrophotometer came home Dec 22 with glass cuvettes and its manual (UNICO 1200 series, reads 325 to 1000 nm); acetone and nitrate salts came with it
 - [x] P1 | Spectrophotometer tested at home Dec 22: 12 round glass tubes, inside width 1 cm; tubes 1, 4, 5, 9 and 11 picked for the calibration
 - [x] P2 | Decided Dec 22: the tanks use the silicate water already at home (4.82 g topped up to 100 mL as the stock); its exact strength is unknown, so no powder is bought
-- [ ] P2 | Waiting on the chemistry teacher's reply about borrowing a balance (asked Dec 22); if no yes by Dec 26, order a 0.01 g pocket scale | due 2026-12-26
+- [x] P2 | Balance reading to 0.01 g came home from school Dec 23, so no pocket scale is needed
 - [ ] P3 | If the silicate seller answers, tell Claude which compound it is and what the 18 percent means
 - [x] P1 | Calibration order placed Dec 22: nylon filter discs, 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes and monopotassium phosphate
 - [ ] P1 | Tell Claude as the calibration order arrives (syringes Dec 23; filters and tubes Dec 24; filter holders Dec 27; phosphate Dec 28)
@@ -80,4 +80,4 @@
 - [ ] P1 | Send the device chat two clearer photos of the sensing head and its 6-wire cable, then move the head onto the cable before calibration
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
-- [ ] P2 | Tell Claude whether gloves and goggles came from school, and whether the balance in the photo is borrowed and reads to 0.01 g
+- [ ] P2 | Tell Claude whether gloves and goggles came from school
