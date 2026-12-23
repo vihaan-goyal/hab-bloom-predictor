@@ -38,15 +38,15 @@
 - [ ] P1 | Buy 7 clamp lamps and 7 bulbs for the tanks (same bulbs as the cultures: 1600 lumen, bright white, 3000K) and a power strip for the timer
 - [ ] P2 | Work out how the tank lamps hang over the tables, then tell Claude the lux reading in each tub and the lamp height
 - [x] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
-- [ ] P2 | Upload the firmware with the pause command once the device chat has it ready, and try a pause and resume
+- [x] P2 | Firmware with the pause command uploaded Dec 22; pause and resume both work on the board
 - [x] P2 | Decided Dec 22: the treatment side of the device (pump timing, air flow, soldering) is finished during the warm-up, by day 14
 - [ ] P1 | Set up the tanks during winter break: tubs in place, salt water mixed and filled, lights hung and lux-checked
-- [ ] P2 | Before day 0: leak-check the sensing head and leave it reading in water for a day
+- [ ] P2 | Before calibration: leak-check the sensing head's lid seam (tissue inside, held under water); before day 0 leave it reading in water for a day
 - [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [x] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: solder two wires onto the dosing pump's tabs and solder the valve lead joins, then cover them with electrical tape or heat-shrink
-- [ ] P2 | For the float case drawing: ruler photo of both breadboards, pH probe diameter, tank box inside width, and a leak check of the head's lid seam (tissue inside, held under water)
+- [x] P2 | Float case measurements given Dec 22: both breadboards, pH probe and cap, tank box width (the head's leak check is its own line)
 - [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions) and the peroxide (plastic wrap and a new five-gallon bucket are already at home)
 - [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
 - [ ] P2 | Tell Claude when the order arrives (salt, tape and valves about Dec 24; air pump about Jan 3)
@@ -55,7 +55,7 @@
 - [x] P2 | Buy a roll of white PTFE thread tape
 - [x] P2 | Measure the new tub's rim width and outside lip height
 - [x] P2 | Decide how tanks are covered under the lights (the tub lids are solid yellow)
-- [ ] P2 | Buy clear plastic wrap to cover the tanks
+- [x] P2 | Clear plastic wrap to cover the tanks: already at home
 - [x] P2 | Wire the DS3231 clock module, upload the firmware, set the date, check it keeps time unplugged
 - [ ] P2 | Parts are in: test the air valve passes 2.4 L/min with the barbs on, and measure the pump tube against the check valve
 - [x] P2 | Decide: weaker peroxide stock (0.01%) so the pump runs about 19 s, not 2 s
@@ -76,3 +76,6 @@
 - [ ] P2 | Redo the pH calibration with the two buffers before the tanks start, with the board running on the battery pack and not on USB
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [ ] P3 | After the Dec 25 look: decide if the dinoflagellates stay in the flask side test or take the two Thalassiosira tanks | due 2026-12-25
+- [ ] P1 | Build the sensor light fix on the breadboard (three resistors: 100, 680 and 47 ohm) from the device chat's drawing, then check one cup reads the same on two power sources | due 2026-12-23
+- [ ] P1 | Send the device chat two clearer photos of the sensing head and its 6-wire cable, then move the head onto the cable before calibration
+- [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
