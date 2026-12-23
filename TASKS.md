@@ -31,8 +31,8 @@
 - [x] P2 | Upload the next firmware when the device chat says (adds the benchrun command)
 - [x] P2 | First dosing pump rate with measuring spoons: about 69 mL in 60 s, so about 28 s for 32 mL (rough)
 - [x] P1 | Before winter break: ask at school for the items to borrow (graduated cylinders, peroxide test kit and strips, gloves, goggles, pipettes; full list in chat) | due 2026-12-21
-- [ ] P1 | Pick up the borrowed school items and tell Claude what came (and the ranges on the peroxide kit and strips) | due 2026-12-22
-- [ ] P2 | Ask at pickup whether the school has a peroxide test kit and strips; if not, buy strips (0.5 to 25 mg/L) and a low-range kit (steps below 1 mg/L) before day 21 | due 2026-12-22
+- [x] P1 | Borrowed school items came home Dec 23: three 400 mL beakers, cylinders of 500, 50, 25 and 10 mL, a 10 mL glass pipette, plastic pipettes, 3 forceps, 2 syringes, 10 test tubes (6 with stoppers) and racks
+- [ ] P2 | Find out whether the school has a peroxide test kit and strips; if not, buy strips (0.5 to 25 mg/L) and a low-range kit (steps below 1 mg/L) before day 21
 - [x] P1 | Asked the chemistry teacher by email Dec 21 for sodium nitrate, sodium phosphate and acetone (the school has no metasilicate, filters or cuvettes)
 - [x] P1 | Lux check done Dec 22: one lamp lights two tanks brightly enough, so 7 lamps for the 14 tanks
 - [ ] P1 | Buy 7 clamp lamps and 7 bulbs for the tanks (same bulbs as the cultures: 1600 lumen, bright white, 3000K) and a power strip for the timer
@@ -42,7 +42,7 @@
 - [x] P2 | Decided Dec 22: the treatment side of the device (pump timing, air flow, soldering) is finished during the warm-up, by day 14
 - [ ] P1 | Set up the tanks during winter break: tubs in place, salt water mixed and filled, lights hung and lux-checked
 - [ ] P2 | Before calibration: leak-check the sensing head's lid seam (tissue inside, held under water); before day 0 leave it reading in water for a day
-- [ ] P2 | Borrow a 50 or 100 mL graduated cylinder from school and re-measure the pump rate in the final tube layout, then set the pump time
+- [ ] P2 | Re-measure the pump rate with the borrowed 50 mL cylinder in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [x] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: solder two wires onto the dosing pump's tabs and solder the valve lead joins, then cover them with electrical tape or heat-shrink
@@ -79,3 +79,5 @@
 - [ ] P1 | Build the sensor light fix on the breadboard (three resistors: 100, 680 and 47 ohm) from the device chat's drawing, then check one cup reads the same on two power sources | due 2026-12-23
 - [ ] P1 | Send the device chat two clearer photos of the sensing head and its 6-wire cable, then move the head onto the cable before calibration
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
+- [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
+- [ ] P2 | Tell Claude whether gloves and goggles came from school, and whether the balance in the photo is borrowed and reads to 0.01 g
