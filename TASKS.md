@@ -35,7 +35,7 @@
 - [ ] P2 | Find out whether the school has a peroxide test kit and strips; if not, buy strips (0.5 to 25 mg/L) and a low-range kit (steps below 1 mg/L) before day 21
 - [x] P1 | Asked the chemistry teacher by email Dec 21 for sodium nitrate, sodium phosphate and acetone (the school has no metasilicate, filters or cuvettes)
 - [x] P1 | Lux check done Dec 22: one lamp lights two tanks brightly enough, so 7 lamps for the 14 tanks
-- [ ] P1 | Buy 7 clamp lamps and 7 bulbs for the tanks (same bulbs as the cultures: 1600 lumen, bright white, 3000K) and a power strip for the timer
+- [x] P1 | Tank lamps, bulbs (1600 lumen, bright white, 3000K) and an outlet timer bought Dec 24
 - [ ] P2 | Work out how the tank lamps hang over the tables, then tell Claude the lux reading in each tub and the lamp height
 - [x] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
 - [x] P2 | Firmware with the pause command uploaded Dec 22; pause and resume both work on the board
@@ -81,3 +81,4 @@
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
+- [ ] P1 | Tell Claude whether the power strip, the post for the lamps and the distilled water also came home Dec 24; buy whichever is missing
