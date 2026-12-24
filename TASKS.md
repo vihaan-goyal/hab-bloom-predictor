@@ -45,7 +45,7 @@
 - [ ] P2 | Re-measure the pump rate with the borrowed 50 mL cylinder in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [x] P2 | Plug the pH probe back into its BNC connector
-- [ ] P2 | Before the run: solder two wires onto the dosing pump's tabs and solder the valve lead joins, then cover them with electrical tape or heat-shrink
+- [ ] P2 | Before the run: wrap two wires tightly onto the dosing pump's tabs and wrap the valve lead joins (no soldering iron), then cover them with electrical tape or heat-shrink, following the device chat's steps
 - [x] P2 | Float case measurements given Dec 22: both breadboards, pH probe and cap, tank box width (the head's leak check is its own line)
 - [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions) and the peroxide (plastic wrap and a new five-gallon bucket are already at home)
 - [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
