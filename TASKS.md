@@ -1,7 +1,7 @@
 - [x] P1 | Dinoflagellate transfer: 10 mL of each tube into 200 mL fresh medium in boiled jars, keep the rest in the tubes as backup | due 2026-12-18
 - [x] P1 | Move the dinoflagellate jars (AMP-1, GYM-1) to about 6,400 lux | due 2026-12-21
 - [x] P2 | Read the light meter at each dinoflagellate jar and at the Nanno bottle in the new spot, check it is not warm, tell Claude
-- [ ] P2 | Dinoflagellate jars (AMP-1, GYM-1): look for colour after a week and tell Claude | due 2026-12-25
+- [x] P2 | Dinoflagellate jars looked at Dec 25, a week in: no colour yet, which is normal for slow growers
 - [x] P1 | Spectrophotometer loan offered Dec 22: a Vernier SpectroVis Plus (reads 380 to 950 nm); it turned out not to use the glass cuvettes the acetone needs
 - [x] P1 | Reply to the spectrophotometer contact: what the calibration needs, and ask about wavelengths, cuvettes, acetone and a day
 - [ ] P1 | When the lab contact answers: tell Claude the day, whether it reads 630 to 750 nm, the cuvettes, and whether day 1 can be done there
@@ -82,3 +82,4 @@
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
 - [x] P1 | Power strip and the post for the lamps are bought; distilled water is still to buy (see the store trip line)
+- [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
