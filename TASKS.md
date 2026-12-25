@@ -76,11 +76,13 @@
 - [ ] P2 | Redo the pH calibration with the two buffers before the tanks start, with the board running on the battery pack and not on USB
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
-- [ ] P1 | Build the sensor light fix on the breadboard (three resistors: 100, 680 and 47 ohm) from the device chat's drawing, then check one cup reads the same on two power sources | due 2026-12-23
-- [ ] P1 | Send the device chat two clearer photos of the sensing head and its 6-wire cable, then move the head onto the cable before calibration
+- [x] P1 | Sensor light fix built on the breadboard Dec 24 (100, 680 and 47 ohm); it reads as expected on USB
+- [ ] P1 | Send the device chat two photos (the 6-wire cable with 3 cm of jacket stripped, and the sensor board's labelled side in bright light), then move the head onto the cable | due 2026-12-27
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
 - [x] P1 | Power strip for the tank lamps is bought
 - [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
 - [ ] P1 | Pick up the post for the lamps from the friend's house | due 2026-12-26
+- [ ] P1 | Before algae go in, with the device chat: set the board's clock (12 hours behind), read the densest culture once to check the sensor does not max out, and take a new blank in plain salt water once the head is on its cable | due 2026-12-27
+- [ ] P2 | When the AA holder arrives: read the same cup on USB and on the AA pack; until that passes, take every tank reading on the same power source
