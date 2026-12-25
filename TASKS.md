@@ -81,4 +81,4 @@
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
-- [ ] P1 | Tell Claude whether the power strip, the post for the lamps and the distilled water also came home Dec 24; buy whichever is missing
+- [x] P1 | Power strip and the post for the lamps are bought; distilled water is still to buy (see the store trip line)
