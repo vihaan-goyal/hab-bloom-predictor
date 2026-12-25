@@ -47,7 +47,7 @@
 - [x] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: wrap two wires tightly onto the dosing pump's tabs and wrap the valve lead joins (no soldering iron), then cover them with electrical tape or heat-shrink, following the device chat's steps
 - [x] P2 | Float case measurements given Dec 22: both breadboards, pH probe and cap, tank box width (the head's leak check is its own line)
-- [ ] P2 | Store trip: about 18 gallons of distilled water (tanks, cultures, buffers, dilutions) and the peroxide (plastic wrap and a new five-gallon bucket are already at home)
+- [ ] P1 | Buy about 18 gallons of distilled water for the tanks (the peroxide can wait until before day 21) | due 2026-12-26
 - [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
 - [ ] P2 | Tell Claude when the order arrives (salt, tape and valves about Dec 24; air pump about Jan 3)
 - [ ] P2 | When the air pump arrives: push the airline onto one of its outlets to check the fit, then do the flow test with all 7 air lines running (the device chat sends the steps)
@@ -81,5 +81,6 @@
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
-- [x] P1 | Power strip and the post for the lamps are bought; distilled water is still to buy (see the store trip line)
+- [x] P1 | Power strip for the tank lamps is bought
 - [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
+- [ ] P1 | Pick up the post for the lamps from the friend's house | due 2026-12-26
