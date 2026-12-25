@@ -75,7 +75,7 @@
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
 - [ ] P2 | Redo the pH calibration with the two buffers before the tanks start, with the board running on the battery pack and not on USB
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
-- [ ] P3 | After the Dec 25 look: decide if the dinoflagellates stay in the flask side test or take the two Thalassiosira tanks | due 2026-12-25
+- [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
 - [ ] P1 | Build the sensor light fix on the breadboard (three resistors: 100, 680 and 47 ohm) from the device chat's drawing, then check one cup reads the same on two power sources | due 2026-12-23
 - [ ] P1 | Send the device chat two clearer photos of the sensing head and its 6-wire cable, then move the head onto the cable before calibration
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
