@@ -12,7 +12,7 @@
 - [x] P2 | Balance reading to 0.01 g came home from school Dec 23, so no pocket scale is needed
 - [ ] P3 | If the silicate seller answers, tell Claude which compound it is and what the 18 percent means
 - [x] P1 | Calibration order placed Dec 22: nylon filter discs, 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes and monopotassium phosphate
-- [ ] P1 | Tell Claude as the rest of the calibration order arrives (syringes are in; filters and tubes Dec 24; filter holders Dec 27; phosphate Dec 28)
+- [ ] P1 | Tell Claude when the last calibration items arrive: filter holders Dec 27 and phosphate Dec 28 (syringes, filter discs and 15 mL tubes are in) | due 2026-12-28
 - [x] P1 | Cultures today: check salinity, small feed (about 25 mL per Nanno bottle, one 100 mL batch with silicate split over the three Thalassiosira jars), start one new Nanno bottle (50 mL into 200 mL)
 - [ ] P2 | Before the calibration visit: find a square container just over 7 cm inside, measure the mL that fill it halfway up the sensor, and take one reading in a poured-off bit of dense culture
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
@@ -49,7 +49,7 @@
 - [x] P2 | Float case measurements given Dec 22: both breadboards, pH probe and cap, tank box width (the head's leak check is its own line)
 - [x] P1 | Distilled water for the tanks picked up Dec 26
 - [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
-- [ ] P2 | Tell Claude when the order arrives (salt, tape and valves about Dec 24; air pump about Jan 3)
+- [ ] P2 | Tell Claude when the air pump arrives, about Jan 3 (the sea salt, tape and valves are in)
 - [ ] P2 | When the air pump arrives: push the airline onto one of its outlets to check the fit, then do the flow test with all 7 air lines running (the device chat sends the steps)
 - [x] P2 | Two free fit checks before ordering: dosing tube onto the small check valve's barb; airline onto a new barb and the barb two turns into the air valve by hand
 - [x] P2 | Buy a roll of white PTFE thread tape
