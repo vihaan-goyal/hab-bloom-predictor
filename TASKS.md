@@ -47,7 +47,7 @@
 - [x] P2 | Plug the pH probe back into its BNC connector
 - [ ] P2 | Before the run: wrap two wires tightly onto the dosing pump's tabs and wrap the valve lead joins (no soldering iron), then cover them with electrical tape or heat-shrink, following the device chat's steps
 - [x] P2 | Float case measurements given Dec 22: both breadboards, pH probe and cap, tank box width (the head's leak check is its own line)
-- [ ] P1 | Buy about 18 gallons of distilled water for the tanks (the peroxide can wait until before day 21) | due 2026-12-26
+- [x] P1 | Distilled water for the tanks picked up Dec 26
 - [x] P1 | Online order placed Dec 21: sea salt, air pump (602 GPH, 6 outlets, 25 ft of tubing), 2 four-way air valves, 10 airline check valves, thread tape
 - [ ] P2 | Tell Claude when the order arrives (salt, tape and valves about Dec 24; air pump about Jan 3)
 - [ ] P2 | When the air pump arrives: push the airline onto one of its outlets to check the fit, then do the flow test with all 7 air lines running (the device chat sends the steps)
@@ -59,11 +59,11 @@
 - [x] P2 | Wire the DS3231 clock module, upload the firmware, set the date, check it keeps time unplugged
 - [ ] P2 | Parts are in: test the air valve passes 2.4 L/min with the barbs on, and measure the pump tube against the check valve
 - [x] P2 | Decide: weaker peroxide stock (0.01%) so the pump runs about 19 s, not 2 s
-- [ ] P2 | Buy 2 unopened bottles of plain 3% hydrogen peroxide (check the expiry date)
+- [x] P2 | Hydrogen peroxide picked up Dec 26 (keep it unopened until day 21 and check the expiry date)
 - [x] P2 | Decide: chlorophyll-only forecast for every tank, and day-21/day-40 gates
 - [x] P2 | Power bank test: run the board from the power bank for 24 hours and see if it is still on
 - [x] P2 | Check out the Adafruit cart: 4 x AA holder with a switch, 5 V step-down converter, push buttons
-- [ ] P2 | Tell Claude when the Adafruit order (battery holder, converter, buttons; ordered 12-19) arrives
+- [x] P2 | Adafruit order (battery holder, converter, buttons; ordered 12-19) arrived Dec 26
 - [x] P2 | Get 8 rechargeable NiMH AA cells
 - [x] P2 | Get a charger for the AA cells
 - [ ] P2 | Check the charger is marked Ni-MH, then charge all 8 cells fully before first use (check the black cell with the torn wrap for bare metal first)
@@ -85,4 +85,4 @@
 - [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
 - [ ] P1 | Pick up the post for the lamps from the friend's house | due 2026-12-26
 - [ ] P1 | Before algae go in, with the device chat: set the board's clock (12 hours behind), read the densest culture once to check the sensor does not max out, and take a new blank in plain salt water once the head is on its cable | due 2026-12-27
-- [ ] P2 | When the AA holder arrives: read the same cup on USB and on the AA pack; until that passes, take every tank reading on the same power source
+- [ ] P1 | The AA holder is here: with the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on the same power source | due 2026-12-27
