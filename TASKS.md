@@ -87,4 +87,5 @@
 - [ ] P1 | Before algae go in, with the device chat: set the board's clock (12 hours behind), read the densest culture once to check the sensor does not max out, and take a new blank in plain salt water once the head is on its cable | due 2026-12-27
 - [ ] P1 | The AA holder is here: with the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on the same power source | due 2026-12-27
 - [x] P1 | All 14 tubs filled with 4 L of salt water, Dec 26 to 28
-- [ ] P1 | Stir each tub and read a drop from every tub on the refractometer (about 27.5), mark the water line, put the lids on loosely, then tell Claude the readings | due 2026-12-29
+- [x] P1 | Salinity checked in all 14 tubs Dec 28: five read low (22 to 25) and were brought to about 27.5 with salt
+- [ ] P1 | Mark the water line on each of the 14 tubs and put the lids on loosely | due 2026-12-29
