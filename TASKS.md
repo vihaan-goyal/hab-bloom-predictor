@@ -41,7 +41,7 @@
 - [x] P2 | Firmware with the pause command uploaded Dec 22; pause and resume both work on the board
 - [x] P2 | Decided Dec 22: the treatment side of the device (pump timing, air flow, soldering) is finished during the warm-up, by day 14
 - [x] P1 | Tanks set up during winter break: 14 tubs filled, salinity checked, lamps hung and lux-checked
-- [ ] P2 | Before calibration: leak-check the sensing head's lid seam (tissue inside, held under water); before day 0 leave it reading in water for a day
+- [ ] P2 | Before the calibration, after the cable move: leak-check the sensing head's lid seam (tissue inside, held under water)
 - [ ] P2 | Re-measure the pump rate with the borrowed 50 mL cylinder in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [x] P2 | Plug the pH probe back into its BNC connector
@@ -73,19 +73,19 @@
 - [x] P2 | Upload the firmware with the 4 pm dose and button code and send status (day0 is not set yet)
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
-- [ ] P2 | Redo the pH calibration with the two buffers before the tanks start, with the board running on the battery pack and not on USB
+- [ ] P1 | Calibrate pH in both buffers before algae go in, on USB power (the device chat has the steps) | due 2026-12-29
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
 - [x] P1 | Sensor light fix built on the breadboard Dec 24 (100, 680 and 47 ohm); it reads as expected on USB
-- [ ] P1 | Send the device chat two photos (the 6-wire cable with 3 cm of jacket stripped, and the sensor board's labelled side in bright light), then move the head onto the cable | due 2026-12-27
+- [ ] P2 | Before the calibration: move the head onto its 6-wire cable (two photos to the device chat first), with a read of the same cup before and after the move
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
 - [x] P1 | Power strip for the tank lamps is bought
 - [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
 - [x] P1 | Post for the tank lamps is in hand
-- [ ] P1 | Before algae go in, with the device chat: set the board's clock (12 hours behind), read the densest culture once to check the sensor does not max out, and take a new blank in plain salt water once the head is on its cable | due 2026-12-27
-- [ ] P1 | The AA holder is here: with the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on the same power source | due 2026-12-27
+- [ ] P1 | Before algae go in, with the device chat: tape the wire joins and tape the bundle to the head's lid, put a dip mark halfway up the head, confirm the clock, read the densest culture once, and take a new blank in tub water (USB power only) | due 2026-12-29
+- [ ] P2 | With the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on USB power
 - [x] P1 | All 14 tubs filled with 4 L of salt water, Dec 26 to 28
 - [x] P1 | Salinity checked in all 14 tubs Dec 28: five read low (22 to 25) and were brought to about 27.5 with salt
 - [x] P1 | Water line marked on each of the 14 tubs Dec 28
@@ -96,3 +96,4 @@
 - [x] P2 | Decided Dec 28: the two Thalassiosira tubs stay at about 6,400 lux like the rest
 - [x] P1 | Phosphate stock made Dec 28: 0.68 g of monopotassium phosphate in 500 mL, in the fridge
 - [x] P1 | All three day-0 nutrient stocks made Dec 28: phosphate, silicate and diluted f/2
+- [x] P1 | Decided Dec 28: the sensing head stays on its loose wires for now and is dipped by hand to a mark; tank 4 is read by hand until the cable and float case are done
