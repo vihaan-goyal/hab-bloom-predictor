@@ -12,7 +12,7 @@
 - [x] P2 | Balance reading to 0.01 g came home from school Dec 23, so no pocket scale is needed
 - [ ] P3 | If the silicate seller answers, tell Claude which compound it is and what the 18 percent means
 - [x] P1 | Calibration order placed Dec 22: nylon filter discs, 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes and monopotassium phosphate
-- [ ] P1 | Tell Claude when the phosphate arrives (due Dec 28); the filter holders show delivered Dec 27, so check the mailbox | due 2026-12-28
+- [ ] P1 | Tell Claude when the phosphate arrives (due Dec 28) | due 2026-12-28
 - [x] P1 | Cultures today: check salinity, small feed (about 25 mL per Nanno bottle, one 100 mL batch with silicate split over the three Thalassiosira jars), start one new Nanno bottle (50 mL into 200 mL)
 - [ ] P2 | Before the calibration visit: find a square container just over 7 cm inside, measure the mL that fill it halfway up the sensor, and take one reading in a poured-off bit of dense culture
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
@@ -90,3 +90,4 @@
 - [x] P1 | Salinity checked in all 14 tubs Dec 28: five read low (22 to 25) and were brought to about 27.5 with salt
 - [x] P1 | Water line marked on each of the 14 tubs Dec 28
 - [ ] P2 | Put the lids on the 14 tubs loosely | due 2026-12-29
+- [x] P1 | Filter holders for the calibration are in hand (delivered Dec 27)
