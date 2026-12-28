@@ -94,4 +94,5 @@
 - [ ] P3 | Tell Claude the lowest and highest lux reading across the tubs, the lamp height above the water, and the timer's on and off times
 - [x] P2 | All tank lamps run on one timer (Dec 28)
 - [x] P2 | Decided Dec 28: the two Thalassiosira tubs stay at about 6,400 lux like the rest
-- [ ] P1 | Make the phosphate stock: 0.68 g of monopotassium phosphate in 500 mL of distilled water, labelled and kept in the fridge | due 2026-12-29
+- [x] P1 | Phosphate stock made Dec 28: 0.68 g of monopotassium phosphate in 500 mL, in the fridge
+- [ ] P1 | Make the other two day-0 stocks: silicate (4.82 g of the silicate water made up to 100 mL in a plastic bottle) and diluted f/2 (1 mL of f/2 in 99 mL of distilled water) | due 2026-12-29
