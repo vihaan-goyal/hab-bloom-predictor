@@ -40,7 +40,7 @@
 - [x] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
 - [x] P2 | Firmware with the pause command uploaded Dec 22; pause and resume both work on the board
 - [x] P2 | Decided Dec 22: the treatment side of the device (pump timing, air flow, soldering) is finished during the warm-up, by day 14
-- [ ] P1 | Set up the tanks during winter break: tubs in place, salt water mixed and filled, lights hung and lux-checked
+- [ ] P1 | Set up the tanks during winter break: lights hung and lux-checked (the 14 tubs are filled)
 - [ ] P2 | Before calibration: leak-check the sensing head's lid seam (tissue inside, held under water); before day 0 leave it reading in water for a day
 - [ ] P2 | Re-measure the pump rate with the borrowed 50 mL cylinder in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
@@ -86,3 +86,5 @@
 - [ ] P1 | Pick up the post for the lamps from the friend's house | due 2026-12-26
 - [ ] P1 | Before algae go in, with the device chat: set the board's clock (12 hours behind), read the densest culture once to check the sensor does not max out, and take a new blank in plain salt water once the head is on its cable | due 2026-12-27
 - [ ] P1 | The AA holder is here: with the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on the same power source | due 2026-12-27
+- [x] P1 | All 14 tubs filled with 4 L of salt water, Dec 26 to 28
+- [ ] P1 | Stir each tub and read a drop from every tub on the refractometer (about 27.5), mark the water line, put the lids on loosely, then tell Claude the readings | due 2026-12-29
