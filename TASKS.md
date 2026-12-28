@@ -95,4 +95,4 @@
 - [x] P2 | All tank lamps run on one timer (Dec 28)
 - [x] P2 | Decided Dec 28: the two Thalassiosira tubs stay at about 6,400 lux like the rest
 - [x] P1 | Phosphate stock made Dec 28: 0.68 g of monopotassium phosphate in 500 mL, in the fridge
-- [ ] P1 | Make the other two day-0 stocks: silicate (4.82 g of the silicate water made up to 100 mL in a plastic bottle) and diluted f/2 (1 mL of f/2 in 99 mL of distilled water) | due 2026-12-29
+- [x] P1 | All three day-0 nutrient stocks made Dec 28: phosphate, silicate and diluted f/2
