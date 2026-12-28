@@ -91,5 +91,6 @@
 - [x] P1 | Water line marked on each of the 14 tubs Dec 28
 - [ ] P2 | Put the lids on the 14 tubs loosely | due 2026-12-29
 - [x] P1 | Filter holders for the calibration are in hand (delivered Dec 27)
-- [ ] P2 | Tell Claude the lowest and highest lux reading across the tubs and the lamp height above the water, and settle the light level for the two Thalassiosira tubs | due 2026-12-29
-- [ ] P2 | Set the tank lamp timer to the same on and off times as the culture timer | due 2026-12-29
+- [ ] P3 | Tell Claude the lowest and highest lux reading across the tubs, the lamp height above the water, and the timer's on and off times
+- [x] P2 | All tank lamps run on one timer (Dec 28)
+- [x] P2 | Decided Dec 28: the two Thalassiosira tubs stay at about 6,400 lux like the rest
