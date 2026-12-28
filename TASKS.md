@@ -12,7 +12,7 @@
 - [x] P2 | Balance reading to 0.01 g came home from school Dec 23, so no pocket scale is needed
 - [ ] P3 | If the silicate seller answers, tell Claude which compound it is and what the 18 percent means
 - [x] P1 | Calibration order placed Dec 22: nylon filter discs, 25 mm filter holders, 60 mL syringes, 15 mL polypropylene tubes and monopotassium phosphate
-- [ ] P1 | Tell Claude when the phosphate arrives (due Dec 28) | due 2026-12-28
+- [x] P1 | Phosphate arrived Dec 28
 - [x] P1 | Cultures today: check salinity, small feed (about 25 mL per Nanno bottle, one 100 mL batch with silicate split over the three Thalassiosira jars), start one new Nanno bottle (50 mL into 200 mL)
 - [ ] P2 | Before the calibration visit: find a square container just over 7 cm inside, measure the mL that fill it halfway up the sensor, and take one reading in a poured-off bit of dense culture
 - [x] P1 | Follow up on the UConn spectrophotometer (asked 12-14)
@@ -94,3 +94,4 @@
 - [ ] P3 | Tell Claude the lowest and highest lux reading across the tubs, the lamp height above the water, and the timer's on and off times
 - [x] P2 | All tank lamps run on one timer (Dec 28)
 - [x] P2 | Decided Dec 28: the two Thalassiosira tubs stay at about 6,400 lux like the rest
+- [ ] P1 | Make the phosphate stock: 0.68 g of monopotassium phosphate in 500 mL of distilled water, labelled and kept in the fridge | due 2026-12-29
