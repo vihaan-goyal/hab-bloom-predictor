@@ -36,11 +36,11 @@
 - [x] P1 | Asked the chemistry teacher by email Dec 21 for sodium nitrate, sodium phosphate and acetone (the school has no metasilicate, filters or cuvettes)
 - [x] P1 | Lux check done Dec 22: one lamp lights two tanks brightly enough, so 7 lamps for the 14 tanks
 - [x] P1 | Tank lamps, bulbs (1600 lumen, bright white, 3000K) and an outlet timer bought Dec 24
-- [ ] P2 | Work out how the tank lamps hang over the tables, then tell Claude the lux reading in each tub and the lamp height
+- [x] P2 | Tank lamps are up on the post Dec 28 and the tubs read close to 6,400 lux
 - [x] P1 | Decide how one sensing head serves 14 tanks: pause command (recommended), read the automatic tank by hand, or build a second head
 - [x] P2 | Firmware with the pause command uploaded Dec 22; pause and resume both work on the board
 - [x] P2 | Decided Dec 22: the treatment side of the device (pump timing, air flow, soldering) is finished during the warm-up, by day 14
-- [ ] P1 | Set up the tanks during winter break: lights hung and lux-checked (the 14 tubs are filled)
+- [x] P1 | Tanks set up during winter break: 14 tubs filled, salinity checked, lamps hung and lux-checked
 - [ ] P2 | Before calibration: leak-check the sensing head's lid seam (tissue inside, held under water); before day 0 leave it reading in water for a day
 - [ ] P2 | Re-measure the pump rate with the borrowed 50 mL cylinder in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
@@ -91,3 +91,5 @@
 - [x] P1 | Water line marked on each of the 14 tubs Dec 28
 - [ ] P2 | Put the lids on the 14 tubs loosely | due 2026-12-29
 - [x] P1 | Filter holders for the calibration are in hand (delivered Dec 27)
+- [ ] P2 | Tell Claude the lowest and highest lux reading across the tubs and the lamp height above the water, and settle the light level for the two Thalassiosira tubs | due 2026-12-29
+- [ ] P2 | Set the tank lamp timer to the same on and off times as the culture timer | due 2026-12-29
