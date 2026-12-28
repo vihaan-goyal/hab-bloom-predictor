@@ -83,7 +83,7 @@
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
 - [x] P1 | Power strip for the tank lamps is bought
 - [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
-- [ ] P1 | Pick up the post for the lamps from the friend's house | due 2026-12-26
+- [x] P1 | Post for the tank lamps is in hand
 - [ ] P1 | Before algae go in, with the device chat: set the board's clock (12 hours behind), read the densest culture once to check the sensor does not max out, and take a new blank in plain salt water once the head is on its cable | due 2026-12-27
 - [ ] P1 | The AA holder is here: with the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on the same power source | due 2026-12-27
 - [x] P1 | All 14 tubs filled with 4 L of salt water, Dec 26 to 28
