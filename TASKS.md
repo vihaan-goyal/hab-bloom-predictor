@@ -84,7 +84,7 @@
 - [x] P1 | Power strip for the tank lamps is bought
 - [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
 - [x] P1 | Post for the tank lamps is in hand
-- [ ] P1 | Before algae go in, with the device chat: tape the wire joins and tape the bundle to the head's lid, put a dip mark halfway up the head, confirm the clock, read the densest culture once, and take a new blank in tub water (USB power only) | due 2026-12-29
+- [ ] P1 | Once the silicone on the shroud floor has cured (glued Dec 28, 24 hours), with the device chat: put a dip mark halfway up the head, read a Thalassiosira sample once, and take a new blank in tub water (USB power only; the clock is confirmed) | due 2026-12-30
 - [ ] P2 | With the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on USB power
 - [x] P1 | All 14 tubs filled with 4 L of salt water, Dec 26 to 28
 - [x] P1 | Salinity checked in all 14 tubs Dec 28: five read low (22 to 25) and were brought to about 27.5 with salt
@@ -97,3 +97,4 @@
 - [x] P1 | Phosphate stock made Dec 28: 0.68 g of monopotassium phosphate in 500 mL, in the fridge
 - [x] P1 | All three day-0 nutrient stocks made Dec 28: phosphate, silicate and diluted f/2
 - [x] P1 | Decided Dec 28: the sensing head stays on its loose wires for now and is dipped by hand to a mark; tank 4 is read by hand until the cable and float case are done
+- [ ] P1 | Keep the sensing head out of water and out of the cultures until the silicone has cured, about Dec 29 evening | due 2026-12-29
