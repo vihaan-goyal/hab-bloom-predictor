@@ -103,3 +103,5 @@
 - [ ] P1 | First full set of readings: dry check of the head first, then five sensor reads per tub in order 1 to 14, paste the Serial Monitor text to the device chat, and feed the two source vessels | due 2026-12-29
 - [x] P1 | Water lines re-marked Dec 29 with the tubs in place on the slanted table; yellow lids taken off
 - [ ] P2 | Once a week, check a drop from a few tubs on the refractometer; above 27.5 means top up with distilled water
+- [x] P1 | Spectrophotometer can stay as long as it is needed (teacher's answer, reported Dec 29); no return on the first day back
+- [ ] P1 | Sensor calibration with the spectrophotometer, a two-day job; the values have to be on the board before run day 14 | due 2027-01-09
