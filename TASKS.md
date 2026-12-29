@@ -89,7 +89,7 @@
 - [x] P1 | All 14 tubs filled with 4 L of salt water, Dec 26 to 28
 - [x] P1 | Salinity checked in all 14 tubs Dec 28: five read low (22 to 25) and were brought to about 27.5 with salt
 - [x] P1 | Water line marked on each of the 14 tubs Dec 28
-- [ ] P2 | Put the lids on the 14 tubs loosely | due 2026-12-29
+- [ ] P1 | Cover all 14 tubs with loose clear plastic wrap; the yellow lids stay off because they block the light | due 2026-12-29
 - [x] P1 | Filter holders for the calibration are in hand (delivered Dec 27)
 - [ ] P3 | Tell Claude the lowest and highest lux reading across the tubs, the lamp height above the water, and the timer's on and off times
 - [x] P2 | All tank lamps run on one timer (Dec 28)
@@ -100,4 +100,4 @@
 - [ ] P1 | With the device chat: repeat the dry check of the glued shroud floor to see whether it moved overnight; until it agrees, the Dec 28 readings are provisional | due 2026-12-29
 - [x] P1 | Day-0 nutrients added to all 14 tubs Dec 28
 - [x] P1 | Algae added Dec 28: 20 mL of seeding mix per tub, Nannochloropsis in tubs 1 to 12 and Thalassiosira in tubs 13 and 14
-- [ ] P1 | Finish day 0: stir the tubs, five sensor reads per tub in order 1 to 14, paste the Serial Monitor text to the device chat, feed the two source vessels, and tell Claude the finishing time | due 2026-12-28
+- [ ] P1 | First full set of readings: dry check of the head first, then five sensor reads per tub in order 1 to 14, paste the Serial Monitor text to the device chat, and feed the two source vessels | due 2026-12-29
