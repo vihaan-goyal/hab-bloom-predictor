@@ -89,7 +89,7 @@
 - [x] P1 | All 14 tubs filled with 4 L of salt water, Dec 26 to 28
 - [x] P1 | Salinity checked in all 14 tubs Dec 28: five read low (22 to 25) and were brought to about 27.5 with salt
 - [x] P1 | Water line marked on each of the 14 tubs Dec 28
-- [ ] P1 | Cover all 14 tubs with loose clear plastic wrap; the yellow lids stay off because they block the light | due 2026-12-29
+- [ ] P2 | Cover the back three quarters of each tub with clear plastic wrap taped to the rim, leaving a front gap for the sensing head; needed before the air starts on day 21 (yellow lids are off since Dec 29)
 - [x] P1 | Filter holders for the calibration are in hand (delivered Dec 27)
 - [ ] P3 | Tell Claude the lowest and highest lux reading across the tubs, the lamp height above the water, and the timer's on and off times
 - [x] P2 | All tank lamps run on one timer (Dec 28)
@@ -101,3 +101,5 @@
 - [x] P1 | Day-0 nutrients added to all 14 tubs Dec 28
 - [x] P1 | Algae added Dec 28: 20 mL of seeding mix per tub, Nannochloropsis in tubs 1 to 12 and Thalassiosira in tubs 13 and 14
 - [ ] P1 | First full set of readings: dry check of the head first, then five sensor reads per tub in order 1 to 14, paste the Serial Monitor text to the device chat, and feed the two source vessels | due 2026-12-29
+- [x] P1 | Water lines re-marked Dec 29 with the tubs in place on the slanted table; yellow lids taken off
+- [ ] P2 | Once a week, check a drop from a few tubs on the refractometer; above 27.5 means top up with distilled water
