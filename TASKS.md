@@ -97,11 +97,14 @@
 - [x] P1 | Phosphate stock made Dec 28: 0.68 g of monopotassium phosphate in 500 mL, in the fridge
 - [x] P1 | All three day-0 nutrient stocks made Dec 28: phosphate, silicate and diluted f/2
 - [x] P1 | Decided Dec 28: the sensing head stays on its loose wires for now and is dipped by hand to a mark; tank 4 is read by hand until the cable and float case are done
-- [ ] P1 | With the device chat: repeat the dry check of the glued shroud floor to see whether it moved overnight; until it agrees, the Dec 28 readings are provisional | due 2026-12-29
+- [x] P1 | Glued shroud floor checked Dec 29: plain-water reads match Dec 28, so the Dec 28 readings stand
 - [x] P1 | Day-0 nutrients added to all 14 tubs Dec 28
 - [x] P1 | Algae added Dec 28: 20 mL of seeding mix per tub, Nannochloropsis in tubs 1 to 12 and Thalassiosira in tubs 13 and 14
-- [ ] P1 | First full set of readings: dry check of the head first, then five sensor reads per tub in order 1 to 14, paste the Serial Monitor text to the device chat, and feed the two source vessels | due 2026-12-29
+- [x] P1 | First full set of readings taken Dec 29: all 14 tubs, five or more reads each; none can be told apart from plain water yet, as expected
 - [x] P1 | Water lines re-marked Dec 29 with the tubs in place on the slanted table; yellow lids taken off
 - [ ] P2 | Once a week, check a drop from a few tubs on the refractometer; above 27.5 means top up with distilled water
 - [x] P1 | Spectrophotometer can stay as long as it is needed (teacher's answer, reported Dec 29); no return on the first day back
 - [ ] P1 | Sensor calibration with the spectrophotometer, a two-day job; the values have to be on the board before run day 14 | due 2027-01-09
+- [ ] P1 | Feed the two source vessels (Nannochloropsis bottle B and the Thalassiosira jar): 50 mL of fresh medium each | due 2026-12-29
+- [ ] P2 | Tell Claude: were the tank lamps on during the Dec 29 readings, and was resume typed afterwards
+- [ ] P1 | Read all 14 tubs once a day at about the same time, five reads each, tubs in order 1 to 14
