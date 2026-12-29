@@ -106,5 +106,6 @@
 - [x] P1 | Spectrophotometer can stay as long as it is needed (teacher's answer, reported Dec 29); no return on the first day back
 - [ ] P1 | Sensor calibration with the spectrophotometer, a two-day job; the values have to be on the board before run day 14 | due 2027-01-09
 - [ ] P1 | Feed the two source vessels (Nannochloropsis bottle B and the Thalassiosira jar): 50 mL of fresh medium each | due 2026-12-29
-- [ ] P2 | Tell Claude: were the tank lamps on during the Dec 29 readings, and was resume typed afterwards
-- [ ] P1 | Read all 14 tubs once a day at about the same time, five reads each, tubs in order 1 to 14
+- [ ] P2 | Type resume on the board, and tell Claude whether the tank lamps were on during the Dec 29 readings | due 2026-12-29
+- [ ] P1 | Read all 14 tubs once a day, five reads each, tubs in order 1 to 14, head held still until each line prints; the time of day gets fixed after the Dec 29 after-dark test
+- [ ] P1 | After dark on Dec 29, room lights as on Dec 28 evening: five reads each in plain water in the black box and in tubs 1, 8, 12 and 13, then send the text to the device chat | due 2026-12-29
