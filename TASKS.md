@@ -73,7 +73,7 @@
 - [x] P2 | Upload the firmware with the 4 pm dose and button code and send status (day0 is not set yet)
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
-- [ ] P1 | Calibrate pH in both buffers before algae go in, on USB power (the device chat has the steps) | due 2026-12-29
+- [ ] P1 | Calibrate pH in both buffers on USB power (the device chat has the steps); the day-0 pH was not calibrated | due 2026-12-29
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
 - [x] P1 | Sensor light fix built on the breadboard Dec 24 (100, 680 and 47 ohm); it reads as expected on USB
@@ -84,7 +84,7 @@
 - [x] P1 | Power strip for the tank lamps is bought
 - [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
 - [x] P1 | Post for the tank lamps is in hand
-- [ ] P1 | Once the silicone on the shroud floor has cured (glued Dec 28, 24 hours), with the device chat: put a dip mark halfway up the head, read a Thalassiosira sample once, and take a new blank in tub water (USB power only; the clock is confirmed) | due 2026-12-30
+- [x] P1 | New sensor blank taken in tub 13 and both seeding mixes read with no saturation, Dec 28
 - [ ] P2 | With the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on USB power
 - [x] P1 | All 14 tubs filled with 4 L of salt water, Dec 26 to 28
 - [x] P1 | Salinity checked in all 14 tubs Dec 28: five read low (22 to 25) and were brought to about 27.5 with salt
@@ -97,4 +97,7 @@
 - [x] P1 | Phosphate stock made Dec 28: 0.68 g of monopotassium phosphate in 500 mL, in the fridge
 - [x] P1 | All three day-0 nutrient stocks made Dec 28: phosphate, silicate and diluted f/2
 - [x] P1 | Decided Dec 28: the sensing head stays on its loose wires for now and is dipped by hand to a mark; tank 4 is read by hand until the cable and float case are done
-- [ ] P1 | Keep the sensing head out of water and out of the cultures until the silicone has cured, about Dec 29 evening | due 2026-12-29
+- [ ] P1 | With the device chat: repeat the dry check of the glued shroud floor to see whether it moved overnight; until it agrees, the Dec 28 readings are provisional | due 2026-12-29
+- [x] P1 | Day-0 nutrients added to all 14 tubs Dec 28
+- [x] P1 | Algae added Dec 28: 20 mL of seeding mix per tub, Nannochloropsis in tubs 1 to 12 and Thalassiosira in tubs 13 and 14
+- [ ] P1 | Finish day 0: stir the tubs, five sensor reads per tub in order 1 to 14, paste the Serial Monitor text to the device chat, feed the two source vessels, and tell Claude the finishing time | due 2026-12-28
