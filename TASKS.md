@@ -41,7 +41,7 @@
 - [x] P2 | Firmware with the pause command uploaded Dec 22; pause and resume both work on the board
 - [x] P2 | Decided Dec 22: the treatment side of the device (pump timing, air flow, soldering) is finished during the warm-up, by day 14
 - [x] P1 | Tanks set up during winter break: 14 tubs filled, salinity checked, lamps hung and lux-checked
-- [ ] P2 | Before the calibration, after the cable move: leak-check the sensing head's lid seam (tissue inside, held under water)
+- [ ] P3 | After the run, after the cable move: leak-check the sensing head's lid seam (tissue inside, held under water)
 - [ ] P2 | Re-measure the pump rate with the borrowed 50 mL cylinder in the final tube layout, then set the pump time
 - [ ] P2 | Fix the dosing pump body and the tube ends down so the pump cannot shake a tube loose
 - [x] P2 | Plug the pH probe back into its BNC connector
@@ -77,7 +77,7 @@
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
 - [x] P1 | Sensor light fix built on the breadboard Dec 24 (100, 680 and 47 ohm); it reads as expected on USB
-- [ ] P2 | Before the calibration: move the head onto its 6-wire cable (two photos to the device chat first), with a read of the same cup before and after the move
+- [ ] P3 | After the run: move the head onto its 6-wire cable (two photos to the device chat first); the calibration is done on the loose wires, as the tubs are read
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
