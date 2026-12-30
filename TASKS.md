@@ -109,3 +109,4 @@
 - [ ] P2 | Type resume on the board after tonight's after-dark reads; if it was typed earlier, type pause again before them (tank lamps were on during the Dec 29 midday set) | due 2026-12-29
 - [ ] P1 | Read all 14 tubs once a day, five reads each, tubs in order 1 to 14, head held still until each line prints; the time of day gets fixed after the Dec 29 after-dark test
 - [ ] P1 | After dark on Dec 29, board plugged in 15 minutes first, lamps left to the timer: five reads each in plain water in the black box (set beside the tubs under the lamps) and in tubs 1, 8, 12 and 13 (stir 13 gently first); note whether the lamps were on, then send the text to the device chat | due 2026-12-29
+- [ ] P2 | Start a new Nannochloropsis jar from bottle B: 180 mL salt water, 20 mL diluted f/2 and 50 mL of culture in a clean jar, labelled NAN-1 D; bottle A is pale and clumping, so it is no longer a source | due 2026-12-30
