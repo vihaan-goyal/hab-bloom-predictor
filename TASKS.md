@@ -107,6 +107,9 @@
 - [ ] P1 | Sensor calibration with the spectrophotometer, a two-day job; the values have to be on the board before run day 14 | due 2027-01-09
 - [x] P1 | Source vessels fed Dec 29: Nannochloropsis bottle B and one Thalassiosira vessel
 - [ ] P2 | Type resume on the board after tonight's after-dark reads; if it was typed earlier, type pause again before them (tank lamps were on during the Dec 29 midday set) | due 2026-12-29
-- [ ] P1 | Read all 14 tubs once a day, five reads each, tubs in order 1 to 14, head held still until each line prints; the time of day gets fixed after the Dec 29 after-dark test
+- [ ] P1 | Read all 14 tubs once a day at one clock time in the evening, after dark outside, overhead light off, lamps left to the timer (write down on or off): wait ten seconds in each tub, then five reads, tubs in order 1 to 14, head still until each line prints; no daytime sets
 - [x] P1 | After-dark sensor test done Dec 29, lamps and overhead light off: plain water in the black box and tubs 12, 8, 1 and 13; sent to the device chat to judge
 - [ ] P2 | Start a new Nannochloropsis jar from bottle B: 180 mL salt water, 20 mL diluted f/2 and 50 mL of culture in a clean jar, labelled NAN-1 D; bottle A is pale and clumping, so it is no longer a source | due 2026-12-30
+- [ ] P1 | Set up a plain-water blank tub: a 15th tub of the same kind with the same volume of 27.5 salt water, no algae and no nutrients, in the row under the lamps; read it first (ten reads) and last (five reads) in every session; the black box is no longer the blank
+- [ ] P2 | Light test with the device chat, any evening after dark: head resting untouched in one tub, ten reads each with the overhead light on, off, on, off
+- [ ] P1 | Read the lamp timer's on and off times off the timer and tell Claude; the daily reading time depends on them | due 2026-12-30
