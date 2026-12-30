@@ -82,7 +82,7 @@
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
 - [ ] P2 | Tell Claude whether gloves and goggles came from school
 - [x] P1 | Power strip for the tank lamps is bought
-- [ ] P2 | Look again at the dinoflagellate jars (check the bottom for a faint brown film) and the new Nannochloropsis jar, then tell Claude | due 2026-12-29
+- [x] P2 | Stock vessels looked at Dec 29 from photos: bottle B dense green, bottle A pale and clumping, jar C faintly tinted, dinoflagellate jars with no visible colour yet
 - [x] P1 | Post for the tank lamps is in hand
 - [x] P1 | New sensor blank taken in tub 13 and both seeding mixes read with no saturation, Dec 28
 - [ ] P2 | With the device chat, read the same cup on USB and on the AA pack; until that passes, take every tank reading on USB power
