@@ -109,7 +109,7 @@
 - [ ] P2 | Type resume on the board after tonight's after-dark reads; if it was typed earlier, type pause again before them (tank lamps were on during the Dec 29 midday set) | due 2026-12-29
 - [ ] P1 | Read all 14 tubs once a day at one clock time in the evening, after dark outside, overhead light off, lamps left to the timer (write down on or off): wait ten seconds in each tub, then five reads, tubs in order 1 to 14, head still until each line prints; no daytime sets
 - [x] P1 | After-dark sensor test done Dec 29, lamps and overhead light off: plain water in the black box and tubs 12, 8, 1 and 13; sent to the device chat to judge
-- [ ] P2 | Start a new Nannochloropsis jar from bottle B: 180 mL salt water, 20 mL diluted f/2 and 50 mL of culture in a clean jar, labelled NAN-1 D; bottle A is pale and clumping, so it is no longer a source | due 2026-12-30
+- [x] P2 | New Nannochloropsis jar NAN-1 D started Dec 30 from bottle B: 50 mL of culture in 180 mL salt water and 20 mL diluted f/2; bottle B held about 150 mL before
 - [ ] P1 | Buy one more HDX 6.5 qt tub (clear, yellow lid) and set it up as the plain-water blank: same volume of 27.5 salt water, no algae and no nutrients, in the row under the lamps; read it first (ten reads) and last (five reads) in every session; the black box is no longer the blank | due 2026-12-30
 - [ ] P2 | Light test with the device chat, any evening after dark: head resting untouched in one tub, ten reads each with the overhead light on, off, on, off
 - [x] P1 | Lamp timer read Dec 29: on at 6 AM, off at 6 PM, which is 12 hours on; the written procedure says 16 on and 8 off, so the setting needs a decision
