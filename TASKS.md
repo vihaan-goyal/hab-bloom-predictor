@@ -73,7 +73,7 @@
 - [x] P2 | Upload the firmware with the 4 pm dose and button code and send status (day0 is not set yet)
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
-- [ ] P1 | Calibrate pH in both buffers on USB power (the device chat has the steps); the day-0 pH was not calibrated | due 2026-12-29
+- [ ] P1 | Redo the pH calibration (not finished Dec 30, nothing stored): tall narrow glasses, fresh pours of each buffer, rinse the probe in distilled water and dab it between buffers, laptop set not to sleep; keep the 4.01 packet sealed as the fallback second point; the device chat has the steps | due 2026-12-31
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
 - [x] P1 | Sensor light fix built on the breadboard Dec 24 (100, 680 and 47 ohm); it reads as expected on USB
@@ -115,7 +115,7 @@
 - [x] P1 | Lamp timer read Dec 29: on at 6 AM, off at 6 PM, which is 12 hours on; the written procedure says 16 on and 8 off, so the setting needs a decision
 - [ ] P1 | Decide the tank light hours after the 6 PM lamp test, not before: 16 hours on as the procedure says (6 AM to 10 PM, or an earlier window such as 4 AM to 8 PM), or keep 12 on and write the change down | due 2026-12-30
 - [ ] P1 | Lamp test at the timer's 6 PM switch-off, before moving the timer: pause, overhead light off, head resting untouched in one tub (the blank tub if it is set up, otherwise tub 12), ten reads in the last three minutes before the lamps go off and ten straight after; send the text to the device chat | due 2026-12-30
-- [ ] P1 | Put the boards in a lidded plastic box set back from the tubs (about shoebox size), wires out through a notch with a drip loop, head wires taped together and to the rim; no connections change; the device chat has the steps and the check afterwards; done by 4 PM or left until Dec 31 morning | due 2026-12-30
+- [ ] P1 | Put the boards in a lidded plastic box set back from the tubs (about shoebox size), wires out through a notch with a drip loop, head wires taped together and to the rim; no connections change; the device chat has the steps and the check afterwards; moved to Dec 31 morning | due 2026-12-31
 - [ ] P2 | Dosing bottle chosen Dec 30: one of the two 3% peroxide bottles (6 x 6 x 16 cm). Before first use pour its 3% down the sink, rinse three times with distilled water, relabel it 0.01% dosing stock and wrap tape round it; keep the other bottle sealed. Tell the device chat whether the body is round or square and the neck's inside width (for the pump stand)
 - [ ] P2 | Move the lamp power strip, timer and other mains plugs above the water level or give every cord a drip loop; nothing mains-powered on the floor under the tubs
 - [ ] P1 | Until the calibration evening: no feeding, diluting or taking from the two reserved vessels, Nannochloropsis bottle B (about 150 mL, needs 125 mL) and Thalassiosira vessel B (about 240 mL, the darkest of the three, needs 175 mL); a daily swirl is fine
