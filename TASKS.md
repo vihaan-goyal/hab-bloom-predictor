@@ -118,3 +118,4 @@
 - [ ] P1 | Put the boards in a lidded plastic box set back from the tubs (about shoebox size), wires out through a notch with a drip loop, head wires taped together and to the rim; no connections change; the device chat has the steps and the check afterwards; done by 4 PM or left until Dec 31 morning | due 2026-12-30
 - [ ] P2 | For the float case redraw, give the device chat three measurements (tub inside width at the rim and at the water line, height of the tallest wire above the breadboard) and the dosing bottle choice
 - [ ] P2 | Move the lamp power strip, timer and other mains plugs above the water level or give every cord a drip loop; nothing mains-powered on the floor under the tubs
+- [ ] P1 | Before the calibration evening: no feeding, diluting or taking from Nannochloropsis bottle B (topped up to about 150 mL on Dec 30; the calibration needs 125 mL), and measure each Thalassiosira vessel's volume in the rinsed cylinder and tell Claude
