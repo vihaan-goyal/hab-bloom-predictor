@@ -113,4 +113,5 @@
 - [ ] P1 | Buy one more HDX 6.5 qt tub (clear, yellow lid) and set it up as the plain-water blank: same volume of 27.5 salt water, no algae and no nutrients, in the row under the lamps; read it first (ten reads) and last (five reads) in every session; the black box is no longer the blank | due 2026-12-30
 - [ ] P2 | Light test with the device chat, any evening after dark: head resting untouched in one tub, ten reads each with the overhead light on, off, on, off
 - [x] P1 | Lamp timer read Dec 29: on at 6 AM, off at 6 PM, which is 12 hours on; the written procedure says 16 on and 8 off, so the setting needs a decision
-- [ ] P1 | Decide the tank light hours: move the timer's off time from 6 PM to 10 PM to match the procedure (16 on, 8 off), or keep 12 on and write the change down | due 2026-12-30
+- [ ] P1 | Decide the tank light hours after the 6 PM lamp test, not before: 16 hours on as the procedure says (6 AM to 10 PM, or an earlier window such as 4 AM to 8 PM), or keep 12 on and write the change down | due 2026-12-30
+- [ ] P1 | Lamp test at the timer's 6 PM switch-off, before moving the timer: pause, overhead light off, head resting untouched in one tub (the blank tub if it is set up, otherwise tub 12), ten reads in the last three minutes before the lamps go off and ten straight after; send the text to the device chat | due 2026-12-30
