@@ -112,4 +112,5 @@
 - [ ] P2 | Start a new Nannochloropsis jar from bottle B: 180 mL salt water, 20 mL diluted f/2 and 50 mL of culture in a clean jar, labelled NAN-1 D; bottle A is pale and clumping, so it is no longer a source | due 2026-12-30
 - [ ] P1 | Buy one more HDX 6.5 qt tub (clear, yellow lid) and set it up as the plain-water blank: same volume of 27.5 salt water, no algae and no nutrients, in the row under the lamps; read it first (ten reads) and last (five reads) in every session; the black box is no longer the blank | due 2026-12-30
 - [ ] P2 | Light test with the device chat, any evening after dark: head resting untouched in one tub, ten reads each with the overhead light on, off, on, off
-- [ ] P1 | Read the lamp timer's on and off times off the timer and tell Claude; the daily reading time depends on them | due 2026-12-30
+- [x] P1 | Lamp timer read Dec 29: on at 6 AM, off at 6 PM, which is 12 hours on; the written procedure says 16 on and 8 off, so the setting needs a decision
+- [ ] P1 | Decide the tank light hours: move the timer's off time from 6 PM to 10 PM to match the procedure (16 on, 8 off), or keep 12 on and write the change down | due 2026-12-30
