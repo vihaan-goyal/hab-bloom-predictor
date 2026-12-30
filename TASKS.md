@@ -67,7 +67,7 @@
 - [x] P2 | Get 8 rechargeable NiMH AA cells
 - [x] P2 | Get a charger for the AA cells
 - [ ] P2 | Check the charger is marked Ni-MH, then charge all 8 cells fully before first use (check the black cell with the torn wrap for bare metal first)
-- [ ] P2 | Pick a small bottle with a cap for the dosing stock
+- [x] P2 | Dosing bottle picked Dec 30: one of the two 3% peroxide bottles, 6 x 6 x 16 cm
 - [x] P2 | Air pump for the automatic tank: it uses the big pump, on its own outlet through the air valve
 - [x] P2 | Sleep test: send sleep on again (it is off for bench work), then check the board sleeps and wakes for a reading by itself
 - [x] P2 | Upload the firmware with the 4 pm dose and button code and send status (day0 is not set yet)
