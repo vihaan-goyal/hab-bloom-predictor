@@ -125,3 +125,4 @@
 - [x] P1 | 15th tub ordered Dec 31 from the hardware store, delivery Jan 1; the distilled water comes from the grocery store
 - [ ] P2 | Tell Claude when the Dec 31 online order arrives: pipette pump and lens tissue due Jan 2 (needed for the calibration), peroxide strips due Jan 5 | due 2027-01-05
 - [ ] P2 | Buy 3 or 4 gallons of distilled water at the grocery store; the jug has to say distilled, not purified or spring | due 2027-01-01
+- [ ] P2 | Pump stand coupon is with the printer (file emailed Dec 31): when it comes back, check both screws bite without splitting, the ring slides over the peroxide bottle, and pick a tube hole; tell the device chat. Print the paper template at 100% and hold it against the pump in the meantime
