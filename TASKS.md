@@ -120,3 +120,5 @@
 - [ ] P2 | Move the lamp power strip, timer and other mains plugs above the water level or give every cord a drip loop; nothing mains-powered on the floor under the tubs
 - [ ] P1 | Until the calibration evening: no feeding, diluting or taking from the two reserved vessels, Nannochloropsis bottle B (about 150 mL, needs 125 mL) and Thalassiosira vessel B (about 240 mL, the darkest of the three, needs 175 mL); a daily swirl is fine
 - [ ] P1 | Before filling the new 15th tub: measure its inside width at the floor and take a side-on photo of the rim with a ruler across it, then give both to the device chat (float case and tub holder drawings) | due 2026-12-31
+- [ ] P2 | Printed case for the relay board and the pump breadboard, asked for Dec 31: the device chat draws it and says when the file can go to print; the plastic box is the stopgap
+- [ ] P2 | Tub holders that clip the airline at the same spot in each air tub (about 7 of one design; tank 4's also holds the dosing tube): not drawn, need the rim photo first; printed and fitted before nutrients on day 21 | due 2027-01-17
