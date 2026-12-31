@@ -32,7 +32,7 @@
 - [x] P2 | First dosing pump rate with measuring spoons: about 69 mL in 60 s, so about 28 s for 32 mL (rough)
 - [x] P1 | Before winter break: ask at school for the items to borrow (graduated cylinders, peroxide test kit and strips, gloves, goggles, pipettes; full list in chat) | due 2026-12-21
 - [x] P1 | Borrowed school items came home Dec 23: three 400 mL beakers, cylinders of 500, 50, 25 and 10 mL, a 10 mL glass pipette, plastic pipettes, 3 forceps, 2 syringes, 10 test tubes (6 with stoppers) and racks
-- [ ] P1 | Order peroxide test strips, 0.5 to 25 mg/L (decided Dec 31: strips only, no low-range kit); needed before day 21 | due 2026-12-31
+- [x] P1 | Peroxide test strips ordered Dec 31: 0 to 25 ppm low range, 100 strips, steps 0, 0.5, 2, 5, 10, 25; strips only, no low-range kit
 - [x] P1 | Asked the chemistry teacher by email Dec 21 for sodium nitrate, sodium phosphate and acetone (the school has no metasilicate, filters or cuvettes)
 - [x] P1 | Lux check done Dec 22: one lamp lights two tanks brightly enough, so 7 lamps for the 14 tanks
 - [x] P1 | Tank lamps, bulbs (1600 lumen, bright white, 3000K) and an outlet timer bought Dec 24
@@ -79,7 +79,7 @@
 - [x] P1 | Sensor light fix built on the breadboard Dec 24 (100, 680 and 47 ohm); it reads as expected on USB
 - [ ] P3 | After the run: move the head onto its 6-wire cable (two photos to the device chat first); the calibration is done on the loose wires, as the tubs are read
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
-- [ ] P1 | Order a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone on calibration day), plus lens paper unless a clean glasses cloth is at home | due 2026-12-31
+- [x] P1 | Pipette pump (10 mL, green) and lens cleaning tissue ordered Dec 31
 - [x] P2 | Gloves and goggles came from school (said Dec 31)
 - [x] P1 | Power strip for the tank lamps is bought
 - [x] P2 | Stock vessels looked at Dec 29 from photos: bottle B dense green, bottle A pale and clumping, jar C faintly tinted, dinoflagellate jars with no visible colour yet
@@ -123,3 +123,4 @@
 - [ ] P2 | Printed case for the relay board and the pump breadboard, asked for Dec 31: the device chat draws it and says when the file can go to print; the plastic box is the stopgap
 - [ ] P2 | Tub holders that clip the airline at the same spot in each air tub (about 7 of one design; tank 4's also holds the dosing tube): not drawn, need the rim photo first; printed and fitted before nutrients on day 21 | due 2027-01-17
 - [ ] P2 | Store run with the 15th tub: a lidded plastic box about shoebox size if there is none at home, and 3 or 4 gallons of distilled water after counting the jugs left | due 2026-12-31
+- [ ] P2 | Tell Claude when the Dec 31 online order arrives: pipette pump and lens tissue due Jan 2 (needed for the calibration), peroxide strips due Jan 5 | due 2027-01-05
