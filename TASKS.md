@@ -80,7 +80,7 @@
 - [ ] P3 | After the run: move the head onto its 6-wire cable (two photos to the device chat first); the calibration is done on the loose wires, as the tubs are read
 - [ ] P2 | Decide whether to buy a 5 V regulator for the pH board (keeps pH steady on batteries; not needed for the calibration)
 - [ ] P2 | Buy a pipette pump or bulb for the 10 mL glass pipette (it measures the acetone), plus lens paper or a lint-free cloth for wiping the tubes | due 2026-12-26
-- [ ] P2 | Tell Claude whether gloves and goggles came from school
+- [x] P2 | Gloves and goggles came from school (said Dec 31)
 - [x] P1 | Power strip for the tank lamps is bought
 - [x] P2 | Stock vessels looked at Dec 29 from photos: bottle B dense green, bottle A pale and clumping, jar C faintly tinted, dinoflagellate jars with no visible colour yet
 - [x] P1 | Post for the tank lamps is in hand
