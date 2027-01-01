@@ -75,7 +75,7 @@
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
 - [x] P1 | pH calibration Jan 1: the 6.86 point is stored (good to about 0.1 to 0.2 pH); the 9.18 point was NOT stored because that buffer read wrong, so the board's pH above 7 is not a measurement yet
 - [ ] P1 | Buy a pH buffer powder set with several packets each of 4.01, 6.86 and 9.18 (none are left except one sealed 4.01); keep the two old beakers covered and labelled until then | due 2027-01-03
-- [ ] P1 | Redo the two-point pH calibration with the fresh buffers, before run day 14: laptop on battery with the keep-awake running, probe from its storage cap, rinse, swirl ten seconds, 15 minutes covered in each glass, 6.86 then 9.18 then back to 6.86; read the old beakers beside the new ones; repeat the temperature probe test with a plastic spoon as the control | due 2027-01-10
+- [ ] P1 | Redo the two-point pH calibration with the fresh buffers, before run day 14: laptop on battery with the keep-awake running, probe from its storage cap, rinse, swirl ten seconds, 15 minutes covered in each glass, 6.86 then 9.18 then back to 6.86, then the 4.01 buffer as a third reading (read, not stored); read the old beakers beside the new ones; repeat the temperature probe test with a plastic spoon as the control | due 2027-01-10
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
 - [x] P1 | Sensor light fix built on the breadboard Dec 24 (100, 680 and 47 ohm); it reads as expected on USB
