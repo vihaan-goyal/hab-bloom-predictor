@@ -73,7 +73,9 @@
 - [x] P2 | Upload the firmware with the 4 pm dose and button code and send status (day0 is not set yet)
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
-- [ ] P1 | Redo the pH calibration (not finished Dec 30, nothing stored): tall narrow glasses, fresh pours of each buffer, rinse the probe in distilled water and dab it between buffers, laptop set not to sleep; keep the 4.01 packet sealed as the fallback second point; the device chat has the steps | due 2027-01-01
+- [x] P1 | pH calibration Jan 1: the 6.86 point is stored (good to about 0.1 to 0.2 pH); the 9.18 point was NOT stored because that buffer read wrong, so the board's pH above 7 is not a measurement yet
+- [ ] P1 | Buy a pH buffer powder set with several packets each of 4.01, 6.86 and 9.18 (none are left except one sealed 4.01); keep the two old beakers covered and labelled until then | due 2027-01-03
+- [ ] P1 | Redo the two-point pH calibration with the fresh buffers, before run day 14: laptop on battery with the keep-awake running, probe from its storage cap, rinse, swirl ten seconds, 15 minutes covered in each glass, 6.86 then 9.18 then back to 6.86; read the old beakers beside the new ones; repeat the temperature probe test with a plastic spoon as the control | due 2027-01-10
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
 - [x] P1 | Sensor light fix built on the breadboard Dec 24 (100, 680 and 47 ohm); it reads as expected on USB
@@ -119,7 +121,7 @@
 - [ ] P2 | Dosing bottle chosen Dec 30: one of the two 3% peroxide bottles (square, 6 x 6 x 16 cm). Before first use pour its 3% down the sink, rinse three times with distilled water, relabel it 0.01% dosing stock and wrap tape round it; keep the other bottle sealed
 - [ ] P2 | Move the lamp power strip, timer and other mains plugs above the water level or give every cord a drip loop; nothing mains-powered on the floor under the tubs
 - [ ] P1 | Until the calibration evening: no feeding, diluting or taking from the two reserved vessels, Nannochloropsis bottle B (about 150 mL, needs 125 mL) and Thalassiosira vessel B (about 240 mL, the darkest of the three, needs 175 mL); a daily swirl is fine
-- [ ] P1 | Before filling the new 15th tub: measure its inside width at the floor and take a side-on photo of the rim with a ruler across it, then give both to the device chat (float case and tub holder drawings) | due 2027-01-01
+- [x] P1 | New 15th tub measured Jan 1 (floor 13 x 23.5 cm, top length 28.5 cm, depth 15 cm) and both photos given to the device chat
 - [ ] P2 | Printed case for the relay board and the pump breadboard, asked for Dec 31: the device chat draws it and says when the file can go to print; the plastic box is the stopgap
 - [ ] P2 | Tub holders that clip the airline at the same spot in each air tub (about 7 of one design; tank 4's also holds the dosing tube): not drawn, need the rim photo first; printed and fitted before nutrients on day 21 | due 2027-01-17
 - [x] P1 | 15th tub ordered Dec 31 from the hardware store, delivery Jan 1; the distilled water comes from the grocery store
