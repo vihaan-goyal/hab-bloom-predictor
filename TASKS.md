@@ -74,7 +74,7 @@
 - [x] P2 | Wire the temperature probe and the pH board to the ESP32
 - [x] P2 | Switch the temperature probe and pH on in the firmware and check a first reading from each
 - [x] P1 | pH calibration Jan 1: the 6.86 point is stored (good to about 0.1 to 0.2 pH); the 9.18 point was NOT stored because that buffer read wrong, so the board's pH above 7 is not a measurement yet
-- [ ] P1 | Buy a pH buffer powder set with several packets each of 4.01, 6.86 and 9.18 (none are left except one sealed 4.01); keep the two old beakers covered and labelled until then | due 2027-01-03
+- [x] P1 | pH buffer powder set ordered Jan 1 (arrival date not noted); keep the two old beakers covered and labelled until it comes
 - [ ] P1 | Redo the two-point pH calibration with the fresh buffers, before run day 14: laptop on battery with the keep-awake running, probe from its storage cap, rinse, swirl ten seconds, 15 minutes covered in each glass, 6.86 then 9.18 then back to 6.86, then the 4.01 buffer as a third reading (read, not stored); read the old beakers beside the new ones; repeat the temperature probe test with a plastic spoon as the control | due 2027-01-10
 - [x] P2 | Tank layout: settled Dec 21 (12 Nannochloropsis with 3 untreated and a 3 by 3 grid, 2 Thalassiosira, tank 4 automatic)
 - [x] P3 | Decided Dec 25: the dinoflagellates stay a jar side test; tanks 13 and 14 stay Thalassiosira
@@ -127,6 +127,6 @@
 - [x] P1 | 15th tub ordered Dec 31 from the hardware store, delivery Jan 1; the distilled water comes from the grocery store
 - [ ] P2 | Tell Claude when the Dec 31 online order arrives: pipette pump and lens tissue due Jan 2 (needed for the calibration), peroxide strips due Jan 5 | due 2027-01-05
 - [ ] P2 | Buy 3 or 4 gallons of distilled water at the grocery store; the jug has to say distilled, not purified or spring | due 2027-01-01
-- [ ] P2 | Pump stand test piece (M3 version, emailed to the friend Jan 1): buy a small pack of M3 x 10 pan-head machine screws; when the print comes back, test at the table's edge as the device chat describes: ears flat, one screw in the fixed hole, try all three numbered holes and report every one the second screw enters, screw in and out three times, bottle in the ring, which tube hole grips
+- [ ] P2 | Pump stand test piece (M3 version, emailed to the friend Jan 1; M3 x 10 screws ordered Jan 1): when the print comes back, test at the table's edge as the device chat describes: ears flat, one screw in the fixed hole, try all three numbered holes and report every one the second screw enters, screw in and out three times, bottle in the ring, which tube hole grips
 - [ ] P1 | Sensing head took in tank water Dec 31 and is taken apart to dry: rinse the parts and the cable's plug with distilled water if not done, leave them open to dry, keep the head's wires off the board; a photo of the breadboard before any wire goes back; no tub readings until the new sensor is in | due 2027-01-01
 - [ ] P1 | Replacement light sensor (purple plug-in TSL2591 board, delivery shown Jan 3): when it comes, check with the device chat that it plugs into the head's four-wire cable and sits in the seat before fitting it; do the calibration only after it is in, and keep that one sensor for the whole run | due 2027-01-03
