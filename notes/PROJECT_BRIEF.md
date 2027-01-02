@@ -229,8 +229,9 @@ than daily, or more training data. Sampling frequency and bloom rarity set the l
 
 - **Long Island Sound 2026 (pre-registered, run Oct 14, 2026):** table B. The model did not beat
   the calendar. A full-season rerun waits for DEEP's August-October data.
-- **IEC 2026 (planned, early January 2027):** score the frozen model on IEC's 2026 data at stations
-  A4 and B3M once it is posted. IEC staff asked to see the result.
+- **IEC 2026 (planned, early January 2027):** score the frozen model once on IEC's 2026 data after it
+  is posted, in two tests: all of IEC's Sound stations (the main test), and A4 with B3M. Rules:
+  `notes/IEC_2026_PREREG.md`. IEC staff asked to see the result.
 - **A weekly live forecast ledger** for 20 live sensor stations was built and its protocol frozen
   in Sept 2026. It has not been started. Narragansett has no live public feed.
 
